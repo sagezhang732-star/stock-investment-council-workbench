@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import sys
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -20,7 +21,11 @@ from .config import (
     STATUS_PATH,
 )
 from .pipeline import PipelineRunner
-from .providers import completed_trade_date
+from .providers import (
+    completed_trade_date,
+    fetch_price_history,
+    fetch_realtime_quotes,
+)
 from .storage import (
     ensure_directories,
     list_exports,
@@ -67,7 +72,12 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:  # noqa: ANN002
         if self.path.startswith("/api/"):
             return
-        super().log_message(fmt, *args)
+        if sys.stderr is None:
+            return
+        try:
+            super().log_message(fmt, *args)
+        except (OSError, AttributeError, ValueError):
+            return
 
     def send_json(self, payload: object, status: int = 200) -> None:
         body = json.dumps(
@@ -169,7 +179,54 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                     rows.extend(
                         [row for row in expert.get("top10", []) if str(row.get("code")) == code]
                     )
-            price = dashboard.get("price_history", {}).get(code)
+            price = dashboard.get("price_history", {}).get(code) or []
+            kline_as_of = (
+                max((row.get("date", "") for row in price), default="")
+                if price
+                else ""
+            )
+            try:
+                today = datetime.now().strftime("%Y-%m-%d")
+                start = (datetime.now() - timedelta(days=460)).strftime("%Y-%m-%d")
+                live_history = fetch_price_history(
+                    code,
+                    start,
+                    today,
+                    force=True,
+                )
+                if not live_history.empty:
+                    price = live_history.to_dict(orient="records")
+                    kline_as_of = str(price[-1].get("date", ""))
+                quote = fetch_realtime_quotes([code])
+                if not quote.empty:
+                    current = quote.iloc[-1]
+                    timestamp = str(current.get("timestamp", ""))
+                    quote_date = (
+                        f"{timestamp[:4]}-{timestamp[4:6]}-{timestamp[6:8]}"
+                        if len(timestamp) >= 8
+                        else datetime.now().strftime("%Y-%m-%d")
+                    )
+                    latest_snapshot_date = str(price[-1].get("date", "")) if price else ""
+                    if (
+                        quote_date > latest_snapshot_date
+                        and float(current.get("price") or 0) > 0
+                        and float(current.get("volume") or 0) > 0
+                    ):
+                        price.append(
+                            {
+                                "date": quote_date,
+                                "open": current.get("open"),
+                                "close": current.get("price"),
+                                "high": current.get("high"),
+                                "low": current.get("low"),
+                                "amount": current.get("volume"),
+                                "pct_change": current.get("pct_change"),
+                                "turnover": current.get("turnover"),
+                            }
+                        )
+                        kline_as_of = quote_date
+            except Exception:
+                pass
             if not rows and not price:
                 self.send_json({"error": "未找到股票详情"}, status=404)
             else:
@@ -177,6 +234,7 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                     {
                         "stock": rows[0] if rows else {"code": code},
                         "price_history": price or [],
+                        "kline_as_of": kline_as_of,
                     }
                 )
             return

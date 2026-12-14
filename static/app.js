@@ -162,12 +162,12 @@ function renderStages(stages) {
   const container = document.getElementById("stage-list");
   const labels = {
     universe: "主数据快照", financials: "财务与估值", expert_screen: "六专家评分",
-    cross_match: "交集分析", technical_market_sentiment: "综合打分", export_validate: "CSV与校验"
+    cross_match: "交集分析", technical_market_sentiment: "双源核验与打分", export_validate: "CSV与校验"
   };
   const descriptions = {
     universe: "主板范围、ST与停牌状态", financials: "十年财务、五年估值、七年分红",
     expert_screen: "权重归一与Top10", cross_match: "共识池与唯一候选",
-    technical_market_sentiment: "K线、相对强弱、热度", export_validate: "CSV模板字段和最终池"
+    technical_market_sentiment: "财务双源核验、K线与市场数据", export_validate: "CSV模板字段和最终池"
   };
   container.innerHTML = Object.entries(labels).map(([key, label], index) => {
     const stage = stages[key] || {};
@@ -243,6 +243,7 @@ function renderFinalPool(rows) {
         <small>综合分</small>
         <strong>${fmt.score(row.second_stage_score)}</strong>
         <span>${row.consensus ? `共识 ${row.expert_hits} 人` : "评分补位"}</span>
+        <span>${escapeHtml(row.validation_status || "待核验")}</span>
       </span>
     </button>
   `).join("");
@@ -368,13 +369,14 @@ function renderSecondStage(rows) {
   const orderedCodes = rows.map(row => String(row.code));
   const table = document.getElementById("second-stage-table");
   table.innerHTML = `
-    <thead><tr><th>最终</th><th>股票</th><th>专家命中</th><th>共识</th><th>二阶段</th><th>技术</th><th>市场</th><th>情绪</th><th>20日</th><th>60日</th><th>PE</th><th>风险</th></tr></thead>
+    <thead><tr><th>最终</th><th>股票</th><th>专家命中</th><th>共识</th><th>核验</th><th>综合</th><th>技术</th><th>市场</th><th>情绪</th><th>20日</th><th>60日</th><th>PE</th><th>风险</th></tr></thead>
     <tbody>${rows.map(row => `
       <tr data-code="${escapeHtml(row.code)}" tabindex="0" role="button" aria-label="查看${escapeHtml(row.name)}详情">
         <td class="num">${row.final_rank || "·"}</td>
         <td class="table-stock"><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.code)} · ${escapeHtml(row.industry)}</span></td>
         <td>${(row.expert_names || "").split("、").filter(Boolean).map(name => `<span class="tag">${escapeHtml(name)}</span>`).join("")}</td>
         <td>${row.consensus ? `<span class="tag jade">共识</span>` : `<span class="tag">未共识</span>`}</td>
+        <td>${renderValidationTag(row.validation_status)}</td>
         <td class="num"><div class="score-bar"><i style="width:${Math.min(row.second_stage_score || 0,100)}%"></i></div>${fmt.score(row.second_stage_score)}</td>
         <td class="num">${fmt.score(row.technical_score)}</td>
         <td class="num">${fmt.score(row.market_score)}</td>
@@ -393,6 +395,12 @@ function renderSecondStage(rows) {
       }
     });
   });
+}
+
+function renderValidationTag(status) {
+  const value = status || "待核验";
+  const className = value === "通过" ? "tag jade" : value === "部分通过" ? "tag" : "tag red";
+  return `<span class="${className}">${escapeHtml(value)}</span>`;
 }
 
 async function loadSources(force = false) {
@@ -554,6 +562,7 @@ async function loadStockModal(code) {
   if (requestToken !== modalLoadToken) return;
   const stock = detail?.stock || findStock(code) || { code };
   const history = detail?.price_history || state.dashboard?.price_history?.[code] || [];
+  const latestKlineDate = detail?.kline_as_of || history.at(-1)?.date || "--";
   document.getElementById("modal-code").textContent = `${stock.code || code} · ${stock.industry || "行业待同步"}`;
   document.getElementById("stock-modal-title").textContent = stock.name || "股票详情";
   document.getElementById("modal-score").innerHTML = stock.second_stage_score !== undefined
@@ -561,6 +570,7 @@ async function loadStockModal(code) {
     : `<strong>${fmt.score(stock[`score_${state.expert}`] || stock.data_coverage * 100)}</strong><span>${stock[`score_${state.expert}`] !== undefined ? "专家筛选分" : "数据覆盖"}</span>`;
   renderMetricRack(stock);
   document.getElementById("modal-comment").textContent = stock.comment || buildFallbackComment(stock);
+  document.getElementById("chart-asof").textContent = String(latestKlineDate).slice(0, 10);
   renderKline(history, stock.free_shares);
 }
 
@@ -611,11 +621,13 @@ function findStock(code) {
 }
 
 function renderMetricRack(stock) {
+  const peBasis = stock.pe_pct_basis || "历史";
   const metrics = [
     ["PE TTM", fmt.num(stock.pe_ttm,1)], ["PB", fmt.num(stock.pb,2)],
     ["20日收益", fmt.pct(stock.ret20)], ["60日收益", fmt.pct(stock.ret60)],
     ["总市值", fmt.money(stock.total_mv)], ["ROE", `${fmt.num(stock.roe3_avg,1)}%`],
-    ["FCF转换率", fmt.num(stock.fcf_conversion,2)], ["PE五年分位", `${fmt.num(stock.pe_pct5y,0)}%`]
+    ["FCF转换率", fmt.num(stock.fcf_conversion,2)], [`PE分位（${peBasis}）`, `${fmt.num(stock.pe_pct5y,1)}%`],
+    ["双源核验", stock.validation_status || "—"], ["核验得分", fmt.score(stock.validation_score)]
   ];
   document.getElementById("modal-metrics").innerHTML = metrics.map(([label,value]) =>
     `<div class="metric-cell"><small>${label}</small><strong>${value}</strong></div>`

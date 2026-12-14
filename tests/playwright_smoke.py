@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date
 import os
 from pathlib import Path
 
@@ -41,6 +42,11 @@ def main() -> int:
             page.wait_for_function(
                 f"document.getElementById('modal-position').textContent.trim() === '{expected} / 6'"
             )
+            if expected == 2:
+                metrics_text = page.locator("#modal-metrics").inner_text()
+                assert "PE分位（近一年）" in metrics_text
+                assert "双源核验" in metrics_text
+                assert "—" not in page.locator("#modal-metrics .metric-cell").nth(7).inner_text()
         assert page.locator("#stock-prev").is_enabled()
         assert page.locator("#stock-next").is_disabled()
         page.keyboard.press("Escape")
@@ -66,6 +72,9 @@ def main() -> int:
         page.wait_for_function("document.getElementById('modal-position').textContent.trim() === '1 / 10'")
         page.wait_for_selector("#kline-chart rect")
         page.wait_for_timeout(250)
+        assert page.locator("#chart-asof").inner_text()
+        if os.environ.get("TEST_EXPECT_LIVE_KLINE") == "1":
+            assert page.locator("#chart-asof").inner_text() == date.today().isoformat()
         assert page.locator("#kline-chart rect").count() > 20
         assert page.locator('#kline-chart path[stroke="#c77b2b"]').count() == 1
         assert page.locator('#kline-chart path[stroke="#2f7190"]').count() == 1

@@ -300,6 +300,7 @@ def build_metric_snapshot(
         gross_margins.append(_numeric(metrics.get(f"XSMLL_{year}", np.nan)))
 
     margin_frame = pd.concat(margins, axis=1)
+    metrics["netmargin_latest"] = _safe_div(current_profit, current_revenue) * 100
     metrics["netmargin_3y_min"] = margin_frame.iloc[:, -3:].min(axis=1)
     metrics["positive_earnings_10y"] = (
         pd.concat(positive_profit_years, axis=1).sum(axis=1)
@@ -319,6 +320,10 @@ def build_metric_snapshot(
     ) * 100
     metrics["fcf_conversion"] = _safe_div(
         metrics["NETCASH_OPERATE"] - metrics["CONSTRUCT_LONG_ASSET"],
+        _numeric(metrics.get(f"PARENT_NETPROFIT_{latest_year}", np.nan)),
+    )
+    metrics["ocf_to_profit"] = _safe_div(
+        metrics["NETCASH_OPERATE"],
         _numeric(metrics.get(f"PARENT_NETPROFIT_{latest_year}", np.nan)),
     )
     metrics["capex_intensity"] = _safe_div(
@@ -405,6 +410,8 @@ def _attach_valuation_history(
     if monthly_valuations.empty:
         metrics["pe_pct5y"] = np.nan
         metrics["pe_avg3y"] = np.nan
+        metrics["pe_history_months"] = np.nan
+        metrics["pe_pct_basis"] = "数据不足"
         return metrics
     history = monthly_valuations.copy()
     history["code"] = history["SECURITY_CODE"].astype(str).str.zfill(6)
@@ -414,18 +421,31 @@ def _attach_valuation_history(
     current = metrics.set_index("code")["pe_ttm"]
     pct_values: dict[str, float] = {}
     avg3_values: dict[str, float] = {}
+    history_months: dict[str, int] = {}
+    pct_basis: dict[str, str] = {}
     for code, group in history.groupby("code", sort=False):
         current_pe = current.get(code, np.nan)
         if not math.isfinite(float(current_pe)) or current_pe <= 0:
             continue
         values = group["pe"].dropna().to_numpy()
-        if len(values) >= 24:
+        history_months[code] = int(len(values))
+        if len(values) >= 3:
             pct_values[code] = float((values <= current_pe).mean() * 100)
+            if len(values) >= 48:
+                pct_basis[code] = "近五年"
+            elif len(values) >= 24:
+                pct_basis[code] = "近两年"
+            elif len(values) >= 12:
+                pct_basis[code] = "近一年"
+            else:
+                pct_basis[code] = "上市以来"
         recent = group[group["trade_date"] >= group["trade_date"].max() - pd.DateOffset(years=3)]
         if len(recent) >= 6:
             avg3_values[code] = float(recent["pe"].mean())
     metrics["pe_pct5y"] = metrics["code"].map(pct_values)
     metrics["pe_avg3y"] = metrics["code"].map(avg3_values)
+    metrics["pe_history_months"] = metrics["code"].map(history_months)
+    metrics["pe_pct_basis"] = metrics["code"].map(pct_basis).fillna("数据不足")
     return metrics
 
 

@@ -160,6 +160,8 @@ EXPERT_TEMPLATE_COLUMNS = [
     "total_mv",
     "pe_ttm",
     "pe_pct5y",
+    "pe_pct_basis",
+    "pe_history_months",
     "pb",
     "eps_yoy",
     "netprofit_yoy",
@@ -170,9 +172,11 @@ EXPERT_TEMPLATE_COLUMNS = [
     "roe_latest",
     "roe3_avg",
     "netmargin_3y_min",
+    "netmargin_latest",
     "gross_margin_stability",
     "roic_proxy",
     "fcf_conversion",
+    "ocf_to_profit",
     "capex_intensity",
     "debt_ratio",
     "current_ratio",
@@ -248,6 +252,16 @@ SECOND_STAGE_TEMPLATE_COLUMNS = [
     "pe_ttm",
     "pb",
     "total_mv",
+    "validation_status",
+    "validation_score",
+    "validation_source",
+    "validation_details",
+    "roe_source2",
+    "debt_ratio_source2",
+    "netmargin_source2",
+    "current_ratio_source2",
+    "ocf_to_profit_source2",
+    "close_source2",
     "comment",
     "risk_flags",
     "source_summary",
@@ -257,9 +271,21 @@ SECOND_STAGE_TEMPLATE_COLUMNS = [
 def ensure_templates() -> None:
     expert_path = TEMPLATE_DIR / "专家筛选模板.csv"
     second_path = TEMPLATE_DIR / "二阶段筛选模板.csv"
-    if not expert_path.exists():
+    expert_header = []
+    second_header = []
+    if expert_path.exists():
+        try:
+            expert_header = pd.read_csv(expert_path, nrows=0).columns.tolist()
+        except (pd.errors.EmptyDataError, OSError):
+            expert_header = []
+    if second_path.exists():
+        try:
+            second_header = pd.read_csv(second_path, nrows=0).columns.tolist()
+        except (pd.errors.EmptyDataError, OSError):
+            second_header = []
+    if expert_header != EXPERT_TEMPLATE_COLUMNS:
         save_csv(expert_path, pd.DataFrame(columns=EXPERT_TEMPLATE_COLUMNS))
-    if not second_path.exists():
+    if second_header != SECOND_STAGE_TEMPLATE_COLUMNS:
         save_csv(second_path, pd.DataFrame(columns=SECOND_STAGE_TEMPLATE_COLUMNS))
 
 

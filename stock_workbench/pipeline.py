@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-import math
 import gzip
+import json
+import math
 import os
 import pickle
 import threading
@@ -33,6 +34,7 @@ from .providers import (
     fetch_monthly_valuations,
     fetch_performance,
     fetch_price_history,
+    fetch_sina_financial_snapshot,
     fetch_valuation_snapshot,
 )
 from .scoring import (
@@ -76,6 +78,118 @@ LOCK_PATH = Path(__file__).resolve().parent.parent / "runtime" / "pipeline.lock"
 def latest_annual_year(target_date: str) -> int:
     target = pd.Timestamp(target_date)
     return target.year - 1 if target.month >= 5 else target.year - 2
+
+
+def cross_validate_candidate(
+    row: pd.Series,
+    secondary: dict[str, Any],
+    history: pd.DataFrame,
+    target_date: str,
+) -> dict[str, Any]:
+    if not secondary:
+        return {
+            "validation_status": "数据不足",
+            "validation_score": 0,
+            "validation_source": "新浪财经财务指标未返回",
+            "validation_details": "{}",
+            "roe_source2": np.nan,
+            "debt_ratio_source2": np.nan,
+            "netmargin_source2": np.nan,
+            "current_ratio_source2": np.nan,
+            "ocf_to_profit_source2": np.nan,
+            "close_source2": np.nan,
+        }
+    checks: dict[str, dict[str, Any]] = {}
+
+    def compare(
+        field: str,
+        local_value: Any,
+        remote_value: Any,
+        tolerance_abs: float,
+        tolerance_rel: float | None = None,
+    ) -> None:
+        try:
+            local = float(local_value)
+            remote = float(remote_value)
+        except (TypeError, ValueError):
+            return
+        if not math.isfinite(local) or not math.isfinite(remote):
+            return
+        difference = abs(local - remote)
+        relative = difference / max(abs(local), abs(remote), 1e-9)
+        passed = difference <= tolerance_abs
+        if tolerance_rel is not None:
+            passed = passed or relative <= tolerance_rel
+        checks[field] = {
+            "local": round(local, 4),
+            "secondary": round(remote, 4),
+            "difference": round(difference, 4),
+            "tolerance": tolerance_abs,
+            "passed": bool(passed),
+        }
+
+    compare("ROE", row.get("roe_latest"), secondary.get("roe"), 6.0)
+    compare(
+        "资产负债率",
+        row.get("debt_ratio"),
+        secondary.get("debt_ratio"),
+        1.0,
+    )
+    compare(
+        "销售净利率",
+        row.get("netmargin_latest"),
+        secondary.get("netmargin"),
+        1.0,
+    )
+    compare(
+        "流动比率",
+        row.get("current_ratio"),
+        secondary.get("current_ratio"),
+        0.15,
+        0.08,
+    )
+    compare(
+        "经营现金流/净利润",
+        row.get("ocf_to_profit"),
+        secondary.get("ocf_to_profit"),
+        0.2,
+        0.12,
+    )
+
+    close_secondary = np.nan
+    if not history.empty and "date" in history.columns:
+        point = history[history["date"].astype(str) == target_date]
+        if not point.empty:
+            close_secondary = float(
+                pd.to_numeric(point.iloc[-1]["close"], errors="coerce")
+            )
+            compare("收盘价", row.get("close"), close_secondary, 0.01, 0.005)
+
+    compared = len(checks)
+    passed_count = sum(bool(item["passed"]) for item in checks.values())
+    pass_ratio = passed_count / compared if compared else 0
+    if compared >= 4 and passed_count == compared:
+        status = "通过"
+    elif compared >= 3 and pass_ratio >= 0.75:
+        status = "部分通过"
+    elif compared:
+        status = "未通过"
+    else:
+        status = "数据不足"
+    return {
+        "validation_status": status,
+        "validation_score": round(pass_ratio * 100, 2),
+        "validation_source": "新浪财经财务指标 + 腾讯日线",
+        "validation_details": json.dumps(checks, ensure_ascii=False),
+        "roe_source2": secondary.get("roe"),
+        "debt_ratio_source2": secondary.get("debt_ratio"),
+        "netmargin_source2": secondary.get("netmargin"),
+        "current_ratio_source2": secondary.get("current_ratio"),
+        "ocf_to_profit_source2": secondary.get("ocf_to_profit"),
+        "close_source2": (
+            round(close_secondary, 4) if math.isfinite(close_secondary) else np.nan
+        ),
+    }
 
 
 def _clean_value(value: Any) -> Any:
@@ -637,6 +751,28 @@ class PipelineRunner:
                     f"候选日K {completed}/{len(codes)}",
                 )
 
+        validations: dict[str, dict[str, Any]] = {}
+        latest_year = int(state["latest_year"])
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            future_map = {
+                pool.submit(fetch_sina_financial_snapshot, code, latest_year): code
+                for code in codes
+            }
+            completed = 0
+            for future in as_completed(future_map):
+                code = future_map[future]
+                try:
+                    validations[code] = future.result()
+                except Exception:
+                    validations[code] = {}
+                completed += 1
+                self._stage_progress(
+                    status,
+                    "technical_market_sentiment",
+                    62 + completed / max(len(codes), 1) * 16,
+                    f"二次数据源核验 {completed}/{len(codes)}",
+                )
+
         industry_daily = scored.groupby("industry")["pct_change"].median()
         industry_pe_median = scored.groupby("industry")["pe_ttm"].median()
         records: list[dict[str, Any]] = []
@@ -676,13 +812,20 @@ class PipelineRunner:
             record.update(technical)
             record.update(market)
             record.update(sentiment)
+            validation = cross_validate_candidate(
+                row,
+                validations.get(code, {}),
+                history,
+                target_date,
+            )
+            record.update(validation)
             record.update(
                 {
                     "technical_score": tech_score,
                     "market_score": market_score,
                     "sentiment_score": sentiment_score,
                     "second_stage_score": total_score,
-                    "source_summary": "MCP抽查+东方财富数据中心+腾讯行情+新浪交易日历",
+                    "source_summary": "东方财富主源 + 新浪财务/腾讯日线二次核验 + MX MCP抽查",
                 }
             )
             risk_flags = []
@@ -694,6 +837,8 @@ class PipelineRunner:
                 risk_flags.append("中期回撤偏大")
             if not math.isfinite(float(row.get("fcf_conversion", np.nan))):
                 risk_flags.append("现金流数据不完整")
+            if validation["validation_status"] not in {"通过", "部分通过"}:
+                risk_flags.append(f"二次核验{validation['validation_status']}")
             record["risk_flags"] = "、".join(risk_flags) if risk_flags else "未见硬性风险标签"
             record["comment"] = make_comment(
                 pd.Series(record), list(row["expert_names_list"])
@@ -704,15 +849,16 @@ class PipelineRunner:
         second = second.sort_values(
             ["expert_hits", "second_stage_score"], ascending=[False, False]
         ).reset_index(drop=True)
-        consensus = second[second["consensus"]].sort_values(
+        valid_pool = second["validation_status"].isin({"通过", "部分通过"})
+        consensus = second[second["consensus"] & valid_pool].sort_values(
             ["expert_hits", "second_stage_score"], ascending=[False, False]
         )
         pool_size = int(APP_CONFIG.get("final_pool_size", 6))
         selected = list(consensus.head(pool_size).index)
         if len(selected) < pool_size:
-            remaining = second.drop(index=selected, errors="ignore").sort_values(
-                "second_stage_score", ascending=False
-            )
+            remaining = second[
+                valid_pool & ~second.index.isin(selected)
+            ].sort_values("second_stage_score", ascending=False)
             selected.extend(remaining.head(pool_size - len(selected)).index.tolist())
         second["final_pool"] = second.index.isin(selected)
         second["final_rank"] = pd.Series(pd.NA, index=second.index, dtype="Int64")
@@ -733,6 +879,9 @@ class PipelineRunner:
         state["index_history"] = index_history
         status["counts"]["second_stage_candidates"] = int(len(second))
         status["counts"]["final_pool"] = int(second["final_pool"].sum())
+        status["counts"]["validation_passed"] = int(
+            second["validation_status"].isin({"通过", "部分通过"}).sum()
+        )
         market_regime = self._market_regime_summary(index_history, scored)
         state["market_regime"] = market_regime
         status["market_regime"] = market_regime
@@ -756,6 +905,13 @@ class PipelineRunner:
                     "state": "ok",
                     "last_success": datetime.now().isoformat(timespec="seconds"),
                     "rows": len(fetch_trade_date_count()),
+                    "target_date": target_date,
+                },
+                {
+                    "id": "sina_financial_validation",
+                    "state": "ok" if validations else "degraded",
+                    "last_success": datetime.now().isoformat(timespec="seconds"),
+                    "rows": len(validations),
                     "target_date": target_date,
                 },
             ]
@@ -852,6 +1008,9 @@ class PipelineRunner:
                 "comment",
                 "risk_flags",
                 "source_summary",
+                "validation_status",
+                "validation_source",
+                "validation_details",
             }
         ]
         for column in numeric_columns:

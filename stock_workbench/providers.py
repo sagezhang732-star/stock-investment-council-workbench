@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import threading
 import time
@@ -232,6 +233,53 @@ def fetch_dividends(report_date: str, force: bool = False) -> pd.DataFrame:
         sort_types="1",
         force=force,
     )
+
+
+def fetch_sina_financial_snapshot(
+    code: str, year: int, force: bool = False
+) -> dict[str, Any]:
+    code = _normalize_code(code)
+    cache = CACHE_DIR / "sina_financial" / f"{code}_{year}.json"
+    if cache.exists() and not force:
+        try:
+            return json.loads(cache.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+    frame = ak.stock_financial_analysis_indicator(
+        symbol=code,
+        start_year=str(year),
+    )
+    if frame.empty:
+        raise DataSourceError(f"新浪财务指标为空: {code}")
+    dates = frame["日期"].astype(str)
+    annual = frame[dates.str.startswith(f"{year}-") & dates.str.endswith("12-31")]
+    row = annual.iloc[-1] if not annual.empty else frame.iloc[-1]
+
+    def number(column: str) -> float | None:
+        if column not in frame.columns:
+            return None
+        try:
+            value = float(row[column])
+        except (TypeError, ValueError):
+            return None
+        return value if math.isfinite(value) else None
+
+    payload = {
+        "source": "新浪财经财务指标",
+        "code": code,
+        "period": str(row.get("日期", "")),
+        "roe": number("净资产收益率(%)"),
+        "debt_ratio": number("资产负债率(%)"),
+        "netmargin": number("销售净利率(%)"),
+        "current_ratio": number("流动比率"),
+        "ocf_to_profit": number("经营现金净流量与净利润的比率(%)"),
+    }
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return payload
 
 
 def month_end_trade_dates(start: str, end: str) -> list[str]:
