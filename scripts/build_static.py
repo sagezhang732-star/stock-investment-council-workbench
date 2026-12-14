@@ -55,10 +55,43 @@ def main() -> int:
         raise RuntimeError("缺少 latest_dashboard.json，请先运行本地筛选")
     write_json(SITE / "api" / "dashboard.json", dashboard)
 
-    status = load_json(ROOT / "runtime" / "status.json", {})
-    status["running"] = False
-    status["latest_snapshot"] = dashboard.get("snapshot_date")
-    status["generated_at"] = dashboard.get("generated_at")
+    stage_names = (
+        "universe",
+        "financials",
+        "expert_screen",
+        "cross_match",
+        "technical_market_sentiment",
+        "export_validate",
+    )
+    counts = dict(dashboard.get("counts", {}))
+    counts["validation_passed"] = sum(
+        1
+        for row in dashboard.get("second_stage", [])
+        if row.get("validation_status") in {"通过", "部分通过"}
+    )
+    status = {
+        "state": "complete",
+        "mode": "public-snapshot",
+        "target_date": dashboard.get("snapshot_date"),
+        "latest_snapshot": dashboard.get("snapshot_date"),
+        "generated_at": dashboard.get("generated_at"),
+        "completed_at": dashboard.get("generated_at"),
+        "running": False,
+        "percent": 100,
+        "message": "公网数据快照已发布",
+        "last_error": None,
+        "counts": counts,
+        "stages": {
+            name: {
+                "state": "complete",
+                "message": "已发布",
+                "progress": 100,
+                "started_at": None,
+                "completed_at": dashboard.get("generated_at"),
+            }
+            for name in stage_names
+        },
+    }
     write_json(SITE / "api" / "status.json", status)
 
     catalog = load_json(ROOT / "config" / "source_catalog.json", {})
