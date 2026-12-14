@@ -6,4 +6,9 @@ if (-not (Test-Path "runtime")) {
 }
 $python = (Get-Command python).Source
 & $python "run_daily.py" *>> "runtime\daily.log"
+try {
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\publish_public_snapshot.ps1" *>> "runtime\daily.log"
+} catch {
+    Add-Content -Path "runtime\daily.log" -Value "Public snapshot publish failed: $($_.Exception.Message)"
+}
 
