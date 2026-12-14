@@ -43,6 +43,9 @@ def main() -> int:
                 f"document.getElementById('modal-position').textContent.trim() === '{expected} / 6'"
             )
             if expected == 2:
+                page.wait_for_function(
+                    "document.getElementById('stock-modal-title').textContent.trim() === '悍高集团'"
+                )
                 metrics_text = page.locator("#modal-metrics").inner_text()
                 assert "PE分位（近一年）" in metrics_text
                 assert "双源核验" in metrics_text

@@ -5,7 +5,7 @@ import mimetypes
 import sys
 import threading
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,7 +23,6 @@ from .config import (
 from .pipeline import PipelineRunner
 from .providers import (
     completed_trade_date,
-    fetch_price_history,
     fetch_realtime_quotes,
 )
 from .storage import (
@@ -186,17 +185,6 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                 else ""
             )
             try:
-                today = datetime.now().strftime("%Y-%m-%d")
-                start = (datetime.now() - timedelta(days=460)).strftime("%Y-%m-%d")
-                live_history = fetch_price_history(
-                    code,
-                    start,
-                    today,
-                    force=True,
-                )
-                if not live_history.empty:
-                    price = live_history.to_dict(orient="records")
-                    kline_as_of = str(price[-1].get("date", ""))
                 quote = fetch_realtime_quotes([code])
                 if not quote.empty:
                     current = quote.iloc[-1]
