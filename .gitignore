@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+site/
+runtime/cache/
+runtime/status.json
+runtime/run_events.jsonl
+runtime/ui-artifacts/
+runtime/pipeline.lock
+*.log
+

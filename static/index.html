@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>股票投资评估天团</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102634'/%3E%3Cpath d='M16 18h32M16 32h32M16 46h32' stroke='%23f4f4ee' stroke-width='5'/%3E%3Cpath d='M24 12v40M40 12v40' stroke='%23c54538' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="回到总览">
+        <span class="brand-seal" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span>
+          <strong>投资评估天团</strong>
+          <small>沪深主板 · 个人操作台</small>
+        </span>
+      </a>
+      <nav class="primary-nav" id="primary-nav">
+        <button class="nav-item active" data-page="overview" aria-current="page">今日总览</button>
+        <button class="nav-item" data-page="experts">专家筛选</button>
+        <button class="nav-item" data-page="scoring">综合打分</button>
+        <button class="nav-item" data-page="process">过程信息</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="dot-line"><span class="status-dot" id="side-status-dot"></span><span id="side-status-text">正在连接本地引擎</span></div>
+        <p>仅供个人研究，不构成投资建议。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="market-tape" aria-label="市场状态">
+          <span class="tape-label">市场</span>
+          <strong id="market-regime">等待快照</strong>
+          <span id="market-detail">沪深300与市场广度</span>
+        </div>
+        <div class="topbar-meta">
+          <div><small>数据快照</small><strong id="snapshot-date">--</strong></div>
+          <div><small>本地时间</small><strong id="clock">--:--:--</strong></div>
+          <button class="btn btn-ghost" id="refresh-all">重跑全流程</button>
+        </div>
+      </header>
+
+      <section class="run-strip" id="run-strip">
+        <div class="run-summary">
+          <span class="run-pulse"></span>
+          <div>
+            <strong id="run-title">准备筛选</strong>
+            <span id="run-message">读取最近一个完整交易日</span>
+          </div>
+        </div>
+        <div class="run-progress"><i id="run-progress-fill"></i></div>
+        <strong class="run-percent" id="run-percent">0%</strong>
+      </section>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading dashboard-heading">
+          <div>
+            <h1>今日总览</h1>
+            <p class="page-lede">六位专家的筛选结果、交集与最终关注池。</p>
+          </div>
+          <p class="heading-note">财务指标回答“是不是好生意”，综合打分回答“现在是否值得关注”。所有结果固定在同一交易日快照。</p>
+        </div>
+
+        <div class="stat-spectrum" id="overview-stats"></div>
+
+        <div class="overview-grid">
+          <section class="panel final-panel">
+            <div class="panel-head">
+              <div><h2>优选关注池</h2></div>
+              <span class="pill" id="final-count">0 只</span>
+            </div>
+            <div id="final-pool" class="final-pool skeleton-block"></div>
+          </section>
+          <section class="panel matrix-panel">
+            <div class="panel-head">
+              <div><h2>专家交集</h2></div>
+              <span class="muted">Top10 重合数</span>
+            </div>
+            <div id="overlap-matrix" class="overlap-matrix skeleton-block"></div>
+            <div class="matrix-note">
+              <strong>共识规则</strong>
+              <span>至少两位专家共同选中，默认进入优选池；超出6只时按命中数与二阶段分排序。</span>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel stage-panel">
+          <div class="panel-head">
+            <div><h2>运行进度</h2></div>
+            <button class="btn btn-text" id="refresh-chain">刷新本链路</button>
+          </div>
+          <div class="stage-list" id="stage-list"></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-experts">
+        <div class="page-heading compact dashboard-heading">
+          <div><h1>专家筛选</h1><p class="page-lede">六套方法，各自排序。</p></div>
+          <p class="heading-note">每位专家使用独立权重和Top10。阈值决定基础质量，横截面分位区分同档公司。</p>
+        </div>
+        <div class="expert-tabs" id="expert-tabs"></div>
+        <div id="expert-content"></div>
+      </section>
+
+      <section class="page" id="page-scoring">
+        <div class="page-heading compact dashboard-heading">
+          <div><h1>综合打分</h1><p class="page-lede">用技术面、市场面和情绪面完成二次验证。</p></div>
+          <p class="heading-note">专家筛选看基本面与估值，综合打分看价格结构、相对强弱、市场环境和交易拥挤度。</p>
+        </div>
+        <div class="score-triplet" id="score-triplet"></div>
+        <section class="panel table-panel">
+          <div class="panel-head">
+            <div><h2>全部候选</h2></div>
+            <span class="muted" id="second-stage-count">0 只</span>
+          </div>
+          <div class="table-scroll"><table class="data-table" id="second-stage-table"></table></div>
+        </section>
+      </section>
+
+      <section class="page" id="page-process">
+        <div class="page-heading compact dashboard-heading">
+          <div><h1>过程信息</h1><p class="page-lede">信源、CSV与运行记录。</p></div>
+          <p class="heading-note">保留每列数据的来源与置信度，也保留每个交易日的筛选快照和运行状态。</p>
+        </div>
+        <div class="process-tabs" role="tablist" aria-label="过程信息分类">
+          <button class="process-tab active" id="process-tab-sources" data-process-tab="sources" role="tab" aria-selected="true" aria-controls="process-sources">信源记录</button>
+          <button class="process-tab" id="process-tab-files" data-process-tab="files" role="tab" aria-selected="false" aria-controls="process-files">CSV与运行日志</button>
+        </div>
+        <div class="process-view active" id="process-sources" role="tabpanel" aria-labelledby="process-tab-sources">
+          <div class="source-summary" id="source-summary"></div>
+          <div id="source-groups"></div>
+        </div>
+        <div class="process-view" id="process-files" role="tabpanel" aria-labelledby="process-tab-files">
+          <section class="panel table-panel">
+            <div class="panel-head"><div><h2>本地结果文件</h2></div><button class="btn btn-text" id="reload-files">重新读取</button></div>
+            <div class="table-scroll"><table class="data-table" id="files-table"></table></div>
+          </section>
+          <section class="panel event-panel">
+            <div class="panel-head"><div><h2>运行日志</h2></div></div>
+            <div id="event-log" class="event-log"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="stock-modal" aria-hidden="true">
+    <section class="stock-modal" role="dialog" aria-modal="true" aria-labelledby="stock-modal-title">
+      <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+      <div class="modal-head">
+        <div>
+          <p class="modal-code" id="modal-code">--</p>
+          <h2 id="stock-modal-title">股票详情</h2>
+        </div>
+        <div class="modal-head-tools">
+          <div class="modal-step-nav" aria-label="股票列表导航">
+            <button class="modal-step" id="stock-prev" type="button" aria-label="选择上一只股票">
+              <span aria-hidden="true">↑</span>上一只
+            </button>
+            <span class="modal-position" id="modal-position">1 / 1</span>
+            <button class="modal-step" id="stock-next" type="button" aria-label="选择下一只股票">
+              下一只<span aria-hidden="true">↓</span>
+            </button>
+          </div>
+          <div class="modal-score" id="modal-score"></div>
+        </div>
+      </div>
+      <div class="modal-grid">
+        <div class="chart-wrap">
+          <div class="chart-tools">
+            <span>前复权日K</span>
+            <div class="chart-legend" aria-label="均线与涨停图例">
+              <span><i class="legend-line ma5"></i>MA5</span>
+              <span><i class="legend-line ma10"></i>MA10</span>
+              <span><i class="legend-line ma20"></i>MA20</span>
+              <span><i class="legend-block limit"></i>涨停</span>
+            </div>
+            <span class="muted">悬停查看每日数据</span>
+          </div>
+          <svg id="kline-chart" viewBox="0 0 860 340" role="img" aria-label="日K线"></svg>
+        </div>
+        <div class="metric-rack" id="modal-metrics"></div>
+      </div>
+      <div class="modal-comment" id="modal-comment"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,246 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-14",
+  "confidence_scale": {
+    "A": "官方规则、原始方法论或可直接复核的权威结构化数据",
+    "B": "主流金融数据聚合源，适合自动采集并通过第二来源交叉校验",
+    "C": "辅助解释或社区信息，不作为核心数值依据"
+  },
+  "categories": [
+    {
+      "id": "methodology",
+      "name": "投资方法论",
+      "sources": [
+        {
+          "id": "munger_berkshire_1983",
+          "name": "Berkshire Hathaway 1983 Chairman Letter",
+          "publisher": "Berkshire Hathaway",
+          "url": "https://berkshirehathaway.com/letters/1983.html",
+          "confidence": "A",
+          "used_for": ["资本回报", "现金产出", "低杠杆", "所有者收益"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "munger_roic",
+          "name": "Ignoring the Noise and Focusing on Return on Invested Capital",
+          "publisher": "Osterweis",
+          "url": "https://www.osterweisprivateclient.com/insights/ROIC-2023",
+          "confidence": "A-",
+          "used_for": ["ROIC理念", "长期回报与资本回报关系"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "graham_aaii",
+          "name": "Value Investing: A Look at the Benjamin Graham Approach",
+          "publisher": "AAII",
+          "url": "https://www.aaii.com/files/journal/pdf/value-investing-a-look-at-the-benjamin-graham-approach.pdf",
+          "confidence": "A-",
+          "used_for": ["防御型投资者七项指标", "格雷厄姆数"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "fisher_scuttlebutt",
+          "name": "Phil Fisher and the Art of Scuttlebutt",
+          "publisher": "Forager Funds",
+          "url": "https://foragerfunds.com/news/phil-fisher-and-art-scuttlebutt/?format=pdf",
+          "confidence": "B+",
+          "used_for": ["费雪15要点", "研发", "利润率", "管理层"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "lynch_screen",
+          "name": "Peter Lynch Investing Screen",
+          "publisher": "GuruFocus",
+          "url": "https://www.gurufocus.com/news/129234/peter-lynch-investing-screen-searching-for-undiscovered-growth-stories-",
+          "confidence": "B+",
+          "used_for": ["林奇六类股票", "PEG", "存货与销售", "负债"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "neff_total_return",
+          "name": "Strategic Value Investing: John Neff",
+          "publisher": "GuruFocus",
+          "url": "https://www.gurufocus.com/news/943183/strategic-value-investing-john-neff",
+          "confidence": "B+",
+          "used_for": ["聂夫TRR", "相对低PE", "7%-20%增长", "股息"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "davis_double_play_cn",
+          "name": "戴维斯双击的公开解释",
+          "publisher": "上海证券报",
+          "url": "https://paper.cnstock.com/html/2011-02/09/content_80561.htm",
+          "confidence": "B+",
+          "used_for": ["戴维斯双击估值分解"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "davis_double_play",
+          "name": "Thoughts on Value and Growth",
+          "publisher": "GuruFocus",
+          "url": "https://www.gurufocus.com/news/245359/thoughts-on-value-and-growth",
+          "confidence": "B",
+          "used_for": ["EPS增长与PE重估的乘法关系"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "financial_mcp",
+      "name": "金融MCP与结构化数据",
+      "sources": [
+        {
+          "id": "mx_ds_mcp",
+          "name": "东方财富 MX DS MCP",
+          "publisher": "东方财富",
+          "url": "https://mxapi.eastmoney.com/mxds/mcp",
+          "confidence": "A-",
+          "role": "首选交叉校验与字段抽查",
+          "used_for": ["全市场行情", "估值", "财务", "事件", "研报片段"],
+          "runtime_note": "Codex会话中已验证；独立定时任务优先读取同名环境变量，未配置时自动回退结构化网页接口。",
+          "validation_file": "data/evidence/mcp_validation_2026-12-11.json",
+          "status": "verified_in_codex",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "eastmoney_datacenter",
+          "name": "东方财富数据中心",
+          "publisher": "东方财富",
+          "url": "https://data.eastmoney.com/",
+          "confidence": "A-",
+          "role": "自动运行主数据源",
+          "used_for": ["业绩报表", "资产负债表", "现金流量表", "分红", "历史估值"],
+          "status": "active",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "westock_mcp",
+          "name": "腾讯微证券 MCP",
+          "publisher": "腾讯",
+          "url": "https://stockbuddy.qq.com/cgi/cgi-bin/openai/mcp/mcp",
+          "confidence": "B+",
+          "role": "行情与风险事件交叉校验",
+          "used_for": ["行情", "风险标签", "公司事件", "财务三表", "综合评分"],
+          "runtime_note": "需要会话令牌；未配置时不阻塞主流程。",
+          "status": "verified_in_codex",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "alphapai_lite_mcp",
+          "name": "AlphaPai 个人版 MCP",
+          "publisher": "AlphaPai",
+          "url": "https://alphapai-idv.rabyte.cn/alpha/open-api/v1/personal/mcp",
+          "confidence": "B+",
+          "role": "公告、研报和投研召回",
+          "used_for": ["公告校验", "研报观点", "事件解释"],
+          "runtime_note": "需要会话令牌；用于后续高置信文本增强，不作为价格主源。",
+          "status": "verified_in_codex",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "tushare",
+          "name": "Tushare Pro",
+          "publisher": "Tushare",
+          "url": "https://tushare.pro/",
+          "confidence": "A-",
+          "role": "可选授权数据源",
+          "used_for": ["日线", "每日指标", "财务指标", "分红"],
+          "runtime_note": "需 TUSHARE_TOKEN 和接口积分；未配置时自动跳过。",
+          "status": "optional",
+          "verified_at": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "market_quotes",
+      "name": "行情与交易日历",
+      "sources": [
+        {
+          "id": "tencent_quotes",
+          "name": "腾讯证券行情",
+          "publisher": "腾讯",
+          "url": "https://gu.qq.com/",
+          "confidence": "B+",
+          "used_for": ["实时快照", "历史日线", "PE/PB", "市值", "换手率"],
+          "status": "active",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "sina_quotes",
+          "name": "新浪财经行情",
+          "publisher": "新浪财经",
+          "url": "https://finance.sina.com.cn/",
+          "confidence": "B",
+          "used_for": ["全市场快照交叉校验", "交易日历"],
+          "status": "active",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "eastmoney_value",
+          "name": "东方财富估值分析",
+          "publisher": "东方财富",
+          "url": "https://data.eastmoney.com/gzfx/",
+          "confidence": "A-",
+          "used_for": ["PE TTM", "PB", "总市值", "五年估值分位基础数据"],
+          "status": "active",
+          "verified_at": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "official",
+      "name": "官方规则与上市公司披露",
+      "sources": [
+        {
+          "id": "sse_rules_2026",
+          "name": "上海证券交易所2026年交易规则修订",
+          "publisher": "上交所",
+          "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml",
+          "confidence": "A",
+          "used_for": ["主板ST涨跌幅规则", "市场情绪阈值"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "szse_rules_2026",
+          "name": "深圳证券交易所2026年交易规则",
+          "publisher": "深交所",
+          "url": "http://investor.szse.cn/index/update/t20260706_621513.html",
+          "confidence": "A",
+          "used_for": ["主板ST涨跌幅规则", "市场情绪阈值"],
+          "status": "verified",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "cninfo",
+          "name": "巨潮资讯网",
+          "publisher": "深圳证券信息有限公司",
+          "url": "https://www.cninfo.com.cn/",
+          "confidence": "A",
+          "used_for": ["法定公告", "定期报告", "风险事件复核"],
+          "status": "registered",
+          "verified_at": "2026-12-14"
+        },
+        {
+          "id": "csrc",
+          "name": "中国证券监督管理委员会",
+          "publisher": "中国证监会",
+          "url": "https://www.csrc.gov.cn/",
+          "confidence": "A",
+          "used_for": ["监管处罚", "政策与规则核验"],
+          "status": "registered",
+          "verified_at": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}
+

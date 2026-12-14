@@ -1,0 +1,64 @@
+{
+  "snapshot_date": "2026-12-11",
+  "queried_at": "2026-12-14T11:13:00+08:00",
+  "source": "东方财富 MX DS MCP",
+  "purpose": "对最终关注池的收盘价、PE TTM、PB和总市值做第二来源交叉校验",
+  "result": "6/6股票的收盘价、PE TTM、PB和总市值与本地东方财富数据中心快照一致",
+  "stocks": [
+    {
+      "code": "605499",
+      "name": "东鹏饮料",
+      "close": 125.85,
+      "pe_ttm": 19.25,
+      "pb": 4.98,
+      "total_mv": 92399000000,
+      "local_match": true
+    },
+    {
+      "code": "001221",
+      "name": "悍高集团",
+      "close": 42.86,
+      "pe_ttm": 23.78,
+      "pb": 5.42,
+      "total_mv": 17144430000,
+      "local_match": true
+    },
+    {
+      "code": "000975",
+      "name": "山金国际",
+      "close": 25.35,
+      "pe_ttm": 18.93,
+      "pb": 4.22,
+      "total_mv": 70283570000,
+      "local_match": true
+    },
+    {
+      "code": "002001",
+      "name": "新和成",
+      "close": 25.48,
+      "pe_ttm": 10.71,
+      "pb": 2.14,
+      "total_mv": 78310780000,
+      "local_match": true
+    },
+    {
+      "code": "600989",
+      "name": "宝丰能源",
+      "close": 21.1,
+      "pe_ttm": 9.26,
+      "pb": 2.73,
+      "total_mv": 154733900000,
+      "local_match": true
+    },
+    {
+      "code": "603929",
+      "name": "亚翔集成",
+      "close": 88.59,
+      "pe_ttm": 15.24,
+      "pb": 8.1,
+      "total_mv": 18901560000,
+      "local_match": true
+    }
+  ]
+}
+

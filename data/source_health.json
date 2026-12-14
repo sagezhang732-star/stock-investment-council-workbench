@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-14T14:52:38",
+  "sources": [
+    {
+      "id": "eastmoney_datacenter",
+      "state": "ok",
+      "last_success": "2026-12-14T14:52:10",
+      "rows": 5583,
+      "target_date": "2026-12-11"
+    },
+    {
+      "id": "eastmoney_value",
+      "state": "ok",
+      "last_success": "2026-12-14T14:52:21",
+      "rows": 321911,
+      "target_date": "2026-12-11"
+    },
+    {
+      "id": "sina_quotes",
+      "state": "ok",
+      "last_success": "2026-12-14T14:52:38",
+      "rows": 8797,
+      "target_date": "2026-12-11"
+    },
+    {
+      "id": "tencent_quotes",
+      "state": "ok",
+      "last_success": "2026-12-14T14:52:38",
+      "rows": 15151,
+      "target_date": "2026-12-11"
+    }
+  ]
+}
