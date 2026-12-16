@@ -61,6 +61,13 @@ def main() -> int:
         page.get_by_role("button", name="专家筛选").click()
         page.wait_for_selector(".expert-tab")
         assert page.locator(".expert-tab").count() == 6
+        snapshot_date = page.locator("#snapshot-date").inner_text().strip()
+        for expert_index in range(6):
+            page.locator(".expert-tab").nth(expert_index).click()
+            page.wait_for_function(
+                "document.querySelectorAll('#expert-content .data-table tbody tr').length === 10"
+            )
+            assert page.locator("#snapshot-date").inner_text().strip() == snapshot_date
         page.locator(".expert-tab").nth(2).click()
         page.wait_for_selector("#expert-content .data-table tbody tr")
         assert page.locator("#expert-content .data-table tbody tr").count() == 10
@@ -102,6 +109,7 @@ def main() -> int:
         page.wait_for_selector("#second-stage-table tbody tr")
         assert page.locator("#second-stage-table tbody tr").count() >= 1
         assert page.locator(".triplet-card").count() == 3
+        assert page.locator("#snapshot-date").inner_text().strip() == snapshot_date
         page.wait_for_timeout(500)
         page.screenshot(path=str(ARTIFACTS / "second-stage.png"), full_page=True)
 

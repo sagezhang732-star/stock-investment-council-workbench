@@ -16,9 +16,12 @@ const state = {
 
 const APP_MODE = document.querySelector('meta[name="app-mode"]')?.content || "dynamic";
 const STATIC_MODE = APP_MODE === "static";
+const APP_VERSION = document.querySelector('meta[name="app-version"]')?.content || "";
 
-function assetUrl(path) {
-  return new URL(path, document.baseURI).href;
+function assetUrl(path, versioned = false) {
+  const url = new URL(path, document.baseURI);
+  if (versioned && APP_VERSION) url.searchParams.set("v", APP_VERSION);
+  return url.href;
 }
 
 const pageAliases = {
@@ -136,8 +139,11 @@ async function ensurePageData(name) {
 async function loadExperts() {
   try {
     const payload = await getJson(
-      STATIC_MODE ? assetUrl("api/experts.json") : "/api/experts"
+      STATIC_MODE ? assetUrl("api/experts.json", true) : "/api/experts"
     );
+    if (state.dashboard?.snapshot_date && payload.snapshot_date !== state.dashboard.snapshot_date) {
+      throw new Error("专家数据快照不一致，请刷新页面。");
+    }
     state.expertsData = payload.experts || {};
     renderExperts({ experts: state.expertsData });
   } catch (error) {
@@ -148,8 +154,11 @@ async function loadExperts() {
 async function loadScoring() {
   try {
     const payload = await getJson(
-      STATIC_MODE ? assetUrl("api/scoring.json") : "/api/scoring"
+      STATIC_MODE ? assetUrl("api/scoring.json", true) : "/api/scoring"
     );
+    if (state.dashboard?.snapshot_date && payload.snapshot_date !== state.dashboard.snapshot_date) {
+      throw new Error("综合打分数据快照不一致，请刷新页面。");
+    }
     state.scoringRows = payload.second_stage || [];
     renderSecondStage(state.scoringRows);
   } catch (error) {
@@ -159,7 +168,7 @@ async function loadScoring() {
 
 async function pollStatus() {
   try {
-    const status = await getJson(STATIC_MODE ? assetUrl("api/status.json") : "/api/status");
+    const status = await getJson(STATIC_MODE ? assetUrl("api/status.json", true) : "/api/status");
     state.status = status;
     renderStatus(status);
     state.lastError = null;
@@ -227,7 +236,7 @@ async function loadDashboard(force = false) {
   if (state.dashboard && !force) return;
   try {
     const dashboard = await getJson(
-      STATIC_MODE ? assetUrl("api/summary.json") : "/api/dashboard"
+      STATIC_MODE ? assetUrl("api/summary.json", true) : "/api/dashboard"
     );
     if (dashboard.state === "not_ready") return false;
     state.dashboard = dashboard;
@@ -448,7 +457,7 @@ async function loadSources(force = false) {
   if (state.sources && !force) return;
   try {
     state.sources = await getJson(
-      STATIC_MODE ? assetUrl("api/sources.json") : "/api/sources"
+      STATIC_MODE ? assetUrl("api/sources.json", true) : "/api/sources"
     );
     renderSources();
   } catch (error) { showToast(error.message); }
@@ -472,7 +481,7 @@ function renderSources() {
           const runtimeState = source.runtime?.state || source.status || "registered";
           return `<article class="source-row">
             <div class="confidence ${level}">${escapeHtml(source.confidence)}</div>
-            <div><strong>${escapeHtml(source.name)}</strong><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.url)}</a>${source.validation_file ? `<a href="${escapeHtml(assetUrl(`evidence/${source.validation_file.split("/").pop()}`))}" target="_blank">交叉校验记录</a>` : ""}</div>
+            <div><strong>${escapeHtml(source.name)}</strong><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.url)}</a>${source.validation_file ? `<a href="${escapeHtml(assetUrl(`evidence/${source.validation_file.split("/").pop()}`, true))}" target="_blank">交叉校验记录</a>` : ""}</div>
             <p>${escapeHtml((source.used_for || []).join(" · ") || source.role || "")}<br>${escapeHtml(source.publisher || "")} ${source.runtime_note ? "· " + escapeHtml(source.runtime_note) : ""}</p>
             <span class="source-state ${escapeHtml(runtimeState)}">${escapeHtml(runtimeState)}</span>
           </article>`;
@@ -484,12 +493,12 @@ function renderSources() {
 async function loadFiles() {
   try {
     const payload = await getJson(
-      STATIC_MODE ? assetUrl("api/files.json") : "/api/files"
+      STATIC_MODE ? assetUrl("api/files.json", true) : "/api/files"
     );
     state.files = payload.files || [];
     renderFiles();
     const events = await getJson(
-      STATIC_MODE ? assetUrl("api/events.json") : "/api/events"
+      STATIC_MODE ? assetUrl("api/events.json", true) : "/api/events"
     );
     renderEvents(events.events || []);
   } catch (error) { showToast(error.message); }
@@ -502,7 +511,7 @@ function renderFiles() {
       <td><strong>${escapeHtml(file.name)}</strong></td>
       <td class="num">${escapeHtml(fmt.time(file.updated_at))}</td>
       <td class="num">${(file.size/1024).toFixed(1)} KB</td>
-      <td><a class="tag jade" href="${escapeHtml(assetUrl(`files/${encodeURIComponent(file.name)}`))}">下载CSV</a></td>
+      <td><a class="tag jade" href="${escapeHtml(assetUrl(`files/${encodeURIComponent(file.name)}`, true))}">下载CSV</a></td>
     </tr>`).join("")}</tbody>`;
 }
 
@@ -608,7 +617,7 @@ async function loadStockModal(code) {
       try {
         state.priceCache.set(
           code,
-          await getJson(assetUrl(`api/prices/${encodeURIComponent(code)}.json`))
+          await getJson(assetUrl(`api/prices/${encodeURIComponent(code)}.json`, true))
         );
       } catch {
         state.priceCache.set(code, []);
@@ -891,6 +900,22 @@ async function bootstrap() {
         if (currentPage === "process") await loadSources(true);
       }
     }, 2500);
+  } else {
+    setInterval(async () => {
+      try {
+        const url = new URL("api/status.json", document.baseURI);
+        url.searchParams.set("ts", String(Date.now()));
+        const next = await getJson(url.href);
+        if (
+          next.latest_snapshot !== state.status?.latest_snapshot ||
+          next.generated_at !== state.status?.generated_at
+        ) {
+          location.replace(`${location.pathname}?v=${Date.now()}${location.hash}`);
+        }
+      } catch {
+        return;
+      }
+    }, 60000);
   }
 }
 

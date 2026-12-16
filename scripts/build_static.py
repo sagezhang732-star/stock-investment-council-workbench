@@ -33,6 +33,36 @@ def ensure_safe_site_path() -> None:
         raise RuntimeError(f"拒绝清理非项目站点目录: {resolved}")
 
 
+def validate_snapshot(dashboard: dict) -> None:
+    snapshot = dashboard.get("snapshot_date")
+    if not snapshot:
+        raise RuntimeError("快照缺少 snapshot_date")
+    experts = dashboard.get("experts") or {}
+    if set(experts) != {"munger", "davis", "fisher", "lynch", "graham", "neff"}:
+        raise RuntimeError(f"专家数据不完整: {sorted(experts)}")
+    for expert_id, expert in experts.items():
+        rows = expert.get("top10") or []
+        codes = {str(row.get("code")) for row in rows}
+        if len(rows) != 10 or len(codes) != 10:
+            raise RuntimeError(f"{expert_id} 的 Top10 不完整")
+    second = dashboard.get("second_stage") or []
+    if not second:
+        raise RuntimeError("综合打分候选为空")
+    expected_candidates = int((dashboard.get("counts") or {}).get("unique_expert_candidates", 0))
+    if len(second) != expected_candidates:
+        raise RuntimeError(
+            f"候选数量不一致: summary={expected_candidates}, scoring={len(second)}"
+        )
+    if len(dashboard.get("final_pool") or []) != 6:
+        raise RuntimeError("最终关注池不是6只")
+    for suffix in ("专家筛选", "二阶段评分"):
+        if not (EXPORT / f"{suffix}_{snapshot}.csv").exists():
+            raise RuntimeError(f"缺少 {suffix}_{snapshot}.csv")
+    prices = EXPORT / "prices" / str(snapshot)
+    if not prices.exists() or len(list(prices.glob("*.json"))) < expected_candidates:
+        raise RuntimeError("按股票拆分的价格历史不完整")
+
+
 def main() -> int:
     ensure_safe_site_path()
     if SITE.exists():
@@ -42,10 +72,18 @@ def main() -> int:
     shutil.copy2(STATIC / "styles.css", SITE / "styles.css")
     shutil.copy2(STATIC / "app.js", SITE / "app.js")
     index = (STATIC / "index.html").read_text(encoding="utf-8")
+    snapshot = str(load_json(EXPORT / "latest_dashboard.json", {}).get("snapshot_date", ""))
+    build_version = f"{snapshot}-{int(datetime.now().timestamp())}"
     index = index.replace(
         "</head>",
-        '  <meta name="app-mode" content="static">\n</head>',
+        f'  <meta name="app-mode" content="static">\n'
+        f'  <meta name="app-version" content="{build_version}">\n'
+        f'  <link rel="stylesheet" href="styles.css?v={build_version}">\n'
+        f'  <script src="app.js?v={build_version}" defer></script>\n'
+        "</head>",
     )
+    index = index.replace('  <link rel="stylesheet" href="styles.css">\n', "")
+    index = index.replace('  <script src="app.js" defer></script>\n', "")
     (SITE / "index.html").write_text(index, encoding="utf-8")
     (SITE / "404.html").write_text(index, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
@@ -53,6 +91,7 @@ def main() -> int:
     dashboard = load_json(EXPORT / "latest_dashboard.json", {})
     if not dashboard:
         raise RuntimeError("缺少 latest_dashboard.json，请先运行本地筛选")
+    validate_snapshot(dashboard)
     summary_keys = (
         "snapshot_date",
         "generated_at",
