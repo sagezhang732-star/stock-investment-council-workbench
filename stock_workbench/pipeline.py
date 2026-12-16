@@ -235,7 +235,13 @@ class PipelineRunner:
     def running(self) -> bool:
         return bool(self._thread and self._thread.is_alive())
 
-    def start(self, stage: str = "all", mode: str = "manual", force: bool = False) -> dict[str, Any]:
+    def start(
+        self,
+        stage: str = "all",
+        mode: str = "manual",
+        force: bool = False,
+        target_date: str | None = None,
+    ) -> dict[str, Any]:
         if stage not in {"all", *STAGE_ORDER}:
             raise ValueError(f"未知阶段: {stage}")
         with self._lock:
@@ -245,7 +251,7 @@ class PipelineRunner:
                         "accepted": False,
                         "message": "已有任务运行中；如需强制重启请使用重新刷新。",
                     }
-                self._queued = {"stage": stage, "mode": mode}
+                self._queued = {"stage": stage, "mode": mode, "target_date": target_date}
                 self._cancel.set()
                 return {
                     "accepted": True,
@@ -258,7 +264,7 @@ class PipelineRunner:
                 }
             self._thread = threading.Thread(
                 target=self._run_thread,
-                args=(stage, mode),
+                args=(stage, mode, target_date),
                 name=f"stock-pipeline-{uuid.uuid4().hex[:8]}",
                 daemon=True,
             )
@@ -266,9 +272,11 @@ class PipelineRunner:
             self._thread.start()
             return {"accepted": True, "message": "筛选任务已启动。"}
 
-    def _run_thread(self, stage: str, mode: str) -> None:
+    def _run_thread(
+        self, stage: str, mode: str, target_date: str | None = None
+    ) -> None:
         try:
-            self.run(stage=stage, mode=mode)
+            self.run(stage=stage, mode=mode, target_date=target_date)
         except Exception as exc:  # noqa: BLE001
             status = load_status()
             status["state"] = "failed"
@@ -294,22 +302,42 @@ class PipelineRunner:
                 queued = self._queued
                 self._queued = None
             if queued and not self._cancel.is_set():
-                self.start(queued["stage"], queued["mode"], force=False)
+                self.start(
+                    queued["stage"],
+                    queued["mode"],
+                    force=False,
+                    target_date=queued.get("target_date"),
+                )
             elif queued:
                 self._cancel.clear()
-                self.start(queued["stage"], queued["mode"], force=False)
+                self.start(
+                    queued["stage"],
+                    queued["mode"],
+                    force=False,
+                    target_date=queued.get("target_date"),
+                )
 
-    def run(self, stage: str = "all", mode: str = "manual") -> None:
+    def run(
+        self,
+        stage: str = "all",
+        mode: str = "manual",
+        target_date: str | None = None,
+    ) -> None:
         handle = self._acquire_process_lock()
         if handle is None:
             raise DataSourceError("已有另一个筛选任务正在运行")
         try:
-            self._run_locked(stage=stage, mode=mode)
+            self._run_locked(stage=stage, mode=mode, target_date=target_date)
         finally:
             self._release_process_lock(handle)
 
-    def _run_locked(self, stage: str = "all", mode: str = "manual") -> None:
-        target_date = completed_trade_date()
+    def _run_locked(
+        self,
+        stage: str = "all",
+        mode: str = "manual",
+        target_date: str | None = None,
+    ) -> None:
+        target_date = target_date or completed_trade_date()
         run_id = f"{target_date.replace('-', '')}-{datetime.now():%H%M%S}-{uuid.uuid4().hex[:6]}"
         status = default_status()
         status.update(
@@ -966,6 +994,14 @@ class PipelineRunner:
         save_csv(second_path, second_export)
 
         self._stage_progress(status, "export_validate", 75, "生成工作台展示数据")
+        price_dir = EXPORT_DIR / "prices" / target_date
+        price_dir.mkdir(parents=True, exist_ok=True)
+        for code, frame in state["histories"].items():
+            if not frame.empty:
+                dump_json(
+                    price_dir / f"{code}.json",
+                    frame_records(frame.tail(260)),
+                )
         dashboard = self._build_dashboard(state, expert_path, second_path)
         dump_json(EXPORT_DIR / f"dashboard_{target_date}.json", dashboard)
         dump_json(EXPORT_DIR / "latest_dashboard.json", dashboard)
@@ -1064,11 +1100,6 @@ class PipelineRunner:
                 )
                 row[right.short_name] = len(left_codes & right_codes)
             overlap_matrix.append(row)
-        history_payload = {
-            code: frame_records(frame.tail(260))
-            for code, frame in state["histories"].items()
-            if not frame.empty
-        }
         return {
             "snapshot_date": target_date,
             "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -1087,7 +1118,6 @@ class PipelineRunner:
             "overlap_matrix": overlap_matrix,
             "final_pool": finalists,
             "second_stage": all_second,
-            "price_history": history_payload,
             "files": {
                 "expert_csv": str(expert_path),
                 "second_stage_csv": str(second_path),

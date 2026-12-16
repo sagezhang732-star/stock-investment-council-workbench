@@ -38,6 +38,21 @@ _AUTOSTART_LOCK = threading.Lock()
 _LAST_AUTOSTART_CHECK = 0.0
 
 
+def dashboard_summary(payload: dict) -> dict:
+    keys = (
+        "snapshot_date",
+        "generated_at",
+        "market_regime",
+        "counts",
+        "overlap_matrix",
+        "final_pool",
+        "files",
+        "source_summary",
+        "disclaimer",
+    )
+    return {key: payload.get(key) for key in keys if key in payload}
+
+
 def maybe_autostart() -> None:
     global _LAST_AUTOSTART_CHECK
     now = time.monotonic()
@@ -139,7 +154,25 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                     status=HTTPStatus.ACCEPTED,
                 )
             else:
-                self.send_json(payload)
+                self.send_json(dashboard_summary(payload))
+            return
+        if path == "/api/experts":
+            payload = load_json(EXPORT_DIR / "latest_dashboard.json", {}) or {}
+            self.send_json(
+                {
+                    "snapshot_date": payload.get("snapshot_date"),
+                    "experts": payload.get("experts", {}),
+                }
+            )
+            return
+        if path == "/api/scoring":
+            payload = load_json(EXPORT_DIR / "latest_dashboard.json", {}) or {}
+            self.send_json(
+                {
+                    "snapshot_date": payload.get("snapshot_date"),
+                    "second_stage": payload.get("second_stage", []),
+                }
+            )
             return
         if path == "/api/sources":
             catalog = load_json(SOURCE_CATALOG_PATH, {})
@@ -179,6 +212,15 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                         [row for row in expert.get("top10", []) if str(row.get("code")) == code]
                     )
             price = dashboard.get("price_history", {}).get(code) or []
+            if not price:
+                snapshot = dashboard.get("snapshot_date")
+                price = (
+                    load_json(
+                        EXPORT_DIR / "prices" / str(snapshot) / f"{code}.json",
+                        [],
+                    )
+                    or []
+                )
             kline_as_of = (
                 max((row.get("date", "") for row in price), default="")
                 if price

@@ -5,7 +5,7 @@ $powershellPath = (Get-Command powershell.exe).Source
 $action = New-ScheduledTaskAction `
     -Execute $powershellPath `
     -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$scriptPath`""
-$trigger = New-ScheduledTaskTrigger -Daily -At "20:00"
+$trigger = New-ScheduledTaskTrigger -Daily -At "22:00"
 $settings = New-ScheduledTaskSettingsSet `
     -StartWhenAvailable `
     -DontStopIfGoingOnBatteries `
@@ -16,6 +16,6 @@ Register-ScheduledTask `
     -Action $action `
     -Trigger $trigger `
     -Settings $settings `
-    -Description "Stock investment workbench: refresh screening and CSV at 20:00." `
+    -Description "Stock investment workbench: refresh screening, CSV and public snapshot at 22:00." `
     -Force | Out-Null
-Write-Host "Registered StockInvestmentWorkbenchDaily at 20:00."
+Write-Host "Registered StockInvestmentWorkbenchDaily at 22:00."

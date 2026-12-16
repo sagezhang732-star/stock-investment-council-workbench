@@ -4,6 +4,7 @@ import csv
 import json
 import os
 import threading
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
@@ -41,7 +42,18 @@ def atomic_write_text(path: Path, text: str, encoding: str = "utf-8") -> None:
     temp = path.with_name(f"{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
     with _WRITE_LOCK:
         temp.write_text(text, encoding=encoding)
-        os.replace(temp, path)
+        for attempt in range(20):
+            try:
+                os.replace(temp, path)
+                break
+            except PermissionError:
+                if attempt == 19:
+                    try:
+                        temp.unlink(missing_ok=True)
+                    except OSError:
+                        pass
+                    raise
+                time.sleep(0.05 * (attempt + 1))
 
 
 def dump_json(path: Path, payload: Any) -> None:

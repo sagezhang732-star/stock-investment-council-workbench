@@ -6,7 +6,7 @@
   "consensus_min_experts": 2,
   "valuation_start_date": "2021-12-01",
   "history_start_date": "2025-06-01",
-  "schedule_time": "20:00",
+  "schedule_time": "22:00",
   "second_stage_weights": {
     "technical": 0.4,
     "market": 0.35,

@@ -22,7 +22,7 @@ def load_json(path: Path, default=None):
 def write_json(path: Path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2, default=str),
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=str),
         encoding="utf-8",
     )
 
@@ -53,7 +53,38 @@ def main() -> int:
     dashboard = load_json(EXPORT / "latest_dashboard.json", {})
     if not dashboard:
         raise RuntimeError("缺少 latest_dashboard.json，请先运行本地筛选")
-    write_json(SITE / "api" / "dashboard.json", dashboard)
+    summary_keys = (
+        "snapshot_date",
+        "generated_at",
+        "market_regime",
+        "counts",
+        "overlap_matrix",
+        "final_pool",
+        "source_summary",
+        "disclaimer",
+    )
+    write_json(
+        SITE / "api" / "summary.json",
+        {key: dashboard.get(key) for key in summary_keys if key in dashboard},
+    )
+    write_json(
+        SITE / "api" / "experts.json",
+        {
+            "snapshot_date": dashboard.get("snapshot_date"),
+            "experts": dashboard.get("experts", {}),
+        },
+    )
+    write_json(
+        SITE / "api" / "scoring.json",
+        {
+            "snapshot_date": dashboard.get("snapshot_date"),
+            "second_stage": dashboard.get("second_stage", []),
+        },
+    )
+    snapshot = dashboard.get("snapshot_date")
+    price_source = EXPORT / "prices" / str(snapshot)
+    if price_source.exists():
+        shutil.copytree(price_source, SITE / "api" / "prices")
 
     stage_names = (
         "universe",
@@ -103,8 +134,10 @@ def main() -> int:
     write_json(SITE / "api" / "sources.json", catalog)
 
     files = []
-    shutil.copytree(EXPORT, SITE / "files")
-    for path in sorted((SITE / "files").glob("*"), reverse=True):
+    (SITE / "files").mkdir(parents=True, exist_ok=True)
+    for source in sorted(EXPORT.glob("*.csv"), reverse=True):
+        path = SITE / "files" / source.name
+        shutil.copy2(source, path)
         files.append(
             {
                 "name": path.name,

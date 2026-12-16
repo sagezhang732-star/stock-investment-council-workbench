@@ -7,7 +7,12 @@ git add data\exports data\source_health.json data\templates
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
     $snapshot = Get-Date -Format "yyyy-MM-dd HH:mm"
-    git commit -m "Update public market snapshot $snapshot" *>> "runtime\publish.log"
-    git push origin main *>> "runtime\publish.log"
+    $previousPreference = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    git commit -m "Update public market snapshot $snapshot" 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
+    if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
+    git push origin main 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
+    if ($LASTEXITCODE -ne 0) { throw "git push failed" }
+    $ErrorActionPreference = $previousPreference
 }
 

@@ -12,11 +12,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", default="all")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--target-date", default=None)
     args = parser.parse_args()
-    target = completed_trade_date()
+    target = args.target_date or completed_trade_date()
     print(f"target trade date: {target}")
     try:
-        PipelineRunner().run(stage=args.stage, mode="scheduled")
+        PipelineRunner().run(
+            stage=args.stage,
+            mode="scheduled",
+            target_date=args.target_date,
+        )
     except Exception as exc:  # noqa: BLE001
         status = load_status()
         status["state"] = "failed"

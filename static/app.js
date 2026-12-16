@@ -1,8 +1,12 @@
 const state = {
   status: null,
   dashboard: null,
+  expertsData: null,
+  scoringRows: null,
   sources: null,
   files: [],
+  priceCache: new Map(),
+  loading: { experts: null, scoring: null, process: null },
   expert: "munger",
   modalCode: null,
   modalCodes: [],
@@ -106,12 +110,51 @@ function setPage(name) {
     top: 0,
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
   });
+  ensurePageData(name);
 }
 
 function initNav() {
   document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => setPage(btn.dataset.page)));
   const hash = pageAliases[location.hash.replace("#", "")];
   if (hash) setPage(hash);
+}
+
+async function ensurePageData(name) {
+  if (name === "experts" && !state.expertsData && !state.loading.experts) {
+    state.loading.experts = loadExperts().finally(() => { state.loading.experts = null; });
+  }
+  if (name === "scoring" && !state.scoringRows && !state.loading.scoring) {
+    state.loading.scoring = loadScoring().finally(() => { state.loading.scoring = null; });
+  }
+  if (name === "process" && !state.loading.process) {
+    state.loading.process = Promise.all([loadSources(), loadFiles()]).finally(() => {
+      state.loading.process = null;
+    });
+  }
+}
+
+async function loadExperts() {
+  try {
+    const payload = await getJson(
+      STATIC_MODE ? assetUrl("api/experts.json") : "/api/experts"
+    );
+    state.expertsData = payload.experts || {};
+    renderExperts({ experts: state.expertsData });
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+async function loadScoring() {
+  try {
+    const payload = await getJson(
+      STATIC_MODE ? assetUrl("api/scoring.json") : "/api/scoring"
+    );
+    state.scoringRows = payload.second_stage || [];
+    renderSecondStage(state.scoringRows);
+  } catch (error) {
+    showToast(error.message);
+  }
 }
 
 async function pollStatus() {
@@ -184,7 +227,7 @@ async function loadDashboard(force = false) {
   if (state.dashboard && !force) return;
   try {
     const dashboard = await getJson(
-      STATIC_MODE ? assetUrl("api/dashboard.json") : "/api/dashboard"
+      STATIC_MODE ? assetUrl("api/summary.json") : "/api/dashboard"
     );
     if (dashboard.state === "not_ready") return false;
     state.dashboard = dashboard;
@@ -205,8 +248,6 @@ function renderDashboard() {
   renderStats(d);
   renderFinalPool(d.final_pool || []);
   renderOverlap(d.overlap_matrix || []);
-  renderExperts(d);
-  renderSecondStage(d.second_stage || []);
 }
 
 function renderStats(d) {
@@ -283,7 +324,7 @@ function renderExperts(d) {
   expertButtons.forEach((btn, index) => {
     btn.addEventListener("click", () => {
       state.expert = btn.dataset.expert;
-      renderExperts(state.dashboard);
+      renderExperts({ experts: state.expertsData || {} });
     });
     btn.addEventListener("keydown", event => {
       if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
@@ -294,7 +335,7 @@ function renderExperts(d) {
       if (event.key === "Home") next = 0;
       if (event.key === "End") next = expertButtons.length - 1;
       state.expert = expertButtons[next].dataset.expert;
-      renderExperts(state.dashboard);
+      renderExperts({ experts: state.expertsData || {} });
       requestAnimationFrame(() => document.querySelector(`.expert-tab[data-expert="${state.expert}"]`)?.focus());
     });
   });
@@ -561,7 +602,20 @@ async function loadStockModal(code) {
   }
   if (requestToken !== modalLoadToken) return;
   const stock = detail?.stock || findStock(code) || { code };
-  const history = detail?.price_history || state.dashboard?.price_history?.[code] || [];
+  let history = detail?.price_history || [];
+  if (!history.length && STATIC_MODE) {
+    if (!state.priceCache.has(code)) {
+      try {
+        state.priceCache.set(
+          code,
+          await getJson(assetUrl(`api/prices/${encodeURIComponent(code)}.json`))
+        );
+      } catch {
+        state.priceCache.set(code, []);
+      }
+    }
+    history = state.priceCache.get(code) || [];
+  }
   const latestKlineDate = detail?.kline_as_of || history.at(-1)?.date || "--";
   document.getElementById("modal-code").textContent = `${stock.code || code} · ${stock.industry || "行业待同步"}`;
   document.getElementById("stock-modal-title").textContent = stock.name || "股票详情";
@@ -611,9 +665,11 @@ async function navigateStock(direction) {
 
 function findStock(code) {
   if (!state.dashboard) return null;
-  const second = (state.dashboard.second_stage || []).find(row => String(row.code) === String(code));
+  const finalStock = (state.dashboard.final_pool || []).find(row => String(row.code) === String(code));
+  if (finalStock) return finalStock;
+  const second = (state.scoringRows || []).find(row => String(row.code) === String(code));
   if (second) return second;
-  for (const expert of Object.values(state.dashboard.experts || {})) {
+  for (const expert of Object.values(state.expertsData || {})) {
     const found = (expert.top10 || []).find(row => String(row.code) === String(code));
     if (found) return found;
   }
@@ -817,15 +873,22 @@ async function bootstrap() {
   }
   await pollStatus();
   await loadDashboard();
-  await Promise.all([loadSources(), loadFiles()]);
+  await ensurePageData(pageAliases[location.hash.replace("#", "")] || "overview");
   if (!STATIC_MODE) {
     setInterval(async () => {
       const previousState = state.status?.state;
       const previousSnapshot = state.status?.latest_snapshot;
       await pollStatus();
       if (state.status?.state === "complete" && (previousState !== "complete" || previousSnapshot !== state.status?.latest_snapshot)) {
+        state.expertsData = null;
+        state.scoringRows = null;
+        state.priceCache.clear();
         await loadDashboard(true);
-        await loadFiles();
+        const currentPage = pageAliases[location.hash.replace("#", "")] || "overview";
+        if (currentPage === "experts") await loadExperts();
+        if (currentPage === "scoring") await loadScoring();
+        if (currentPage === "process") await loadFiles();
+        if (currentPage === "process") await loadSources(true);
       }
     }, 2500);
   }

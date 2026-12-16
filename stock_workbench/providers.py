@@ -450,13 +450,30 @@ def fetch_index_history(start: str, end: str, force: bool = False) -> pd.DataFra
             ]
             if not selected.empty and dates.max() >= pd.Timestamp(end):
                 return selected.reset_index(drop=True)
-    frame = ak.stock_zh_index_daily_tx(symbol="sh000300")
-    if frame.empty:
-        return frame
-    frame = frame.copy()
-    frame["date"] = pd.to_datetime(frame["date"], errors="coerce").dt.strftime(
-        "%Y-%m-%d"
-    )
+    url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
+    rows: list[list[Any]] = []
+    start_year = pd.Timestamp(start).year
+    end_year = pd.Timestamp(end).year
+    for year in range(start_year, end_year + 1):
+        params = {
+            "_var": f"kline_dayqfq{year}",
+            "param": f"sh000300,day,{year}-01-01,{year + 1}-12-31,640,qfq",
+            "r": str(time.time()),
+        }
+        response = CLIENT.session.get(
+            url, params=params, timeout=20, headers={"Referer": "https://gu.qq.com/"}
+        )
+        response.raise_for_status()
+        text = response.text
+        payload = json.loads(text[text.find("{") : text.rfind("}") + 1])
+        data = (payload.get("data") or {}).get("sh000300") or {}
+        values = data.get("qfqday") or data.get("day") or []
+        rows.extend([list(item[:6]) for item in values if len(item) >= 6])
+    if not rows:
+        raise DataSourceError("沪深300历史行情为空")
+    frame = pd.DataFrame(rows, columns=["date", "open", "close", "high", "low", "amount"])
+    frame["date"] = pd.to_datetime(frame["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+    frame = frame.drop_duplicates("date").sort_values("date")
     frame = frame[
         (pd.to_datetime(frame["date"]) >= pd.Timestamp(start))
         & (pd.to_datetime(frame["date"]) <= pd.Timestamp(end))
