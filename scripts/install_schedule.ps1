@@ -16,6 +16,6 @@ Register-ScheduledTask `
     -Action $action `
     -Trigger $trigger `
     -Settings $settings `
-    -Description "Stock investment workbench: refresh screening, CSV and public snapshot at 22:00." `
+    -Description "Stock investment workbench: run at 22:00 only when the Shanghai trading calendar says today is a trading day." `
     -Force | Out-Null
 Write-Host "Registered StockInvestmentWorkbenchDaily at 22:00."

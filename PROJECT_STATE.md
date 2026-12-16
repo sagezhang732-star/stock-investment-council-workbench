@@ -5,7 +5,7 @@
 ## 运行结构
 
 - 本机服务：`http://127.0.0.1:8765/`，Windows 登录任务 `StockInvestmentWorkbenchServer` 自动启动。
-- 每日任务：`StockInvestmentWorkbenchDaily`，每天 **22:00** 执行筛选并自动发布公网快照。
+- 每日任务：`StockInvestmentWorkbenchDaily`，每天 **22:00** 触发；入口先查交易日历，只有当天是交易日才筛选并自动发布公网快照，非交易日直接跳过。
 - 公网地址：`https://sagezhang732-star.github.io/stock-investment-council-workbench/`
 - 公开仓库：`https://github.com/sagezhang732-star/stock-investment-council-workbench`
 - 定时链路：筛选 → 双源核验 → 导出 CSV/分段 JSON → 构建 `site/` → 推送 `main` → GitHub Actions 部署 Pages。

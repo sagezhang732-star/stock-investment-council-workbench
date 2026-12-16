@@ -3,9 +3,9 @@ from __future__ import annotations
 import argparse
 
 from stock_workbench.pipeline import PipelineRunner
-from stock_workbench.providers import completed_trade_date
-from stock_workbench.storage import load_status, save_status
-from datetime import datetime
+from stock_workbench.providers import completed_trade_date, is_trade_date
+from stock_workbench.storage import append_event, load_status, save_status
+from datetime import datetime, timedelta, timezone
 
 
 def main() -> int:
@@ -14,7 +14,20 @@ def main() -> int:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--target-date", default=None)
     args = parser.parse_args()
-    target = args.target_date or completed_trade_date()
+    now = datetime.now(timezone(timedelta(hours=8)))
+    if not args.target_date and not is_trade_date(now.date()):
+        message = f"{now:%Y-%m-%d} 非交易日，跳过筛选与公网发布"
+        print(message)
+        append_event(
+            {
+                "run_id": None,
+                "level": "info",
+                "stage": "scheduler",
+                "message": message,
+            }
+        )
+        return 2
+    target = args.target_date or completed_trade_date(now.replace(tzinfo=None))
     print(f"target trade date: {target}")
     try:
         PipelineRunner().run(

@@ -6,6 +6,14 @@ if (-not (Test-Path "runtime")) {
 }
 $python = (Get-Command python).Source
 & $python "run_daily.py" *>> "runtime\daily.log"
+$runExitCode = $LASTEXITCODE
+if ($runExitCode -eq 2) {
+    Add-Content -Path "runtime\daily.log" -Value "Non-trading day: screening and publishing skipped."
+    exit 0
+}
+if ($runExitCode -ne 0) {
+    exit $runExitCode
+}
 try {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\publish_public_snapshot.ps1" *>> "runtime\daily.log"
 } catch {

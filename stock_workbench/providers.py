@@ -5,7 +5,7 @@ import math
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -168,6 +168,17 @@ def completed_trade_date(now: datetime | None = None) -> str:
     if eligible.empty:
         raise DataSourceError("交易日历中没有可用日期")
     return eligible[-1].strftime("%Y-%m-%d")
+
+
+def is_trade_date(day: date | str | None = None) -> bool:
+    if day is None:
+        current = datetime.now(timezone(timedelta(hours=8))).date()
+    elif isinstance(day, str):
+        current = datetime.strptime(day, "%Y-%m-%d").date()
+    else:
+        current = day
+    calendar = fetch_trade_calendar()
+    return pd.Timestamp(current) in calendar
 
 
 def fetch_valuation_snapshot(trade_date: str, force: bool = False) -> pd.DataFrame:
