@@ -24,6 +24,7 @@
         <button class="nav-item active" data-page="overview" aria-current="page">今日总览</button>
         <button class="nav-item" data-page="experts">专家筛选</button>
         <button class="nav-item" data-page="scoring">综合打分</button>
+        <button class="nav-item" data-page="tracking">模拟跟踪</button>
         <button class="nav-item" data-page="process">过程信息</button>
       </nav>
       <div class="sidebar-foot">
@@ -121,6 +122,15 @@
           </div>
           <div class="table-scroll"><table class="data-table" id="second-stage-table"></table></div>
         </section>
+      </section>
+
+      <section class="page" id="page-tracking">
+        <div class="page-heading compact dashboard-heading">
+          <div><h1>模拟跟踪</h1><p class="page-lede">真实筛选结果自然形成哪些专家组，就跟踪哪些组合。</p></div>
+          <p class="heading-note">入选前五年回答历史长期表现，入选后净值回答真实选股时点能否兑现。两种时间方向分开计算、分开呈现。</p>
+        </div>
+        <div class="tracking-stat-spectrum" id="tracking-stats"></div>
+        <div id="tracking-content" class="tracking-content skeleton-block"></div>
       </section>
 
       <section class="page" id="page-process">

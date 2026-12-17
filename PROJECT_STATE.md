@@ -1,6 +1,6 @@
 # 项目当前状态
 
-更新时间：2026-12-16
+更新时间：2026-12-17
 
 ## 运行结构
 
@@ -8,7 +8,7 @@
 - 每日任务：`StockInvestmentWorkbenchDaily`，每天 **22:00** 触发；入口先查交易日历，只有当天是交易日才筛选并自动发布公网快照，非交易日直接跳过。
 - 公网地址：`https://sagezhang732-star.github.io/stock-investment-council-workbench/`
 - 公开仓库：`https://github.com/sagezhang732-star/stock-investment-council-workbench`
-- 定时链路：筛选 → 双源核验 → 导出 CSV/分段 JSON → 构建 `site/` → 推送 `main` → GitHub Actions 部署 Pages。
+- 定时链路：筛选 → 双源核验 → 导出 CSV/分段 JSON → 模拟跟踪结算与长期行情补齐 → 构建 `site/` → 推送 `main` → GitHub Actions 部署 Pages。
 
 ## 数据加载
 
@@ -17,6 +17,7 @@
 - 进入“综合打分”才加载候选总表。
 - 进入“过程信息”才加载信源、CSV 列表和运行日志。
 - 打开某只股票详情时才加载该股价格历史；本机动态版还会追加实时报价形成最新日 K。
+- 进入“模拟跟踪”才读取自然组合摘要；点击某个组合才读取该组合的账本详情，历史五年与入选后表现单独读取。
 - 全量明细仍保留在 CSV、`latest_dashboard.json` 和 `data/exports/prices/` 供追溯。
 - 公网构建会为 CSS、JS、JSON 和价格文件写入统一构建版本；已打开的页面每 60 秒检查快照版本，发现新发布后自动换版重载。
 - 发布门禁会逐个检查六位专家的 Top10、综合打分候选数量、最终池和对应日期 CSV，任何一项不一致都会阻止部署。
@@ -30,6 +31,17 @@
 - PE 历史不足五年时使用实际可用历史并标注“上市以来/近一年/近两年/近五年”；亏损或 PE 无效时才留空。
 - 专家候选使用东方财富主源，新浪财务与腾讯行情做二次核验；核验未通过或数据不足者不进入最终池。
 
+## 模拟跟踪
+
+- SQLite 账本：`data/tracking/tracking.sqlite3`，当前包含自然形成的专家组合、六个复核周期账户、持仓、交易、调仓和每日净值。
+- 组合只从正式优选 Top6 中实际出现的专家支持集合生成，不预设或补造尚未出现的组合。
+- 初始模拟资金 100 万元；下一交易日开盘结算；已持有股票不调整份额；退出净回款等额买入新增股票；买卖单边 2‰；允许小数份额。
+- 六档复核周期为 1周、1个月、3个月、6个月、12个月、24个月。24 个月仅为一年后的周期观察，不保证一定在 24 个月时卖出。
+- 入选前历史表现使用最长五年的前复权总回报序列；上市不足五年不参与五年平均。入选后表现以首个有效开盘价起算，按 5/20/60/120/250/750/1250 个交易日标记阶段。
+- 账本采用复权单位记账，现金分红视同再投资，不模拟真实股东行动进入现金账户。该口径在页面“规则与数据”中明示。
+- 每日导出 `模拟组合_日期.csv`、`历史五年表现_日期.csv`、`模拟跟踪持仓_日期.csv`、`模拟跟踪交易_日期.csv`、`模拟跟踪净值_日期.csv`。
+- 公网只发布聚合 JSON、组合详情和个股价格文件，不上传本机 SQLite。
+
 ## 常用验证
 
 ```powershell
@@ -37,5 +49,13 @@ node --check static\app.js
 python -m unittest discover -s tests -p "test_*.py" -v
 python tests\playwright_smoke.py
 ```
+
+模拟跟踪相关文件：
+
+- `stock_workbench/tracking.py`：SQLite 账本、周期结算、历史年化和前向表现。
+- `data/exports/tracking_latest.json`：模拟跟踪摘要。
+- `data/exports/tracking_performance_latest.json`：历史五年与入选后表现。
+- `data/exports/tracking_details/`：按自然组合拆分的账本详情。
+- `data/exports/tracking_prices/`：跟踪涉及股票的按需价格序列。
 
 公网静态回归：设置 `TEST_BASE_URL` 为 Pages 地址后运行 `tests\playwright_smoke.py`。

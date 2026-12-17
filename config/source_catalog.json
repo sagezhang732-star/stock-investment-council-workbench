@@ -169,7 +169,7 @@
           "publisher": "腾讯",
           "url": "https://gu.qq.com/",
           "confidence": "B+",
-          "used_for": ["实时快照", "历史日线", "PE/PB", "市值", "换手率"],
+          "used_for": ["实时快照", "历史日线", "PE/PB", "市值", "换手率", "五年总回报序列", "模拟组合日终估值"],
           "status": "active",
           "verified_at": "2026-12-14"
         },

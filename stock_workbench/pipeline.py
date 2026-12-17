@@ -70,6 +70,7 @@ STAGE_ORDER = [
     "cross_match",
     "technical_market_sentiment",
     "export_validate",
+    "tracking",
 ]
 STATE_CACHE_DIR = Path(__file__).resolve().parent.parent / "runtime" / "cache" / "state"
 LOCK_PATH = Path(__file__).resolve().parent.parent / "runtime" / "pipeline.lock"
@@ -429,6 +430,8 @@ class PipelineRunner:
                     self._stage_second_stage(state, status)
                 elif stage_id == "export_validate":
                     self._stage_export_validate(state, status)
+                elif stage_id == "tracking":
+                    self._stage_tracking(status)
                 self._save_state(target_date, state)
                 self._complete_stage(status, stage_id, idx)
             except Exception:
@@ -454,6 +457,30 @@ class PipelineRunner:
                     "message": "任务完成",
                 }
             )
+
+    def _stage_tracking(self, status: dict[str, Any]) -> None:
+        from .tracking import run_tracking
+
+        target_date = status["target_date"]
+        self._stage_progress(status, "tracking", 15, "读取自然生成的专家组并补齐长期行情")
+        dashboard = load_json(EXPORT_DIR / "latest_dashboard.json", {}) or {}
+        if not dashboard:
+            raise DataSourceError("缺少最新筛选快照，无法启动模拟跟踪")
+        if dashboard.get("snapshot_date") != target_date:
+            raise DataSourceError(
+                f"筛选快照日期 {dashboard.get('snapshot_date')} 与目标交易日 {target_date} 不一致"
+            )
+        self._stage_progress(status, "tracking", 35, "结算组合持仓与交易费用")
+        summary = run_tracking(dashboard, market_date=target_date)
+        status["counts"]["tracking_combos"] = int(summary["counts"]["observed_combos"])
+        status["counts"]["tracking_accounts"] = int(summary["counts"]["accounts"])
+        self._stage_progress(
+            status,
+            "tracking",
+            100,
+            f"已跟踪 {summary['counts']['observed_combos']} 个自然组合，"
+            f"{summary['counts']['accounts']} 个周期账户",
+        )
 
     def _state_path(self, target_date: str) -> Path:
         return STATE_CACHE_DIR / f"pipeline_{target_date}.pkl.gz"
@@ -486,6 +513,7 @@ class PipelineRunner:
             "cross_match": ["scored"],
             "technical_market_sentiment": ["scored"],
             "export_validate": ["scored", "second_stage"],
+            "tracking": ["scored", "second_stage"],
         }
         stage_id = STAGE_ORDER[start_index]
         required = required_by_stage.get(stage_id, [])

@@ -1,0 +1,563 @@
+{
+  "combo_id": "munger__lynch",
+  "display_name": "芒格＋林奇",
+  "expert_ids": [
+    "munger",
+    "lynch"
+  ],
+  "first_seen_date": "2026-12-15",
+  "last_seen_date": "2026-12-16",
+  "occurrence_count": 2,
+  "observations": [
+    {
+      "snapshot_date": "2026-12-16",
+      "stocks": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "final_rank": 6
+        }
+      ]
+    },
+    {
+      "snapshot_date": "2026-12-15",
+      "stocks": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "final_rank": 5
+        }
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "account_id": "munger__lynch__12m",
+      "horizon_key": "12m",
+      "horizon_label": "12个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-12-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.00686267913611,
+        "cash": 0.0,
+        "holdings_value": 1006862.6791361099,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": 0.6862679136109939,
+        "cumulative_return_pct": 0.6862679136109939,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.6862679136109939,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "shares": 11213.528000179416,
+          "price": 89.79,
+          "market_value": 1006862.6791361099,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": 0.6862679136109939,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "munger__lynch__12m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "munger__lynch__12m",
+          "date": "2026-12-16",
+          "nav": 1.00686267913611,
+          "cash": 0.0,
+          "holdings_value": 1006862.6791361099,
+          "daily_return_pct": 0.6862679136109939,
+          "cumulative_return_pct": 0.6862679136109939,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 25,
+          "account_id": "munger__lynch__12m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "603929",
+          "name": "亚翔集成",
+          "side": "BUY",
+          "price": 89.0,
+          "shares": 11213.528000179416,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "munger__lynch__1m",
+      "horizon_key": "1m",
+      "horizon_label": "1个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-01-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.00686267913611,
+        "cash": 0.0,
+        "holdings_value": 1006862.6791361099,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": 0.6862679136109939,
+        "cumulative_return_pct": 0.6862679136109939,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.6862679136109939,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "shares": 11213.528000179416,
+          "price": 89.79,
+          "market_value": 1006862.6791361099,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": 0.6862679136109939,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "munger__lynch__1m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "munger__lynch__1m",
+          "date": "2026-12-16",
+          "nav": 1.00686267913611,
+          "cash": 0.0,
+          "holdings_value": 1006862.6791361099,
+          "daily_return_pct": 0.6862679136109939,
+          "cumulative_return_pct": 0.6862679136109939,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 26,
+          "account_id": "munger__lynch__1m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "603929",
+          "name": "亚翔集成",
+          "side": "BUY",
+          "price": 89.0,
+          "shares": 11213.528000179416,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "munger__lynch__1w",
+      "horizon_key": "1w",
+      "horizon_label": "1周",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2026-12-28",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.00686267913611,
+        "cash": 0.0,
+        "holdings_value": 1006862.6791361099,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": 0.6862679136109939,
+        "cumulative_return_pct": 0.6862679136109939,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.6862679136109939,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "shares": 11213.528000179416,
+          "price": 89.79,
+          "market_value": 1006862.6791361099,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": 0.6862679136109939,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "munger__lynch__1w",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "munger__lynch__1w",
+          "date": "2026-12-16",
+          "nav": 1.00686267913611,
+          "cash": 0.0,
+          "holdings_value": 1006862.6791361099,
+          "daily_return_pct": 0.6862679136109939,
+          "cumulative_return_pct": 0.6862679136109939,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 27,
+          "account_id": "munger__lynch__1w",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "603929",
+          "name": "亚翔集成",
+          "side": "BUY",
+          "price": 89.0,
+          "shares": 11213.528000179416,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "munger__lynch__24m",
+      "horizon_key": "24m",
+      "horizon_label": "24个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2028-12-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.00686267913611,
+        "cash": 0.0,
+        "holdings_value": 1006862.6791361099,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": 0.6862679136109939,
+        "cumulative_return_pct": 0.6862679136109939,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.6862679136109939,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "shares": 11213.528000179416,
+          "price": 89.79,
+          "market_value": 1006862.6791361099,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": 0.6862679136109939,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "munger__lynch__24m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "munger__lynch__24m",
+          "date": "2026-12-16",
+          "nav": 1.00686267913611,
+          "cash": 0.0,
+          "holdings_value": 1006862.6791361099,
+          "daily_return_pct": 0.6862679136109939,
+          "cumulative_return_pct": 0.6862679136109939,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 28,
+          "account_id": "munger__lynch__24m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "603929",
+          "name": "亚翔集成",
+          "side": "BUY",
+          "price": 89.0,
+          "shares": 11213.528000179416,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "munger__lynch__3m",
+      "horizon_key": "3m",
+      "horizon_label": "3个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-03-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.00686267913611,
+        "cash": 0.0,
+        "holdings_value": 1006862.6791361099,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": 0.6862679136109939,
+        "cumulative_return_pct": 0.6862679136109939,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.6862679136109939,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "shares": 11213.528000179416,
+          "price": 89.79,
+          "market_value": 1006862.6791361099,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": 0.6862679136109939,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "munger__lynch__3m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "munger__lynch__3m",
+          "date": "2026-12-16",
+          "nav": 1.00686267913611,
+          "cash": 0.0,
+          "holdings_value": 1006862.6791361099,
+          "daily_return_pct": 0.6862679136109939,
+          "cumulative_return_pct": 0.6862679136109939,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 29,
+          "account_id": "munger__lynch__3m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "603929",
+          "name": "亚翔集成",
+          "side": "BUY",
+          "price": 89.0,
+          "shares": 11213.528000179416,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "munger__lynch__6m",
+      "horizon_key": "6m",
+      "horizon_label": "6个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-06-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.00686267913611,
+        "cash": 0.0,
+        "holdings_value": 1006862.6791361099,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": 0.6862679136109939,
+        "cumulative_return_pct": 0.6862679136109939,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.6862679136109939,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "603929",
+          "name": "亚翔集成",
+          "shares": 11213.528000179416,
+          "price": 89.79,
+          "market_value": 1006862.6791361099,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": 0.6862679136109939,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "munger__lynch__6m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "munger__lynch__6m",
+          "date": "2026-12-16",
+          "nav": 1.00686267913611,
+          "cash": 0.0,
+          "holdings_value": 1006862.6791361099,
+          "daily_return_pct": 0.6862679136109939,
+          "cumulative_return_pct": 0.6862679136109939,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 30,
+          "account_id": "munger__lynch__6m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "603929",
+          "name": "亚翔集成",
+          "side": "BUY",
+          "price": 89.0,
+          "shares": 11213.528000179416,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    }
+  ]
+}

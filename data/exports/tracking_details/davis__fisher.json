@@ -1,0 +1,295 @@
+{
+  "combo_id": "davis__fisher",
+  "display_name": "戴维斯＋费雪",
+  "expert_ids": [
+    "davis",
+    "fisher"
+  ],
+  "first_seen_date": "2026-12-16",
+  "last_seen_date": "2026-12-16",
+  "occurrence_count": 1,
+  "observations": [
+    {
+      "snapshot_date": "2026-12-16",
+      "stocks": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "final_rank": 5
+        }
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "account_id": "davis__fisher__12m",
+      "horizon_key": "12m",
+      "horizon_label": "12个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-16",
+      "entry_exec_date": "2026-12-17",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "davis__fisher__12m",
+          "date": "2026-12-16",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "davis__fisher__1m",
+      "horizon_key": "1m",
+      "horizon_label": "1个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-16",
+      "entry_exec_date": "2026-12-17",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "davis__fisher__1m",
+          "date": "2026-12-16",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "davis__fisher__1w",
+      "horizon_key": "1w",
+      "horizon_label": "1周",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-16",
+      "entry_exec_date": "2026-12-17",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "davis__fisher__1w",
+          "date": "2026-12-16",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "davis__fisher__24m",
+      "horizon_key": "24m",
+      "horizon_label": "24个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-16",
+      "entry_exec_date": "2026-12-17",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "davis__fisher__24m",
+          "date": "2026-12-16",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "davis__fisher__3m",
+      "horizon_key": "3m",
+      "horizon_label": "3个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-16",
+      "entry_exec_date": "2026-12-17",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "davis__fisher__3m",
+          "date": "2026-12-16",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "davis__fisher__6m",
+      "horizon_key": "6m",
+      "horizon_label": "6个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-16",
+      "entry_exec_date": "2026-12-17",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "davis__fisher__6m",
+          "date": "2026-12-16",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    }
+  ]
+}

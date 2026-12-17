@@ -58,9 +58,22 @@ def validate_snapshot(dashboard: dict) -> None:
     for suffix in ("专家筛选", "二阶段评分"):
         if not (EXPORT / f"{suffix}_{snapshot}.csv").exists():
             raise RuntimeError(f"缺少 {suffix}_{snapshot}.csv")
+    for suffix in ("模拟组合", "历史五年表现", "模拟跟踪持仓", "模拟跟踪净值", "模拟跟踪交易"):
+        candidates = sorted(EXPORT.glob(f"{suffix}_????-??-??.csv"))
+        if not candidates:
+            raise RuntimeError(f"缺少 {suffix} 模拟跟踪CSV")
     prices = EXPORT / "prices" / str(snapshot)
     if not prices.exists() or len(list(prices.glob("*.json"))) < expected_candidates:
         raise RuntimeError("按股票拆分的价格历史不完整")
+    tracking = load_json(EXPORT / "tracking_latest.json", {})
+    performance = load_json(EXPORT / "tracking_performance_latest.json", {})
+    if not tracking or tracking.get("snapshot_date") != snapshot:
+        raise RuntimeError("模拟跟踪摘要缺失或与筛选快照不一致")
+    if not performance or not performance.get("cohorts"):
+        raise RuntimeError("历史五年与入选后表现数据不完整")
+    for combo in tracking.get("combos", []):
+        if not (EXPORT / "tracking_details" / f"{combo['combo_id']}.json").exists():
+            raise RuntimeError(f"缺少组合详情: {combo['combo_id']}")
 
 
 def main() -> int:
@@ -120,10 +133,24 @@ def main() -> int:
             "second_stage": dashboard.get("second_stage", []),
         },
     )
+    tracking = load_json(EXPORT / "tracking_latest.json", {})
+    performance = load_json(EXPORT / "tracking_performance_latest.json", {})
+    write_json(SITE / "api" / "tracking.json", tracking)
+    write_json(SITE / "api" / "tracking-performance.json", performance)
+    detail_source = EXPORT / "tracking_details"
+    if detail_source.exists():
+        shutil.copytree(detail_source, SITE / "api" / "tracking")
     snapshot = dashboard.get("snapshot_date")
     price_source = EXPORT / "prices" / str(snapshot)
     if price_source.exists():
         shutil.copytree(price_source, SITE / "api" / "prices")
+    tracking_prices = EXPORT / "tracking_prices"
+    if tracking_prices.exists():
+        (SITE / "api" / "prices").mkdir(parents=True, exist_ok=True)
+        for source in tracking_prices.glob("*.json"):
+            target = SITE / "api" / "prices" / source.name
+            if not target.exists():
+                shutil.copy2(source, target)
 
     stage_names = (
         "universe",
@@ -132,6 +159,7 @@ def main() -> int:
         "cross_match",
         "technical_market_sentiment",
         "export_validate",
+        "tracking",
     )
     counts = dict(dashboard.get("counts", {}))
     counts["validation_passed"] = sum(
@@ -154,7 +182,9 @@ def main() -> int:
         "stages": {
             name: {
                 "state": "complete",
-                "message": "已发布",
+                "message": "已发布" if name != "tracking" else (
+                    f"{tracking.get('counts', {}).get('observed_combos', 0)}个自然组合已发布"
+                ),
                 "progress": 100,
                 "started_at": None,
                 "completed_at": dashboard.get("generated_at"),

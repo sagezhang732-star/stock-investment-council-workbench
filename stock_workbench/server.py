@@ -174,6 +174,34 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                 }
             )
             return
+        if path == "/api/tracking":
+            payload = load_json(EXPORT_DIR / "tracking_latest.json")
+            if payload is None:
+                self.send_json(
+                    {"state": "not_ready", "message": "模拟跟踪尚未生成"},
+                    status=HTTPStatus.ACCEPTED,
+                )
+            else:
+                self.send_json(payload)
+            return
+        if path == "/api/tracking/performance":
+            payload = load_json(EXPORT_DIR / "tracking_performance_latest.json")
+            if payload is None:
+                self.send_json(
+                    {"state": "not_ready", "message": "历史表现尚未生成"},
+                    status=HTTPStatus.ACCEPTED,
+                )
+            else:
+                self.send_json(payload)
+            return
+        if path.startswith("/api/tracking/"):
+            combo_id = Path(path.rsplit("/", 1)[-1]).stem
+            payload = load_json(EXPORT_DIR / "tracking_details" / f"{combo_id}.json")
+            if payload is None:
+                self.send_json({"error": "未找到组合档案"}, status=404)
+            else:
+                self.send_json(payload)
+            return
         if path == "/api/sources":
             catalog = load_json(SOURCE_CATALOG_PATH, {})
             health = load_json(SOURCE_HEALTH_PATH, {"sources": []})
@@ -211,6 +239,16 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                     rows.extend(
                         [row for row in expert.get("top10", []) if str(row.get("code")) == code]
                     )
+            if not rows:
+                performance = load_json(EXPORT_DIR / "tracking_performance_latest.json", {}) or {}
+                for cohort in performance.get("cohorts", []):
+                    match = next(
+                        (row for row in cohort.get("stocks", []) if str(row.get("code")) == code),
+                        None,
+                    )
+                    if match:
+                        rows.append({"code": match["code"], "name": match["name"]})
+                        break
             price = dashboard.get("price_history", {}).get(code) or []
             if not price:
                 snapshot = dashboard.get("snapshot_date")
@@ -221,6 +259,8 @@ class WorkbenchHandler(SimpleHTTPRequestHandler):
                     )
                     or []
                 )
+            if not price:
+                price = load_json(EXPORT_DIR / "tracking_prices" / f"{code}.json", []) or []
             kline_as_of = (
                 max((row.get("date", "") for row in price), default="")
                 if price

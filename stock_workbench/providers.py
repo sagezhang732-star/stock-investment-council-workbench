@@ -433,12 +433,36 @@ def fetch_price_history(
                 (cached_dates >= pd.Timestamp(start)) & (cached_dates <= pd.Timestamp(end))
             ]
             return selected.reset_index(drop=True)
-    frame = ak.stock_zh_a_hist_tx(
-        symbol=ticker_with_market(code),
-        start_date=start,
-        end_date=end,
-        adjust="qfq",
-        timeout=20,
+    # 不直接调用 ak.stock_zh_a_hist_tx：其内部先用 requests.get 请求起始年份，
+    # 没有超时参数，线程池里偶发永久卡住。这里逐窗口直连同一腾讯接口，并为每次
+    # 请求显式设置超时与有限重试。
+    symbol = ticker_with_market(code)
+    url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
+    rows: list[list[Any]] = []
+    for year in range(pd.Timestamp(start).year, pd.Timestamp(end).year + 1):
+        params = {
+            "_var": f"kline_dayqfq{year}",
+            "param": f"{symbol},day,{year}-01-01,{year + 1}-12-31,640,qfq",
+            "r": str(time.time()),
+        }
+        response = CLIENT.session.get(
+            url,
+            params=params,
+            timeout=20,
+            headers={"Referer": "https://gu.qq.com/"},
+        )
+        response.raise_for_status()
+        text = response.text
+        payload = json.loads(text[text.find("{") : text.rfind("}") + 1])
+        data = (payload.get("data") or {}).get(symbol) or {}
+        values = data.get("qfqday") or data.get("day") or []
+        rows.extend([list(item[:6]) for item in values if len(item) >= 6])
+    frame = (
+        pd.DataFrame(rows, columns=["date", "open", "close", "high", "low", "amount"])
+        if rows
+        else pd.DataFrame(
+            columns=["date", "open", "close", "high", "low", "amount"]
+        )
     )
     if frame.empty:
         return frame
@@ -446,6 +470,12 @@ def fetch_price_history(
     frame["date"] = pd.to_datetime(frame["date"], errors="coerce").dt.strftime(
         "%Y-%m-%d"
     )
+    frame = frame.dropna(subset=["date"]).drop_duplicates("date", keep="last")
+    frame = frame[
+        (frame["date"] >= start) & (frame["date"] <= end)
+    ].sort_values("date").reset_index(drop=True)
+    for column in ("open", "close", "high", "low", "amount"):
+        frame[column] = pd.to_numeric(frame[column], errors="coerce")
     save_cached_csv(cache, frame)
     return frame
 
@@ -459,7 +489,11 @@ def fetch_index_history(start: str, end: str, force: bool = False) -> pd.DataFra
             selected = cached[
                 (dates >= pd.Timestamp(start)) & (dates <= pd.Timestamp(end))
             ]
-            if not selected.empty and dates.max() >= pd.Timestamp(end):
+            if (
+                not selected.empty
+                and dates.min() <= pd.Timestamp(start)
+                and dates.max() >= pd.Timestamp(end)
+            ):
                 return selected.reset_index(drop=True)
     url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
     rows: list[list[Any]] = []

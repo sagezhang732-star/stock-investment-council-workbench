@@ -166,6 +166,7 @@ STAGE_LABELS = {
     "cross_match": "交集分析",
     "technical_market_sentiment": "双源核验与综合打分",
     "export_validate": "落盘校验",
+    "tracking": "模拟跟踪",
 }
 
 SECOND_STAGE_WEIGHTS = APP_CONFIG.get(

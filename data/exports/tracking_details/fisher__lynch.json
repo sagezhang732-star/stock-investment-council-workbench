@@ -1,0 +1,919 @@
+{
+  "combo_id": "fisher__lynch",
+  "display_name": "费雪＋林奇",
+  "expert_ids": [
+    "fisher",
+    "lynch"
+  ],
+  "first_seen_date": "2026-12-15",
+  "last_seen_date": "2026-12-16",
+  "occurrence_count": 2,
+  "observations": [
+    {
+      "snapshot_date": "2026-12-16",
+      "stocks": [
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "final_rank": 2
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "final_rank": 3
+        },
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "final_rank": 4
+        }
+      ]
+    },
+    {
+      "snapshot_date": "2026-12-15",
+      "stocks": [
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "final_rank": 2
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "final_rank": 3
+        },
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "final_rank": 4
+        }
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "account_id": "fisher__lynch__12m",
+      "horizon_key": "12m",
+      "horizon_label": "12个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-12-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 0.9946893554170275,
+        "cash": 1.1641532182693481e-10,
+        "holdings_value": 994689.3554170274,
+        "cash_weight_pct": 1.1703686300948424e-14,
+        "daily_return_pct": -0.5310644582972479,
+        "cumulative_return_pct": -0.5310644582972479,
+        "drawdown_pct": -0.5310644582972479,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": -0.5310644582972479,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 12824.518016139398,
+          "price": 26.02,
+          "market_value": 333693.95877994713,
+          "weight_pct": 33.54755501933009,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.10818763398414699,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "shares": 7564.074518841656,
+          "price": 44.25,
+          "market_value": 334710.29745874327,
+          "weight_pct": 33.64973151023765,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.41308923762297667,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "shares": 2704.6178645419186,
+          "price": 120.64,
+          "market_value": 326285.0991783371,
+          "weight_pct": 32.80271347043226,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": -2.1144702464988674,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "fisher__lynch__12m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "fisher__lynch__12m",
+          "date": "2026-12-16",
+          "nav": 0.9946893554170275,
+          "cash": 1.1641532182693481e-10,
+          "holdings_value": 994689.3554170274,
+          "daily_return_pct": -0.5310644582972479,
+          "cumulative_return_pct": -0.5310644582972479,
+          "drawdown_pct": -0.5310644582972479,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 9,
+          "account_id": "fisher__lynch__12m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "000975",
+          "name": "山金国际",
+          "side": "BUY",
+          "price": 25.94,
+          "shares": 12824.518016139398,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 8,
+          "account_id": "fisher__lynch__12m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "side": "BUY",
+          "price": 123.0,
+          "shares": 2704.6178645419186,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 7,
+          "account_id": "fisher__lynch__12m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "001221",
+          "name": "悍高集团",
+          "side": "BUY",
+          "price": 43.98,
+          "shares": 7564.074518841656,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "fisher__lynch__1m",
+      "horizon_key": "1m",
+      "horizon_label": "1个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-01-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 0.9946893554170275,
+        "cash": 1.1641532182693481e-10,
+        "holdings_value": 994689.3554170274,
+        "cash_weight_pct": 1.1703686300948424e-14,
+        "daily_return_pct": -0.5310644582972479,
+        "cumulative_return_pct": -0.5310644582972479,
+        "drawdown_pct": -0.5310644582972479,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": -0.5310644582972479,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 12824.518016139398,
+          "price": 26.02,
+          "market_value": 333693.95877994713,
+          "weight_pct": 33.54755501933009,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.10818763398414699,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "shares": 7564.074518841656,
+          "price": 44.25,
+          "market_value": 334710.29745874327,
+          "weight_pct": 33.64973151023765,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.41308923762297667,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "shares": 2704.6178645419186,
+          "price": 120.64,
+          "market_value": 326285.0991783371,
+          "weight_pct": 32.80271347043226,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": -2.1144702464988674,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "fisher__lynch__1m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "fisher__lynch__1m",
+          "date": "2026-12-16",
+          "nav": 0.9946893554170275,
+          "cash": 1.1641532182693481e-10,
+          "holdings_value": 994689.3554170274,
+          "daily_return_pct": -0.5310644582972479,
+          "cumulative_return_pct": -0.5310644582972479,
+          "drawdown_pct": -0.5310644582972479,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 12,
+          "account_id": "fisher__lynch__1m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "000975",
+          "name": "山金国际",
+          "side": "BUY",
+          "price": 25.94,
+          "shares": 12824.518016139398,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 11,
+          "account_id": "fisher__lynch__1m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "side": "BUY",
+          "price": 123.0,
+          "shares": 2704.6178645419186,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 10,
+          "account_id": "fisher__lynch__1m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "001221",
+          "name": "悍高集团",
+          "side": "BUY",
+          "price": 43.98,
+          "shares": 7564.074518841656,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "fisher__lynch__1w",
+      "horizon_key": "1w",
+      "horizon_label": "1周",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2026-12-28",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 0.9946893554170275,
+        "cash": 1.1641532182693481e-10,
+        "holdings_value": 994689.3554170274,
+        "cash_weight_pct": 1.1703686300948424e-14,
+        "daily_return_pct": -0.5310644582972479,
+        "cumulative_return_pct": -0.5310644582972479,
+        "drawdown_pct": -0.5310644582972479,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": -0.5310644582972479,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 12824.518016139398,
+          "price": 26.02,
+          "market_value": 333693.95877994713,
+          "weight_pct": 33.54755501933009,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.10818763398414699,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "shares": 7564.074518841656,
+          "price": 44.25,
+          "market_value": 334710.29745874327,
+          "weight_pct": 33.64973151023765,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.41308923762297667,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "shares": 2704.6178645419186,
+          "price": 120.64,
+          "market_value": 326285.0991783371,
+          "weight_pct": 32.80271347043226,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": -2.1144702464988674,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "fisher__lynch__1w",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "fisher__lynch__1w",
+          "date": "2026-12-16",
+          "nav": 0.9946893554170275,
+          "cash": 1.1641532182693481e-10,
+          "holdings_value": 994689.3554170274,
+          "daily_return_pct": -0.5310644582972479,
+          "cumulative_return_pct": -0.5310644582972479,
+          "drawdown_pct": -0.5310644582972479,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 15,
+          "account_id": "fisher__lynch__1w",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "000975",
+          "name": "山金国际",
+          "side": "BUY",
+          "price": 25.94,
+          "shares": 12824.518016139398,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 14,
+          "account_id": "fisher__lynch__1w",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "side": "BUY",
+          "price": 123.0,
+          "shares": 2704.6178645419186,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 13,
+          "account_id": "fisher__lynch__1w",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "001221",
+          "name": "悍高集团",
+          "side": "BUY",
+          "price": 43.98,
+          "shares": 7564.074518841656,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "fisher__lynch__24m",
+      "horizon_key": "24m",
+      "horizon_label": "24个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2028-12-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 0.9946893554170275,
+        "cash": 1.1641532182693481e-10,
+        "holdings_value": 994689.3554170274,
+        "cash_weight_pct": 1.1703686300948424e-14,
+        "daily_return_pct": -0.5310644582972479,
+        "cumulative_return_pct": -0.5310644582972479,
+        "drawdown_pct": -0.5310644582972479,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": -0.5310644582972479,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 12824.518016139398,
+          "price": 26.02,
+          "market_value": 333693.95877994713,
+          "weight_pct": 33.54755501933009,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.10818763398414699,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "shares": 7564.074518841656,
+          "price": 44.25,
+          "market_value": 334710.29745874327,
+          "weight_pct": 33.64973151023765,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.41308923762297667,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "shares": 2704.6178645419186,
+          "price": 120.64,
+          "market_value": 326285.0991783371,
+          "weight_pct": 32.80271347043226,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": -2.1144702464988674,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "fisher__lynch__24m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "fisher__lynch__24m",
+          "date": "2026-12-16",
+          "nav": 0.9946893554170275,
+          "cash": 1.1641532182693481e-10,
+          "holdings_value": 994689.3554170274,
+          "daily_return_pct": -0.5310644582972479,
+          "cumulative_return_pct": -0.5310644582972479,
+          "drawdown_pct": -0.5310644582972479,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 18,
+          "account_id": "fisher__lynch__24m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "000975",
+          "name": "山金国际",
+          "side": "BUY",
+          "price": 25.94,
+          "shares": 12824.518016139398,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 17,
+          "account_id": "fisher__lynch__24m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "side": "BUY",
+          "price": 123.0,
+          "shares": 2704.6178645419186,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 16,
+          "account_id": "fisher__lynch__24m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "001221",
+          "name": "悍高集团",
+          "side": "BUY",
+          "price": 43.98,
+          "shares": 7564.074518841656,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "fisher__lynch__3m",
+      "horizon_key": "3m",
+      "horizon_label": "3个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-03-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 0.9946893554170275,
+        "cash": 1.1641532182693481e-10,
+        "holdings_value": 994689.3554170274,
+        "cash_weight_pct": 1.1703686300948424e-14,
+        "daily_return_pct": -0.5310644582972479,
+        "cumulative_return_pct": -0.5310644582972479,
+        "drawdown_pct": -0.5310644582972479,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": -0.5310644582972479,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 12824.518016139398,
+          "price": 26.02,
+          "market_value": 333693.95877994713,
+          "weight_pct": 33.54755501933009,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.10818763398414699,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "shares": 7564.074518841656,
+          "price": 44.25,
+          "market_value": 334710.29745874327,
+          "weight_pct": 33.64973151023765,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.41308923762297667,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "shares": 2704.6178645419186,
+          "price": 120.64,
+          "market_value": 326285.0991783371,
+          "weight_pct": 32.80271347043226,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": -2.1144702464988674,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "fisher__lynch__3m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "fisher__lynch__3m",
+          "date": "2026-12-16",
+          "nav": 0.9946893554170275,
+          "cash": 1.1641532182693481e-10,
+          "holdings_value": 994689.3554170274,
+          "daily_return_pct": -0.5310644582972479,
+          "cumulative_return_pct": -0.5310644582972479,
+          "drawdown_pct": -0.5310644582972479,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 21,
+          "account_id": "fisher__lynch__3m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "000975",
+          "name": "山金国际",
+          "side": "BUY",
+          "price": 25.94,
+          "shares": 12824.518016139398,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 20,
+          "account_id": "fisher__lynch__3m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "side": "BUY",
+          "price": 123.0,
+          "shares": 2704.6178645419186,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 19,
+          "account_id": "fisher__lynch__3m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "001221",
+          "name": "悍高集团",
+          "side": "BUY",
+          "price": 43.98,
+          "shares": 7564.074518841656,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    },
+    {
+      "account_id": "fisher__lynch__6m",
+      "horizon_key": "6m",
+      "horizon_label": "6个月",
+      "status": "active",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-15",
+      "entry_exec_date": "2026-12-16",
+      "actual_entry_date": "2026-12-16",
+      "next_review_date": "2027-06-15",
+      "metrics": {
+        "latest_date": "2026-12-16",
+        "nav": 0.9946893554170275,
+        "cash": 1.1641532182693481e-10,
+        "holdings_value": 994689.3554170274,
+        "cash_weight_pct": 1.1703686300948424e-14,
+        "daily_return_pct": -0.5310644582972479,
+        "cumulative_return_pct": -0.5310644582972479,
+        "drawdown_pct": -0.5310644582972479,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": -0.5310644582972479,
+        "trading_days": 1
+      },
+      "positions": [
+        {
+          "code": "000975",
+          "name": "山金国际",
+          "shares": 12824.518016139398,
+          "price": 26.02,
+          "market_value": 333693.95877994713,
+          "weight_pct": 33.54755501933009,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.10818763398414699,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "001221",
+          "name": "悍高集团",
+          "shares": 7564.074518841656,
+          "price": 44.25,
+          "market_value": 334710.29745874327,
+          "weight_pct": 33.64973151023765,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": 0.41308923762297667,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        },
+        {
+          "code": "605499",
+          "name": "东鹏饮料",
+          "shares": 2704.6178645419186,
+          "price": 120.64,
+          "market_value": 326285.0991783371,
+          "weight_pct": 32.80271347043226,
+          "cost_basis": 333333.3333333333,
+          "unrealized_pnl_pct": -2.1144702464988674,
+          "first_entry_date": "2026-12-16",
+          "status": "normal"
+        }
+      ],
+      "nav_history": [
+        {
+          "account_id": "fisher__lynch__6m",
+          "date": "2026-12-15",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        },
+        {
+          "account_id": "fisher__lynch__6m",
+          "date": "2026-12-16",
+          "nav": 0.9946893554170275,
+          "cash": 1.1641532182693481e-10,
+          "holdings_value": 994689.3554170274,
+          "daily_return_pct": -0.5310644582972479,
+          "cumulative_return_pct": -0.5310644582972479,
+          "drawdown_pct": -0.5310644582972479,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
+        }
+      ],
+      "rebalances": [],
+      "trades": [
+        {
+          "id": 24,
+          "account_id": "fisher__lynch__6m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "000975",
+          "name": "山金国际",
+          "side": "BUY",
+          "price": 25.94,
+          "shares": 12824.518016139398,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 23,
+          "account_id": "fisher__lynch__6m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "side": "BUY",
+          "price": 123.0,
+          "shares": 2704.6178645419186,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        },
+        {
+          "id": 22,
+          "account_id": "fisher__lynch__6m",
+          "trade_date": "2026-12-16",
+          "signal_date": "2026-12-15",
+          "code": "001221",
+          "name": "悍高集团",
+          "side": "BUY",
+          "price": 43.98,
+          "shares": 7564.074518841656,
+          "gross_amount": 332667.997338656,
+          "fee": 665.3359946773271,
+          "net_cash": -333333.3333333333,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T10:11:50"
+        }
+      ]
+    }
+  ]
+}

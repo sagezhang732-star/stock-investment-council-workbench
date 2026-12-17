@@ -121,6 +121,7 @@ def default_status() -> dict[str, Any]:
                 "cross_match",
                 "technical_market_sentiment",
                 "export_validate",
+                "tracking",
             )
         },
         "counts": {},

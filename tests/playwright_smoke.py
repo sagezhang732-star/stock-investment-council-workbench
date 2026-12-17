@@ -113,6 +113,33 @@ def main() -> int:
         page.wait_for_timeout(500)
         page.screenshot(path=str(ARTIFACTS / "second-stage.png"), full_page=True)
 
+        page.get_by_role("button", name="模拟跟踪").click()
+        page.wait_for_selector(".natural-row")
+        page.wait_for_selector("#tracking-nav-chart path")
+        page.wait_for_selector(".performance-table tbody tr")
+        assert page.locator("#primary-nav .nav-item").all_inner_texts() == [
+            "今日总览", "专家筛选", "综合打分", "模拟跟踪", "过程信息"
+        ]
+        assert page.locator("#tracking-stats .stat-cell").count() == 4
+        assert page.locator(".tracking-combo-table tbody tr").count() >= 1
+        assert page.locator(".tracking-period-tab").count() == 6
+        assert page.locator(".tracking-metric").count() == 6
+        assert page.locator(".performance-table tbody tr").count() == 6
+        page.locator('[data-detail-tab="trades"]').click()
+        assert page.locator("#tracking-detail-body tbody tr").count() >= 1
+        page.locator('[data-detail-tab="positions"]').click()
+        performance_row = page.locator(".performance-table tbody tr").first
+        performance_row.click()
+        page.wait_for_selector("#stock-modal.open")
+        page.wait_for_selector("#kline-chart rect")
+        assert page.locator("#modal-position").inner_text().strip() == "1 / 6"
+        page.keyboard.press("Escape")
+        page.wait_for_function(
+            "document.getElementById('stock-modal').classList.contains('open') === false"
+        )
+        page.wait_for_timeout(350)
+        page.screenshot(path=str(ARTIFACTS / "tracking.png"), full_page=True)
+
         page.get_by_role("button", name="过程信息").click()
         page.wait_for_selector(".source-row")
         assert page.locator(".source-group").count() == 4
@@ -126,6 +153,8 @@ def main() -> int:
         mobile = browser.new_page(viewport={"width": 390, "height": 844})
         mobile.goto(BASE_URL, wait_until="networkidle")
         mobile.wait_for_selector(".final-row")
+        assert mobile.locator("#primary-nav .nav-item").count() == 5
+        assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         mobile.screenshot(path=str(ARTIFACTS / "mobile-overview.png"), full_page=True)
 
         browser.close()

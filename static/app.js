@@ -3,10 +3,17 @@ const state = {
   dashboard: null,
   expertsData: null,
   scoringRows: null,
+  tracking: null,
+  trackingPerformance: null,
+  trackingDetails: new Map(),
+  trackingCombo: null,
+  trackingHorizon: "1w",
+  trackingDetailTab: "positions",
+  cohortDate: null,
   sources: null,
   files: [],
   priceCache: new Map(),
-  loading: { experts: null, scoring: null, process: null },
+  loading: { experts: null, scoring: null, tracking: null, trackingPerformance: null, process: null },
   expert: "munger",
   modalCode: null,
   modalCodes: [],
@@ -28,6 +35,7 @@ const pageAliases = {
   overview: "overview",
   experts: "experts",
   scoring: "scoring",
+  tracking: "tracking",
   process: "process",
   "second-stage": "scoring",
   sources: "process",
@@ -129,6 +137,9 @@ async function ensurePageData(name) {
   if (name === "scoring" && !state.scoringRows && !state.loading.scoring) {
     state.loading.scoring = loadScoring().finally(() => { state.loading.scoring = null; });
   }
+  if (name === "tracking" && !state.tracking && !state.loading.tracking) {
+    state.loading.tracking = loadTracking().finally(() => { state.loading.tracking = null; });
+  }
   if (name === "process" && !state.loading.process) {
     state.loading.process = Promise.all([loadSources(), loadFiles()]).finally(() => {
       state.loading.process = null;
@@ -214,12 +225,14 @@ function renderStages(stages) {
   const container = document.getElementById("stage-list");
   const labels = {
     universe: "主数据快照", financials: "财务与估值", expert_screen: "六专家评分",
-    cross_match: "交集分析", technical_market_sentiment: "双源核验与打分", export_validate: "CSV与校验"
+    cross_match: "交集分析", technical_market_sentiment: "双源核验与打分", export_validate: "CSV与校验",
+    tracking: "模拟跟踪"
   };
   const descriptions = {
     universe: "主板范围、ST与停牌状态", financials: "十年财务、五年估值、七年分红",
     expert_screen: "权重归一与Top10", cross_match: "共识池与唯一候选",
-    technical_market_sentiment: "财务双源核验、K线与市场数据", export_validate: "CSV模板字段和最终池"
+    technical_market_sentiment: "财务双源核验、K线与市场数据", export_validate: "CSV模板字段和最终池",
+    tracking: "自然组合建档、长期行情与入选后净值"
   };
   container.innerHTML = Object.entries(labels).map(([key, label], index) => {
     const stage = stages[key] || {};
@@ -521,6 +534,499 @@ function renderEvents(events) {
   ).join("") : `<div class="empty-state">暂无运行日志</div>`;
 }
 
+const trackingStatusLabels = {
+  pending_entry: "待建仓", active: "跟踪中", dormant: "休眠",
+  normal: "正常", pending_sell: "停牌待卖", settled: "已结算"
+};
+
+function signedClass(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number === 0) return "";
+  return number > 0 ? "up" : "down";
+}
+
+function signedPct(value, digits = 2) {
+  return `<span class="${signedClass(value)}">${fmt.pct(value, digits)}</span>`;
+}
+
+function dateOnly(value) {
+  return value ? String(value).slice(0, 10) : "—";
+}
+
+function renderTrackingStats(summary) {
+  const counts = summary.counts || {};
+  const cells = [
+    ["已生成组合", counts.observed_combos || 0, "只统计真实出现过的专家集合"],
+    ["今日正式入选", counts.today_stocks || 0, `${summary.snapshot_date || "—"} 筛选快照`],
+    ["周期观察账户", counts.accounts || 0, `${(summary.horizons || []).length} 档复核周期`],
+    ["累计模拟交易", counts.trades || 0, "费用、现金与份额分别记账"]
+  ];
+  document.getElementById("tracking-stats").innerHTML = cells.map(([label, value, note]) =>
+    `<div class="stat-cell"><small>${label}</small><strong>${fmt.num(value, 0)}</strong><span>${note}</span></div>`
+  ).join("");
+}
+
+async function loadTracking(force = false) {
+  if (state.tracking && !force) return;
+  try {
+    const payload = await getJson(STATIC_MODE ? assetUrl("api/tracking.json", true) : "/api/tracking");
+    if (payload.state === "not_ready") {
+      document.getElementById("tracking-content").innerHTML =
+        `<div class="empty-state"><strong>等待首次跟踪</strong><span>下一轮完整筛选完成后，会按真实入选股票自动建档。</span></div>`;
+      return;
+    }
+    state.tracking = payload;
+    if (!payload.combos?.some(item => item.combo_id === state.trackingCombo)) {
+      state.trackingCombo = payload.combos?.[0]?.combo_id || null;
+    }
+    renderTracking();
+    if (!state.trackingPerformance) loadTrackingPerformance();
+    if (state.trackingCombo) await loadTrackingDetail(state.trackingCombo);
+  } catch (error) {
+    if (error.payload?.state === "not_ready") return;
+    showToast(error.message);
+  }
+}
+
+async function loadTrackingPerformance() {
+  if (state.loading.trackingPerformance) return state.loading.trackingPerformance;
+  state.loading.trackingPerformance = (async () => {
+    try {
+      const payload = await getJson(
+        STATIC_MODE ? assetUrl("api/tracking-performance.json", true) : "/api/tracking/performance"
+      );
+      if (payload.state === "not_ready") return;
+      state.trackingPerformance = payload;
+      if (!payload.cohorts?.some(item => item.snapshot_date === state.cohortDate)) {
+        state.cohortDate = payload.cohorts?.[0]?.snapshot_date || null;
+      }
+      renderTrackingPerformance();
+    } catch (error) {
+      showToast(error.message);
+    } finally {
+      state.loading.trackingPerformance = null;
+    }
+  })();
+  return state.loading.trackingPerformance;
+}
+
+async function loadTrackingDetail(comboId, force = false) {
+  if (!comboId) return;
+  const target = document.getElementById("tracking-detail");
+  if (!state.trackingDetails.has(comboId) || force) {
+    if (target) target.innerHTML = `<div class="empty-state">正在读取组合账本</div>`;
+  }
+  try {
+    let payload;
+    if (STATIC_MODE) {
+      payload = await getJson(assetUrl(`api/tracking/${encodeURIComponent(comboId)}.json`, !force));
+    } else {
+      payload = await getJson(`/api/tracking/${encodeURIComponent(comboId)}${force ? "?t=" + Date.now() : ""}`);
+    }
+    state.trackingDetails.set(comboId, payload);
+    if (state.trackingCombo === comboId) renderTrackingDetail(payload);
+  } catch (error) {
+    if (target) target.innerHTML = `<div class="empty-state">${escapeHtml(error.message)}</div>`;
+  }
+}
+
+function statusTag(status) {
+  const label = trackingStatusLabels[status] || status || "—";
+  const tone = status === "active" || status === "normal" || status === "settled" ? "jade"
+    : status === "pending_sell" || status === "pending_entry" ? "gold" : "";
+  return `<span class="tag ${tone}">${escapeHtml(label)}</span>`;
+}
+
+function renderTracking() {
+  const summary = state.tracking;
+  if (!summary) return;
+  renderTrackingStats(summary);
+  const container = document.getElementById("tracking-content");
+  container.classList.remove("skeleton-block");
+  const today = (summary.combos || []).filter(combo => combo.seen_today);
+  const naturalHtml = today.length ? today.map(combo => `
+    <article class="natural-row">
+      <div class="natural-copy">
+        <div><h3>${escapeHtml(combo.display_name)}</h3>${combo.is_new ? `<span class="tag red">本次新建档</span>` : `<span class="tag jade">已有档案</span>`}</div>
+        <p>${combo.latest_stocks.map(stock =>
+          `<button class="stock-chip" type="button" data-tracking-stock="${escapeHtml(stock.code)}">${escapeHtml(stock.name)} <small>${escapeHtml(stock.code)}</small></button>`
+        ).join("")}</p>
+      </div>
+      <button class="btn btn-text" type="button" data-open-combo="${escapeHtml(combo.combo_id)}">查看跟踪账本</button>
+    </article>`).join("") : `<div class="empty-state"><span>本次 Top6 尚未形成可归档组合。</span></div>`;
+
+  const comboRows = (summary.combos || []).map(combo => {
+    const selected = combo.combo_id === state.trackingCombo;
+    const accounts = combo.accounts || [];
+    const active = accounts.find(item => item.horizon_key === "1w") || accounts[0] || {};
+    return `<tr class="${selected ? "selected-row" : ""}" data-open-combo="${escapeHtml(combo.combo_id)}" tabindex="0" role="button" aria-label="查看${escapeHtml(combo.display_name)}组合档案">
+      <td class="table-stock"><strong>${escapeHtml(combo.display_name)}</strong><span>${combo.expert_count} 位专家 · ${combo.latest_stocks?.length || 0} 只股票</span></td>
+      <td class="num">${dateOnly(combo.first_seen_date)}</td>
+      <td class="num">${combo.occurrence_count} 次</td>
+      <td>${combo.seen_today ? statusTag(active.status || "pending_entry") : `<span class="tag">本期未见</span>`}</td>
+      <td class="num">${combo.best_horizon_key ? escapeHtml(accounts.find(item => item.horizon_key === combo.best_horizon_key)?.horizon_label || "—") : `<span class="missing">样本不足</span>`}</td>
+      <td class="num">${fmt.num(active.nav, 4)}</td>
+      <td class="num">${signedPct(active.cumulative_return_pct)}</td>
+    </tr>`;
+  }).join("");
+
+  container.innerHTML = `
+    <section class="panel tracking-natural-panel">
+      <div class="panel-head">
+        <div><h2>今日自然组合</h2><span class="muted">${summary.snapshot_date} · 只按正式优选 Top6 归组</span></div>
+        <button class="btn btn-text refresh-stage refresh-tracking" type="button" data-refresh-tracking>重新刷新</button>
+      </div>
+      <div class="natural-list">${naturalHtml}</div>
+    </section>
+
+    <section class="panel tracking-combination-panel">
+      <div class="panel-head">
+        <div><h2>已生成组合</h2><span class="muted">相同专家集合沿用同一档案，不预填尚未出现的组合</span></div>
+        <span class="pill">${(summary.combos || []).length} 个实际组合</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table tracking-combo-table">
+          <thead><tr><th>专家组合</th><th>首次出现</th><th>累计出现</th><th>当前状态</th><th>暂居较优周期</th><th>周度账户净值</th><th>累计收益</th></tr></thead>
+          <tbody>${comboRows || `<tr><td colspan="7"><div class="empty-state">等待自然组合</div></td></tr>`}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tracking-detail" class="tracking-detail"></section>
+    <section id="tracking-performance" class="tracking-performance"></section>
+  `;
+
+  const codes = (summary.today_stocks || []).map(stock => String(stock.code));
+  container.querySelectorAll("[data-tracking-stock]").forEach(button => {
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      openStockModal(button.dataset.trackingStock, codes);
+    });
+  });
+  container.querySelectorAll("[data-open-combo]").forEach(element => {
+    const activate = event => {
+      if (event.target.closest("[data-tracking-stock]")) return;
+      selectTrackingCombo(element.dataset.openCombo, true);
+    };
+    element.addEventListener("click", activate);
+    if (element.tagName === "TR") {
+      element.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate(event);
+        }
+      });
+    }
+  });
+  container.querySelector("[data-refresh-tracking]")?.addEventListener("click", () => refresh("tracking", true));
+  if (!state.trackingPerformance) {
+    document.getElementById("tracking-performance").innerHTML =
+      `<section class="panel"><div class="empty-state">正在读取历史五年与入选后表现</div></section>`;
+  } else {
+    renderTrackingPerformance();
+  }
+}
+
+function selectTrackingCombo(comboId, scroll = false) {
+  if (!comboId) return;
+  state.trackingCombo = comboId;
+  document.querySelectorAll(".tracking-combo-table tr[data-open-combo]").forEach(row => {
+    row.classList.toggle("selected-row", row.dataset.openCombo === comboId);
+  });
+  const detail = state.trackingDetails.get(comboId);
+  if (detail) renderTrackingDetail(detail);
+  else loadTrackingDetail(comboId);
+  if (scroll) {
+    requestAnimationFrame(() => document.getElementById("tracking-detail")?.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    }));
+  }
+}
+
+function renderTrackingDetail(detail) {
+  const target = document.getElementById("tracking-detail");
+  if (!target || !detail) return;
+  const periods = detail.periods || [];
+  if (!periods.some(item => item.horizon_key === state.trackingHorizon)) {
+    state.trackingHorizon = periods[0]?.horizon_key || "1w";
+  }
+  const period = periods.find(item => item.horizon_key === state.trackingHorizon) || periods[0];
+  if (!period) {
+    target.innerHTML = `<section class="panel"><div class="empty-state">该组合尚无周期账户</div></section>`;
+    return;
+  }
+  const m = period.metrics || {};
+  const cards = [
+    ["最新净值", fmt.num(m.nav, 4), m.latest_date ? `${m.latest_date} 收盘` : "等待建仓", ""],
+    ["累计收益", fmt.pct(m.cumulative_return_pct), "费后、前复权总回报单位", signedClass(m.cumulative_return_pct)],
+    ["当日收益", fmt.pct(m.daily_return_pct), `${m.trading_days || 0} 个净值日`, signedClass(m.daily_return_pct)],
+    ["相对沪深300", fmt.pct(m.excess_return_pct), m.benchmark_cumulative_pct === null ? "基准数据不足" : `基准 ${fmt.pct(m.benchmark_cumulative_pct)}`, signedClass(m.excess_return_pct)],
+    ["成立以来回撤", fmt.pct(m.drawdown_pct), "按每日净值计算", signedClass(m.drawdown_pct)],
+    ["下次复核", dateOnly(period.next_review_date), period.actual_entry_date ? `建仓 ${period.actual_entry_date}` : "等待下一交易日", ""]
+  ];
+  const periodTabs = (state.tracking?.horizons || periods.map(item => ({key: item.horizon_key, label: item.horizon_label})))
+    .map(horizon => `<button class="tracking-period-tab ${horizon.key === period.horizon_key ? "active" : ""}" type="button" data-horizon="${escapeHtml(horizon.key)}">${escapeHtml(horizon.label)}</button>`).join("");
+  const subTabs = [
+    ["positions", "当前持仓"], ["rebalances", "调仓记录"], ["trades", "交易流水"],
+    ["nav", "每日净值"], ["rules", "规则与数据"]
+  ];
+
+  target.innerHTML = `
+    <section class="panel tracking-account-panel">
+      <div class="tracking-account-head">
+        <div>
+          <p class="muted">自然形成组合档案 · 首次出现 ${escapeHtml(detail.first_seen_date)}</p>
+          <h2>${escapeHtml(detail.display_name)}</h2>
+          <p>累计出现 ${detail.occurrence_count} 次 · 账户 ${statusTag(period.status)} · ${period.entry_exec_date ? `计划入场 ${period.entry_exec_date}` : "等待下一交易日"}</p>
+        </div>
+        <div class="tracking-period-tabs" role="tablist" aria-label="复核周期">${periodTabs}</div>
+      </div>
+      <div class="tracking-metrics">${cards.map(([label,value,note,klass]) =>
+        `<div class="tracking-metric ${klass}"><small>${label}</small><strong>${value}</strong><span>${note}</span></div>`
+      ).join("")}</div>
+      <div class="tracking-account-meta">
+        <span>初始资金 ${fmt.money(period.initial_cash)}</span>
+        <span>现金占比 ${fmt.num(m.cash_weight_pct, 1)}%</span>
+        <span>累计费用 ${fmt.money((period.trades || []).reduce((sum, trade) => sum + Number(trade.fee || 0), 0))}</span>
+        <span>单边费用 ${fmt.num((state.tracking?.fee_rate || 0) * 100, 1)}‰</span>
+        <span>复权单位账本</span>
+      </div>
+      <div class="tracking-chart-wrap">
+        <div class="chart-tools"><span>费后净值与沪深300 · <b>${escapeHtml(dateOnly(m.latest_date))}</b></span><div class="chart-legend"><span><i class="legend-line tracking"></i>组合净值</span><span><i class="legend-line benchmark"></i>沪深300</span></div><span class="muted">悬停查看每日净值</span></div>
+        <svg id="tracking-nav-chart" viewBox="0 0 860 260" role="img" aria-label="${escapeHtml(detail.display_name)}模拟组合净值曲线"></svg>
+      </div>
+      <div class="tracking-subtabs" role="tablist" aria-label="组合账本">${subTabs.map(([key,label]) =>
+        `<button class="tracking-subtab ${key === state.trackingDetailTab ? "active" : ""}" type="button" data-detail-tab="${key}">${label}</button>`
+      ).join("")}</div>
+      <div id="tracking-detail-body">${renderTrackingDetailBody(period)}</div>
+    </section>`;
+
+  target.querySelectorAll("[data-horizon]").forEach(button => button.addEventListener("click", () => {
+    state.trackingHorizon = button.dataset.horizon;
+    renderTrackingDetail(detail);
+  }));
+  target.querySelectorAll("[data-detail-tab]").forEach(button => button.addEventListener("click", () => {
+    state.trackingDetailTab = button.dataset.detailTab;
+    renderTrackingDetail(detail);
+  }));
+  const orderedCodes = (period.positions || []).map(item => String(item.code));
+  target.querySelectorAll("#tracking-detail-body tr[data-code]").forEach(row => {
+    row.addEventListener("click", () => openStockModal(row.dataset.code, orderedCodes));
+    row.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openStockModal(row.dataset.code, orderedCodes);
+      }
+    });
+  });
+  renderTrackingNavChart(period);
+}
+
+function renderTrackingDetailBody(period) {
+  if (state.trackingDetailTab === "rebalances") {
+    const rows = period.rebalances || [];
+    return `<div class="table-scroll"><table class="data-table">
+      <thead><tr><th>结算日</th><th>信号快照</th><th>目标</th><th>连续保留</th><th>退出</th><th>新增</th><th>待卖 / 跳过</th><th>现金变化</th><th>费用</th><th>状态</th></tr></thead>
+      <tbody>${rows.length ? rows.map(row => `<tr>
+        <td class="num">${escapeHtml(row.due_date)}</td><td class="num">${escapeHtml(row.signal_date || "—")}</td>
+        <td>${escapeHtml(row.target_codes?.join("、") || "—")}</td><td>${escapeHtml(row.held_codes?.join("、") || "—")}</td>
+        <td>${escapeHtml(row.sold_codes?.join("、") || "—")}</td><td>${escapeHtml(row.bought_codes?.join("、") || "—")}</td>
+        <td>${escapeHtml([...(row.pending_sell_codes || []), ...(row.skipped_buy_codes || [])].join("、") || "—")}</td>
+        <td class="num">${fmt.money(row.cash_before)} → ${fmt.money(row.cash_after)}</td><td class="num">${fmt.num(row.fees,2)}</td><td>${escapeHtml(row.status)}</td>
+      </tr>`).join("") : `<tr><td colspan="10"><div class="empty-state">尚未到复核日</div></td></tr>`}</tbody>
+    </table></div>`;
+  }
+  if (state.trackingDetailTab === "trades") {
+    const rows = period.trades || [];
+    return `<div class="table-scroll"><table class="data-table">
+      <thead><tr><th>结算日</th><th>股票</th><th>方向</th><th>价格</th><th>份额</th><th>成交额</th><th>费用</th><th>现金影响</th><th>原因</th></tr></thead>
+      <tbody>${rows.length ? rows.map(row => `<tr>
+        <td class="num">${escapeHtml(row.trade_date)}</td><td class="table-stock"><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.code)}</span></td>
+        <td><span class="tag ${row.side === "BUY" ? "red" : "jade"}">${row.side === "BUY" ? "买入" : "卖出"}</span></td>
+        <td class="num">${fmt.num(row.price,2)}</td><td class="num">${fmt.num(row.shares,3)}</td><td class="num">${fmt.money(row.gross_amount)}</td>
+        <td class="num">${fmt.num(row.fee,2)}</td><td class="num ${row.net_cash >= 0 ? "up" : "down"}">${fmt.money(row.net_cash)}</td><td>${escapeHtml(row.reason)}</td>
+      </tr>`).join("") : `<tr><td colspan="9"><div class="empty-state">尚无交易</div></td></tr>`}</tbody>
+    </table></div>`;
+  }
+  if (state.trackingDetailTab === "nav") {
+    const rows = (period.nav_history || []).slice().reverse();
+    return `<div class="table-scroll"><table class="data-table">
+      <thead><tr><th>日期</th><th>组合净值</th><th>当日收益</th><th>累计收益</th><th>回撤</th><th>现金</th><th>持仓市值</th><th>沪深300净值</th><th>基准累计</th><th>净值日</th></tr></thead>
+      <tbody>${rows.map(row => `<tr>
+        <td class="num">${escapeHtml(row.date)}</td><td class="num">${fmt.num(row.nav,4)}</td><td class="num">${signedPct(row.daily_return_pct)}</td>
+        <td class="num">${signedPct(row.cumulative_return_pct)}</td><td class="num">${signedPct(row.drawdown_pct)}</td><td class="num">${fmt.money(row.cash)}</td>
+        <td class="num">${fmt.money(row.holdings_value)}</td><td class="num">${fmt.num(row.benchmark_nav,4)}</td><td class="num">${signedPct(row.benchmark_cumulative_pct)}</td><td class="num">${row.trading_days}</td>
+      </tr>`).join("")}</tbody>
+    </table></div>`;
+  }
+  if (state.trackingDetailTab === "rules") {
+    const rules = state.tracking?.methodology || {};
+    return `<div class="tracking-rules">${Object.entries(rules).map(([key,value]) =>
+      `<article><small>${escapeHtml({combos:"组合识别",execution:"成交时点",cash:"现金分配",fees:"费用",prices:"价格与分红",forward:"年化展示"}[key] || key)}</small><p>${escapeHtml(value)}</p></article>`
+    ).join("")}</div>`;
+  }
+  const positions = period.positions || [];
+  return `<div class="table-scroll"><table class="data-table">
+    <thead><tr><th>股票</th><th>持有份额</th><th>最新价</th><th>市值</th><th>权重</th><th>成本</th><th>浮动盈亏</th><th>持有起始</th><th>状态</th></tr></thead>
+    <tbody>${positions.length ? positions.map(row => `<tr data-code="${escapeHtml(row.code)}" tabindex="0" role="button" aria-label="查看${escapeHtml(row.name)}日K线">
+      <td class="table-stock"><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.code)}</span></td>
+      <td class="num">${fmt.num(row.shares,3)}</td><td class="num">${fmt.num(row.price,2)}</td><td class="num">${fmt.money(row.market_value)}</td>
+      <td class="num">${fmt.num(row.weight_pct,2)}%</td><td class="num">${fmt.money(row.cost_basis)}</td><td class="num">${signedPct(row.unrealized_pnl_pct)}</td>
+      <td class="num">${escapeHtml(row.first_entry_date)}</td><td>${statusTag(row.status)}</td>
+    </tr>`).join("") : `<tr><td colspan="9"><div class="empty-state"><strong>${trackingStatusLabels[period.status] || period.status || "等待中"}</strong><span>${period.status === "pending_entry" ? "下一交易日开盘按实际入选股票等额建仓" : "当前没有持仓"}</span></div></td></tr>`}</tbody>
+  </table></div>`;
+}
+
+function renderTrackingNavChart(period) {
+  const svg = document.getElementById("tracking-nav-chart");
+  if (!svg) return;
+  const all = period.nav_history || [];
+  if (!all.length) {
+    svg.innerHTML = `<text x="430" y="130" text-anchor="middle" fill="#566a72" font-size="13">等待净值数据</text>`;
+    return;
+  }
+  const stride = Math.max(1, Math.ceil(all.length / 360));
+  const rows = all.filter((_, index) => index % stride === 0 || index === all.length - 1);
+  const values = rows.flatMap(row => [Number(row.nav), Number(row.benchmark_nav)]).filter(Number.isFinite);
+  const rawMin = Math.min(...values), rawMax = Math.max(...values);
+  const spread = rawMax - rawMin;
+  const min = rawMin - (spread || Math.max(Math.abs(rawMin) * 0.002, 0.002));
+  const max = rawMax + (spread || Math.max(Math.abs(rawMax) * 0.002, 0.002));
+  const W = 860, H = 260, left = 54, right = 20, top = 24, bottom = 34, plotH = H - top - bottom;
+  const x = index => left + (rows.length === 1 ? (W - left - right) / 2 : index / (rows.length - 1) * (W - left - right));
+  const y = value => top + (max - value) / (max - min) * plotH;
+  const pathFor = key => {
+    const points = rows.map((row, index) => Number.isFinite(Number(row[key])) ? `${x(index)},${y(Number(row[key]))}` : null).filter(Boolean);
+    return points.length ? `M ${points.join(" L ")}` : "";
+  };
+  let content = `<defs><linearGradient id="trackingArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5b6e" stop-opacity=".16"/><stop offset="1" stop-color="#1d5b6e" stop-opacity="0"/></linearGradient></defs>`;
+  for (let i = 0; i < 4; i++) {
+    const yy = top + i / 3 * plotH;
+    const value = max - i / 3 * (max - min);
+    content += `<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="rgba(20,43,56,.1)"/><text x="${left-8}" y="${yy+4}" text-anchor="end" font-family="Cascadia Mono" font-size="9" fill="#566a72">${value.toFixed(3)}</text>`;
+  }
+  const navPath = pathFor("nav");
+  if (rows.length > 1 && navPath) {
+    content += `<path d="${navPath} L ${x(rows.length-1)},${top+plotH} L ${x(0)},${top+plotH} Z" fill="url(#trackingArea)"/>`;
+  }
+  content += `<path d="${navPath}" fill="none" stroke="#1d5b6e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  content += `<path d="${pathFor("benchmark_nav")}" fill="none" stroke="#a9823f" stroke-width="1.45" stroke-dasharray="5 4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  rows.forEach((row, index) => {
+    if (index === 0 || index === rows.length - 1) {
+      content += `<circle cx="${x(index)}" cy="${y(Number(row.nav))}" r="3.2" fill="#1d5b6e" stroke="#fbfcf8" stroke-width="1.5"/>`;
+    }
+  });
+  const labelIndexes = [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])];
+  labelIndexes.forEach(index => {
+    content += `<text x="${x(index)}" y="${H-10}" text-anchor="${index === 0 ? "start" : index === rows.length - 1 ? "end" : "middle"}" font-family="Cascadia Mono" font-size="9" fill="#566a72">${escapeHtml(dateOnly(rows[index].date).slice(5))}</text>`;
+  });
+  content += `<line id="tracking-crosshair" x1="0" x2="0" y1="${top}" y2="${top+plotH}" stroke="rgba(20,43,56,.28)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  content += `<g id="tracking-chart-tip" visibility="hidden" pointer-events="none"><rect width="190" height="74" rx="6" fill="#102634" opacity=".96"/><text x="10" y="17" fill="#fff" font-size="9" data-tip="date"></text><text x="10" y="35" fill="#d9e0dd" font-size="9" data-tip="nav"></text><text x="10" y="51" fill="#d9e0dd" font-size="9" data-tip="day"></text><text x="10" y="65" fill="#d9e0dd" font-size="9" data-tip="bench"></text></g>`;
+  content += `<rect id="tracking-chart-hit" x="${left}" y="${top}" width="${W-left-right}" height="${plotH}" fill="transparent"/>`;
+  svg.innerHTML = content;
+  const hit = svg.querySelector("#tracking-chart-hit");
+  const cross = svg.querySelector("#tracking-crosshair");
+  const tip = svg.querySelector("#tracking-chart-tip");
+  hit.addEventListener("mousemove", event => {
+    const rect = svg.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width * W;
+    const ratio = Math.max(0, Math.min(1, (px - left) / (W - left - right)));
+    const index = rows.length === 1 ? 0 : Math.round(ratio * (rows.length - 1));
+    const row = rows[index];
+    const xx = x(index);
+    cross.setAttribute("x1", xx); cross.setAttribute("x2", xx); cross.setAttribute("visibility", "visible");
+    tip.setAttribute("transform", `translate(${Math.min(Math.max(left, xx + 12), W - 202)},${top + 10})`);
+    tip.setAttribute("visibility", "visible");
+    tip.querySelector('[data-tip="date"]').textContent = row.date;
+    tip.querySelector('[data-tip="nav"]').textContent = `组合 ${Number(row.nav).toFixed(4)}  ${fmt.pct(row.cumulative_return_pct)}`;
+    tip.querySelector('[data-tip="day"]').textContent = `当日 ${fmt.pct(row.daily_return_pct)}  回撤 ${fmt.pct(row.drawdown_pct)}`;
+    tip.querySelector('[data-tip="bench"]').textContent = `沪深300 ${Number(row.benchmark_nav || 1).toFixed(4)}  ${fmt.pct(row.benchmark_cumulative_pct)}`;
+  });
+  hit.addEventListener("mouseleave", () => {
+    cross.setAttribute("visibility", "hidden");
+    tip.setAttribute("visibility", "hidden");
+  });
+}
+
+function renderTrackingPerformance() {
+  const target = document.getElementById("tracking-performance");
+  if (!target) return;
+  const payload = state.trackingPerformance;
+  if (!payload) {
+    target.innerHTML = `<section class="panel"><div class="empty-state">正在读取历史五年与入选后表现</div></section>`;
+    return;
+  }
+  const cohort = payload.cohorts.find(item => item.snapshot_date === state.cohortDate) || payload.cohorts?.[0];
+  if (!cohort) {
+    target.innerHTML = `<section class="panel"><div class="empty-state"><strong>尚无入选记录</strong><span>下一批 Top6 生成后开始积累。</span></div></section>`;
+    return;
+  }
+  const summary = cohort.summary || {};
+  const milestoneHeaders = (payload.milestones || []).map(item => `<th>入选后 ${escapeHtml(item.label)}</th>`).join("");
+  const rows = cohort.stocks || [];
+  target.innerHTML = `
+    <section class="panel tracking-performance-panel">
+      <div class="panel-head">
+        <div><h2>Top6 历史与入选后表现</h2><span class="muted">入选前看长期履历，入选后看真实时点兑现</span></div>
+        <label class="cohort-picker">查看批次 <select id="cohort-select">${payload.cohorts.map(item =>
+          `<option value="${escapeHtml(item.snapshot_date)}" ${item.snapshot_date === cohort.snapshot_date ? "selected" : ""}>${escapeHtml(item.snapshot_date)}</option>`
+        ).join("")}</select></label>
+      </div>
+      <div class="cohort-summary">
+        <div><small>五年CAGR算术平均</small><strong>${fmt.pct(summary.average_cagr_5y_pct,2)}</strong><span>仅完整五年股票</span></div>
+        <div><small>五年CAGR中位数</small><strong>${fmt.pct(summary.median_cagr_5y_pct,2)}</strong><span>降低极端值影响</span></div>
+        <div><small>等权组合五年年化</small><strong>${fmt.pct(summary.equal_weight_basket_cagr_5y_pct,2)}</strong><span>不是个股CAGR简单平均</span></div>
+        <div><small>五年历史覆盖</small><strong>${summary.five_year_coverage || 0} / ${summary.stock_count || 0}</strong><span>不足五年不参与平均</span></div>
+      </div>
+      <div class="table-scroll performance-scroll">
+        <table class="data-table performance-table">
+          <thead><tr>
+            <th>股票与自然组合</th><th>入选前 1年</th><th>入选前 3年</th><th>入选前 5年</th><th>五年最大回撤</th><th>相对沪深300</th>
+            <th>入选后至今</th><th>入场日</th>${milestoneHeaders}
+          </tr></thead>
+          <tbody>${rows.map(row => {
+            const forward = row.forward || {};
+            const milestones = forward.milestones || {};
+            const trailing5 = row.has_5y
+              ? signedPct(row.cagr_5y_pct)
+              : `<span class="missing">不足五年</span><small class="cell-note">上市以来 ${fmt.pct(row.since_listing_cagr_pct)}</small>`;
+            return `<tr data-code="${escapeHtml(row.code)}" tabindex="0" role="button" aria-label="查看${escapeHtml(row.name)}日K线">
+              <td class="table-stock"><strong>${escapeHtml(row.name)}</strong><span>${escapeHtml(row.code)} · ${escapeHtml(row.combo_id)}</span></td>
+              <td class="num">${signedPct(row.cagr_1y_pct)}</td><td class="num">${signedPct(row.cagr_3y_pct)}</td><td class="num">${trailing5}</td>
+              <td class="num">${signedPct(row.max_drawdown_5y_pct)}</td><td class="num">${signedPct(row.excess_cagr_5y_pct)}</td>
+              <td class="num">${forward.status === "跟踪中" ? signedPct(forward.current_return_pct) : `<span class="missing">${escapeHtml(forward.status || "等待")}</span>`}</td>
+              <td class="num">${escapeHtml(forward.entry_date || "—")}</td>
+              ${(payload.milestones || []).map(item => {
+                const milestone = milestones[item.key] || {};
+                return `<td class="num">${milestone.matured ? signedPct(milestone.return_pct) : `<span class="missing">未到期</span>`}</td>`;
+              }).join("")}
+            </tr>`;
+          }).join("")}</tbody>
+        </table>
+      </div>
+      <div class="tracking-method-note">
+        <p><strong>入选前：</strong>截至 ${escapeHtml(cohort.snapshot_date)}，按前复权总回报价格计算；近五年收益可能包含估值扩张，是历史表现，不是未来收益预测。</p>
+        <p><strong>入选后：</strong>从下一交易日首个有效开盘价起步，个股阶段表现不扣费；组合净值另按实际买卖扣除费用。长周期窗口未到时间会明确显示“未到期”。</p>
+      </div>
+    </section>`;
+  document.getElementById("cohort-select")?.addEventListener("change", event => {
+    state.cohortDate = event.target.value;
+    renderTrackingPerformance();
+  });
+  const codes = rows.map(item => String(item.code));
+  target.querySelectorAll("tr[data-code]").forEach(row => {
+    const open = () => openStockModal(row.dataset.code, codes);
+    row.addEventListener("click", open);
+    row.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
 async function refresh(stage = "all", force = false) {
   if (STATIC_MODE) {
     showToast("公网版为最新数据快照；重新筛选请在本机工作台操作。");
@@ -549,7 +1055,7 @@ function initRefresh() {
     const card = event.target.closest(".stage-card");
     if (!card) return;
     const index = [...document.getElementById("stage-list").children].indexOf(card);
-    const stages = ["universe","financials","expert_screen","cross_match","technical_market_sentiment","export_validate"];
+    const stages = ["universe","financials","expert_screen","cross_match","technical_market_sentiment","export_validate","tracking"];
     refresh(stages[index], true);
   });
 }
@@ -681,6 +1187,14 @@ function findStock(code) {
   for (const expert of Object.values(state.expertsData || {})) {
     const found = (expert.top10 || []).find(row => String(row.code) === String(code));
     if (found) return found;
+  }
+  for (const combo of state.tracking?.combos || []) {
+    const found = (combo.latest_stocks || []).find(row => String(row.code) === String(code));
+    if (found) return found;
+  }
+  for (const cohort of state.trackingPerformance?.cohorts || []) {
+    const found = (cohort.stocks || []).find(row => String(row.code) === String(code));
+    if (found) return { ...found, name: found.name || code };
   }
   return null;
 }
@@ -891,11 +1405,15 @@ async function bootstrap() {
       if (state.status?.state === "complete" && (previousState !== "complete" || previousSnapshot !== state.status?.latest_snapshot)) {
         state.expertsData = null;
         state.scoringRows = null;
+        state.tracking = null;
+        state.trackingPerformance = null;
+        state.trackingDetails.clear();
         state.priceCache.clear();
         await loadDashboard(true);
         const currentPage = pageAliases[location.hash.replace("#", "")] || "overview";
         if (currentPage === "experts") await loadExperts();
         if (currentPage === "scoring") await loadScoring();
+        if (currentPage === "tracking") await loadTracking(true);
         if (currentPage === "process") await loadFiles();
         if (currentPage === "process") await loadSources(true);
       }
