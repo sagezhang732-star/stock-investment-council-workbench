@@ -9,14 +9,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 function Invoke-WorkbenchPush {
-    # 默认代理失效或 github.com 当前解析线路不通时，改用 GitHub 官方接入地址并逐个重试。
-    # 这些参数只作用于本次 git 进程，不修改用户全局代理配置。
+    # Try the configured network first. If it fails, retry with GitHub edge addresses.
+    # These options apply only to this git process and do not change the user's proxy settings.
     $attempts = @(
-        @{ Name = "default"; Options = @() },
-        @{ Name = "github-edge-1"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.114.3") },
-        @{ Name = "github-edge-2"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.113.4") },
-        @{ Name = "github-edge-3"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.112.4") },
-        @{ Name = "github-edge-4"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.114.4") }
+        @{ Name = "default"; Options = @("-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20") },
+        @{ Name = "github-edge-1"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20", "-c", "http.curloptResolve=github.com:443:140.82.114.3") },
+        @{ Name = "github-edge-2"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20", "-c", "http.curloptResolve=github.com:443:140.82.113.4") },
+        @{ Name = "github-edge-3"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20", "-c", "http.curloptResolve=github.com:443:140.82.112.4") },
+        @{ Name = "github-edge-4"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20", "-c", "http.curloptResolve=github.com:443:140.82.114.4") }
     )
     foreach ($attempt in $attempts) {
         Add-Content -Path "runtime\publish.log" -Value "Pushing public snapshot ($($attempt.Name))..."
