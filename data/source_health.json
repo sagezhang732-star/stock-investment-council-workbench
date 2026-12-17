@@ -1,40 +1,40 @@
 {
-  "updated_at": "2026-12-17T12:57:44",
+  "updated_at": "2026-12-17T22:06:07",
   "sources": [
     {
       "id": "eastmoney_datacenter",
       "state": "ok",
-      "last_success": "2026-12-17T12:57:17",
+      "last_success": "2026-12-17T22:00:09",
       "rows": 5582,
-      "target_date": "2026-12-16"
+      "target_date": "2026-12-17"
     },
     {
       "id": "eastmoney_value",
       "state": "ok",
-      "last_success": "2026-12-17T12:57:25",
+      "last_success": "2026-12-17T22:00:25",
       "rows": 321910,
-      "target_date": "2026-12-16"
+      "target_date": "2026-12-17"
     },
     {
       "id": "sina_financial_validation",
       "state": "ok",
-      "last_success": "2026-12-17T12:57:44",
-      "rows": 52,
-      "target_date": "2026-12-16"
+      "last_success": "2026-12-17T22:06:07",
+      "rows": 53,
+      "target_date": "2026-12-17"
     },
     {
       "id": "sina_quotes",
       "state": "ok",
-      "last_success": "2026-12-17T12:57:44",
+      "last_success": "2026-12-17T22:06:07",
       "rows": 8797,
-      "target_date": "2026-12-16"
+      "target_date": "2026-12-17"
     },
     {
       "id": "tencent_quotes",
       "state": "ok",
-      "last_success": "2026-12-17T12:57:44",
-      "rows": 14865,
-      "target_date": "2026-12-16"
+      "last_success": "2026-12-17T22:06:07",
+      "rows": 15151,
+      "target_date": "2026-12-17"
     }
   ]
 }

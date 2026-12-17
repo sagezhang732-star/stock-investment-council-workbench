@@ -6,9 +6,19 @@
     "fisher"
   ],
   "first_seen_date": "2026-12-16",
-  "last_seen_date": "2026-12-16",
-  "occurrence_count": 1,
+  "last_seen_date": "2026-12-17",
+  "occurrence_count": 2,
   "observations": [
+    {
+      "snapshot_date": "2026-12-17",
+      "stocks": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "final_rank": 4
+        }
+      ]
+    },
     {
       "snapshot_date": "2026-12-16",
       "stocks": [
@@ -25,29 +35,42 @@
       "account_id": "davis__fisher__12m",
       "horizon_key": "12m",
       "horizon_label": "12个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-16",
       "entry_exec_date": "2026-12-17",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-17",
+      "next_review_date": "2027-12-16",
       "metrics": {
-        "latest_date": "2026-12-16",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-17",
+        "nav": 0.9970516981304567,
+        "cash": 0.0,
+        "holdings_value": 997051.6981304567,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.2948301869543313,
+        "cumulative_return_pct": -0.2948301869543313,
+        "drawdown_pct": -0.2948301869543313,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.2948301869543313,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "shares": 47614.694275571,
+          "price": 20.94,
+          "market_value": 997051.6981304567,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.2948301869543313,
+          "first_entry_date": "2026-12-17",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "davis__fisher__12m",
@@ -61,38 +84,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "davis__fisher__12m",
+          "date": "2026-12-17",
+          "nav": 0.9970516981304567,
+          "cash": 0.0,
+          "holdings_value": 997051.6981304567,
+          "daily_return_pct": -0.2948301869543313,
+          "cumulative_return_pct": -0.2948301869543313,
+          "drawdown_pct": -0.2948301869543313,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 37,
+          "account_id": "davis__fisher__12m",
+          "trade_date": "2026-12-17",
+          "signal_date": "2026-12-16",
+          "code": "600989",
+          "name": "宝丰能源",
+          "side": "BUY",
+          "price": 20.96,
+          "shares": 47614.694275571,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T20:04:09"
+        }
+      ]
     },
     {
       "account_id": "davis__fisher__1m",
       "horizon_key": "1m",
       "horizon_label": "1个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-16",
       "entry_exec_date": "2026-12-17",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-17",
+      "next_review_date": "2027-01-18",
       "metrics": {
-        "latest_date": "2026-12-16",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-17",
+        "nav": 0.9970516981304567,
+        "cash": 0.0,
+        "holdings_value": 997051.6981304567,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.2948301869543313,
+        "cumulative_return_pct": -0.2948301869543313,
+        "drawdown_pct": -0.2948301869543313,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.2948301869543313,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "shares": 47614.694275571,
+          "price": 20.94,
+          "market_value": 997051.6981304567,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.2948301869543313,
+          "first_entry_date": "2026-12-17",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "davis__fisher__1m",
@@ -106,38 +172,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "davis__fisher__1m",
+          "date": "2026-12-17",
+          "nav": 0.9970516981304567,
+          "cash": 0.0,
+          "holdings_value": 997051.6981304567,
+          "daily_return_pct": -0.2948301869543313,
+          "cumulative_return_pct": -0.2948301869543313,
+          "drawdown_pct": -0.2948301869543313,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 38,
+          "account_id": "davis__fisher__1m",
+          "trade_date": "2026-12-17",
+          "signal_date": "2026-12-16",
+          "code": "600989",
+          "name": "宝丰能源",
+          "side": "BUY",
+          "price": 20.96,
+          "shares": 47614.694275571,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T20:04:09"
+        }
+      ]
     },
     {
       "account_id": "davis__fisher__1w",
       "horizon_key": "1w",
       "horizon_label": "1周",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-16",
       "entry_exec_date": "2026-12-17",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-17",
+      "next_review_date": "2026-12-28",
       "metrics": {
-        "latest_date": "2026-12-16",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-17",
+        "nav": 0.9970516981304567,
+        "cash": 0.0,
+        "holdings_value": 997051.6981304567,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.2948301869543313,
+        "cumulative_return_pct": -0.2948301869543313,
+        "drawdown_pct": -0.2948301869543313,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.2948301869543313,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "shares": 47614.694275571,
+          "price": 20.94,
+          "market_value": 997051.6981304567,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.2948301869543313,
+          "first_entry_date": "2026-12-17",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "davis__fisher__1w",
@@ -151,38 +260,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "davis__fisher__1w",
+          "date": "2026-12-17",
+          "nav": 0.9970516981304567,
+          "cash": 0.0,
+          "holdings_value": 997051.6981304567,
+          "daily_return_pct": -0.2948301869543313,
+          "cumulative_return_pct": -0.2948301869543313,
+          "drawdown_pct": -0.2948301869543313,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 39,
+          "account_id": "davis__fisher__1w",
+          "trade_date": "2026-12-17",
+          "signal_date": "2026-12-16",
+          "code": "600989",
+          "name": "宝丰能源",
+          "side": "BUY",
+          "price": 20.96,
+          "shares": 47614.694275571,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T20:04:09"
+        }
+      ]
     },
     {
       "account_id": "davis__fisher__24m",
       "horizon_key": "24m",
       "horizon_label": "24个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-16",
       "entry_exec_date": "2026-12-17",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-17",
+      "next_review_date": "2028-12-18",
       "metrics": {
-        "latest_date": "2026-12-16",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-17",
+        "nav": 0.9970516981304567,
+        "cash": 0.0,
+        "holdings_value": 997051.6981304567,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.2948301869543313,
+        "cumulative_return_pct": -0.2948301869543313,
+        "drawdown_pct": -0.2948301869543313,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.2948301869543313,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "shares": 47614.694275571,
+          "price": 20.94,
+          "market_value": 997051.6981304567,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.2948301869543313,
+          "first_entry_date": "2026-12-17",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "davis__fisher__24m",
@@ -196,38 +348,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "davis__fisher__24m",
+          "date": "2026-12-17",
+          "nav": 0.9970516981304567,
+          "cash": 0.0,
+          "holdings_value": 997051.6981304567,
+          "daily_return_pct": -0.2948301869543313,
+          "cumulative_return_pct": -0.2948301869543313,
+          "drawdown_pct": -0.2948301869543313,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 40,
+          "account_id": "davis__fisher__24m",
+          "trade_date": "2026-12-17",
+          "signal_date": "2026-12-16",
+          "code": "600989",
+          "name": "宝丰能源",
+          "side": "BUY",
+          "price": 20.96,
+          "shares": 47614.694275571,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T20:04:09"
+        }
+      ]
     },
     {
       "account_id": "davis__fisher__3m",
       "horizon_key": "3m",
       "horizon_label": "3个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-16",
       "entry_exec_date": "2026-12-17",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-17",
+      "next_review_date": "2027-03-16",
       "metrics": {
-        "latest_date": "2026-12-16",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-17",
+        "nav": 0.9970516981304567,
+        "cash": 0.0,
+        "holdings_value": 997051.6981304567,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.2948301869543313,
+        "cumulative_return_pct": -0.2948301869543313,
+        "drawdown_pct": -0.2948301869543313,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.2948301869543313,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "shares": 47614.694275571,
+          "price": 20.94,
+          "market_value": 997051.6981304567,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.2948301869543313,
+          "first_entry_date": "2026-12-17",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "davis__fisher__3m",
@@ -241,38 +436,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "davis__fisher__3m",
+          "date": "2026-12-17",
+          "nav": 0.9970516981304567,
+          "cash": 0.0,
+          "holdings_value": 997051.6981304567,
+          "daily_return_pct": -0.2948301869543313,
+          "cumulative_return_pct": -0.2948301869543313,
+          "drawdown_pct": -0.2948301869543313,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 41,
+          "account_id": "davis__fisher__3m",
+          "trade_date": "2026-12-17",
+          "signal_date": "2026-12-16",
+          "code": "600989",
+          "name": "宝丰能源",
+          "side": "BUY",
+          "price": 20.96,
+          "shares": 47614.694275571,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T20:04:09"
+        }
+      ]
     },
     {
       "account_id": "davis__fisher__6m",
       "horizon_key": "6m",
       "horizon_label": "6个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-16",
       "entry_exec_date": "2026-12-17",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-17",
+      "next_review_date": "2027-06-16",
       "metrics": {
-        "latest_date": "2026-12-16",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-17",
+        "nav": 0.9970516981304567,
+        "cash": 0.0,
+        "holdings_value": 997051.6981304567,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.2948301869543313,
+        "cumulative_return_pct": -0.2948301869543313,
+        "drawdown_pct": -0.2948301869543313,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.2948301869543313,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "600989",
+          "name": "宝丰能源",
+          "shares": 47614.694275571,
+          "price": 20.94,
+          "market_value": 997051.6981304567,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.2948301869543313,
+          "first_entry_date": "2026-12-17",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "davis__fisher__6m",
@@ -286,10 +524,40 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "davis__fisher__6m",
+          "date": "2026-12-17",
+          "nav": 0.9970516981304567,
+          "cash": 0.0,
+          "holdings_value": 997051.6981304567,
+          "daily_return_pct": -0.2948301869543313,
+          "cumulative_return_pct": -0.2948301869543313,
+          "drawdown_pct": -0.2948301869543313,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 42,
+          "account_id": "davis__fisher__6m",
+          "trade_date": "2026-12-17",
+          "signal_date": "2026-12-16",
+          "code": "600989",
+          "name": "宝丰能源",
+          "side": "BUY",
+          "price": 20.96,
+          "shares": 47614.694275571,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-17T20:04:09"
+        }
+      ]
     }
   ]
 }

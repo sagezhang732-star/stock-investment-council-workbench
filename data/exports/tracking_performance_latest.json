@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T12:57:57",
-  "market_date": "2026-12-16",
+  "generated_at": "2026-12-17T22:06:26",
+  "market_date": "2026-12-17",
   "milestones": [
     {
       "key": "5d",
@@ -40,6 +40,498 @@
   ],
   "cohorts": [
     {
+      "snapshot_date": "2026-12-17",
+      "stocks": [
+        {
+          "snapshot_date": "2026-12-17",
+          "combo_id": "fisher__lynch",
+          "code": "001221",
+          "name": "悍高集团",
+          "final_rank": 1,
+          "expert_hits": 2,
+          "history_start": "2025-07-30",
+          "history_end": "2026-12-17",
+          "bars": 337,
+          "has_5y": false,
+          "cagr_1y_pct": -21.686045644416485,
+          "cagr_3y_pct": null,
+          "cagr_5y_pct": null,
+          "total_return_5y_pct": null,
+          "max_drawdown_5y_pct": -61.35015772870662,
+          "volatility_5y_pct": 56.11496753156445,
+          "since_listing_cagr_pct": -33.55788435033169,
+          "benchmark_cagr_5y_pct": -4.2269875321969685,
+          "excess_cagr_5y_pct": null,
+          "history_status": "不足五年",
+          "expert_ids": [
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-17",
+          "combo_id": "fisher__lynch",
+          "code": "000975",
+          "name": "山金国际",
+          "final_rank": 2,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-17",
+          "bars": 1222,
+          "has_5y": true,
+          "cagr_1y_pct": 8.898711842076645,
+          "cagr_3y_pct": 24.980362553612913,
+          "cagr_5y_pct": 28.77566322778835,
+          "total_return_5y_pct": 254.08299866131193,
+          "max_drawdown_5y_pct": -56.107768767983245,
+          "volatility_5y_pct": 48.693436602828605,
+          "since_listing_cagr_pct": 28.068685676383474,
+          "benchmark_cagr_5y_pct": -4.2269875321969685,
+          "excess_cagr_5y_pct": 33.002650759985315,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-17",
+          "combo_id": "fisher__lynch",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "final_rank": 3,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-17",
+          "bars": 1227,
+          "has_5y": true,
+          "cagr_1y_pct": -42.04261127242097,
+          "cagr_3y_pct": 6.745055123106858,
+          "cagr_5y_pct": 5.110658237109655,
+          "total_return_5y_pct": 28.298383573612917,
+          "max_drawdown_5y_pct": -60.06427806213546,
+          "volatility_5y_pct": 40.11879795053379,
+          "since_listing_cagr_pct": 3.8843626243141083,
+          "benchmark_cagr_5y_pct": -4.2269875321969685,
+          "excess_cagr_5y_pct": 9.337645769306624,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-17",
+          "combo_id": "davis__fisher",
+          "code": "600989",
+          "name": "宝丰能源",
+          "final_rank": 4,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-17",
+          "bars": 1227,
+          "has_5y": true,
+          "cagr_1y_pct": 23.048671019489376,
+          "cagr_3y_pct": 19.329284748729524,
+          "cagr_5y_pct": 6.092536672514393,
+          "total_return_5y_pct": 34.403080872913996,
+          "max_drawdown_5y_pct": -43.08919078558772,
+          "volatility_5y_pct": 39.26233195550726,
+          "since_listing_cagr_pct": 8.64225686238511,
+          "benchmark_cagr_5y_pct": -4.2269875321969685,
+          "excess_cagr_5y_pct": 10.31952420471136,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "davis",
+            "fisher"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-17",
+          "combo_id": "munger__neff",
+          "code": "002001",
+          "name": "新和成",
+          "final_rank": 5,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-17",
+          "bars": 1227,
+          "has_5y": true,
+          "cagr_1y_pct": 8.220730146975907,
+          "cagr_3y_pct": 19.492934034150423,
+          "cagr_5y_pct": 5.100514177299331,
+          "total_return_5y_pct": 28.23649337410805,
+          "max_drawdown_5y_pct": -54.030746156730416,
+          "volatility_5y_pct": 33.0648982969924,
+          "since_listing_cagr_pct": 3.7168647944152866,
+          "benchmark_cagr_5y_pct": -4.2269875321969685,
+          "excess_cagr_5y_pct": 9.3275017094963,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "munger",
+            "neff"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-17",
+          "combo_id": "munger__lynch",
+          "code": "603929",
+          "name": "亚翔集成",
+          "final_rank": 6,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-17",
+          "bars": 1227,
+          "has_5y": true,
+          "cagr_1y_pct": 3.5656009200354832,
+          "cagr_3y_pct": 73.69273140287305,
+          "cagr_5y_pct": 80.2628848621467,
+          "total_return_5y_pct": 1802.7542372881358,
+          "max_drawdown_5y_pct": -72.67528683299946,
+          "volatility_5y_pct": 83.89535993609384,
+          "since_listing_cagr_pct": 79.13434548885763,
+          "benchmark_cagr_5y_pct": -4.2269875321969685,
+          "excess_cagr_5y_pct": 84.48987239434368,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "munger",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        }
+      ],
+      "summary": {
+        "stock_count": 6,
+        "five_year_coverage": 5,
+        "average_cagr_5y_pct": 25.068451435371685,
+        "median_cagr_5y_pct": 6.092536672514393,
+        "equal_weight_basket_cagr_5y_pct": 39.566832097194606
+      }
+    },
+    {
       "snapshot_date": "2026-12-16",
       "stocks": [
         {
@@ -69,12 +561,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-17",
+            "entry_open": 46.74,
+            "last_date": "2026-12-17",
+            "current_return_pct": 1.6688061617458283,
+            "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -149,12 +641,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-17",
+            "entry_open": 44.29,
+            "last_date": "2026-12-17",
+            "current_return_pct": 1.6708060510273182,
+            "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -229,12 +721,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-17",
+            "entry_open": 119.98,
+            "last_date": "2026-12-17",
+            "current_return_pct": -2.092015335889319,
+            "max_drawdown_pct": -2.092015335889319,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -309,12 +801,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-17",
+            "entry_open": 26.16,
+            "last_date": "2026-12-17",
+            "current_return_pct": 1.1085626911314872,
+            "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -389,12 +881,12 @@
             "fisher"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-17",
+            "entry_open": 20.96,
+            "last_date": "2026-12-17",
+            "current_return_pct": -0.0954198473282375,
+            "max_drawdown_pct": -0.0954198473282375,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -469,12 +961,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-17",
+            "entry_open": 91.08,
+            "last_date": "2026-12-17",
+            "current_return_pct": -1.3943785682916099,
+            "max_drawdown_pct": -1.3943785682916099,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -565,8 +1057,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 47.48,
-            "last_date": "2026-12-16",
-            "current_return_pct": -1.7902274641954374,
+            "last_date": "2026-12-17",
+            "current_return_pct": 0.08424599831509116,
             "max_drawdown_pct": -1.7902274641954374,
             "milestones": {
               "5d": {
@@ -612,8 +1104,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": -0.06657989587505186,
+            "excess_return_pct": 0.15082589419014303
           }
         },
         {
@@ -645,8 +1137,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 43.98,
-            "last_date": "2026-12-16",
-            "current_return_pct": 0.6139154160982319,
+            "last_date": "2026-12-17",
+            "current_return_pct": 2.3874488403820004,
             "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
@@ -692,8 +1184,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": -0.06657989587505186,
+            "excess_return_pct": 2.4540287362570523
           }
         },
         {
@@ -725,9 +1217,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 123.0,
-            "last_date": "2026-12-16",
-            "current_return_pct": -1.918699186991868,
-            "max_drawdown_pct": -1.918699186991868,
+            "last_date": "2026-12-17",
+            "current_return_pct": -4.49593495934959,
+            "max_drawdown_pct": -4.49593495934959,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -772,8 +1264,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": -0.06657989587505186,
+            "excess_return_pct": -4.429355063474539
           }
         },
         {
@@ -805,8 +1297,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 25.94,
-            "last_date": "2026-12-16",
-            "current_return_pct": 0.30840400925211675,
+            "last_date": "2026-12-17",
+            "current_return_pct": 1.9660755589822498,
             "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
@@ -852,8 +1344,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": -0.06657989587505186,
+            "excess_return_pct": 2.0326554548573017
           }
         },
         {
@@ -885,8 +1377,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 89.0,
-            "last_date": "2026-12-16",
-            "current_return_pct": 0.8876404494382095,
+            "last_date": "2026-12-17",
+            "current_return_pct": 0.9101123595505634,
             "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
@@ -932,8 +1424,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": -0.06657989587505186,
+            "excess_return_pct": 0.9766922554256152
           }
         },
         {
@@ -965,9 +1457,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 25.65,
-            "last_date": "2026-12-16",
-            "current_return_pct": -1.0526315789473717,
-            "max_drawdown_pct": -1.0526315789473717,
+            "last_date": "2026-12-17",
+            "current_return_pct": -1.9103313840155844,
+            "max_drawdown_pct": -1.9103313840155844,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -1012,8 +1504,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": -0.06657989587505186,
+            "excess_return_pct": -1.8437514881405326
           }
         }
       ],
