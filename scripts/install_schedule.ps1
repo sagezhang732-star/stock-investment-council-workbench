@@ -16,6 +16,6 @@ Register-ScheduledTask `
     -Action $action `
     -Trigger $trigger `
     -Settings $settings `
-    -Description "Stock investment workbench: run at 22:00 only when the Shanghai trading calendar says today is a trading day." `
+    -Description "Stock investment workbench: trigger daily at 22:00; execute only on Shanghai trading days. Run the full chain and refresh Overview, Expert Screening, Composite Scoring, Paper Tracking, Process Info, CSVs and the public snapshot." `
     -Force | Out-Null
-Write-Host "Registered StockInvestmentWorkbenchDaily at 22:00."
+Write-Host "Registered StockInvestmentWorkbenchDaily: trigger daily at 22:00; execute the full workbench chain only on trading days."

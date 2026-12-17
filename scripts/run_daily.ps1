@@ -14,9 +14,10 @@ if ($runExitCode -eq 2) {
 if ($runExitCode -ne 0) {
     exit $runExitCode
 }
-try {
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\publish_public_snapshot.ps1" *>> "runtime\daily.log"
-} catch {
-    Add-Content -Path "runtime\daily.log" -Value "Public snapshot publish failed: $($_.Exception.Message)"
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\publish_public_snapshot.ps1" *>> "runtime\daily.log"
+if ($LASTEXITCODE -ne 0) {
+    Add-Content -Path "runtime\daily.log" -Value "Public snapshot publish failed with exit code $LASTEXITCODE."
+    exit $LASTEXITCODE
 }
+Add-Content -Path "runtime\daily.log" -Value "Daily full-chain task completed: screening, all tabs, simulation ledger and public snapshot."
 

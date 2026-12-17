@@ -3,16 +3,48 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
 $python = (Get-Command python).Source
 & $python "scripts\build_static.py" *>> "runtime\publish.log"
-git add data\exports data\source_health.json data\templates
-git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
+    Add-Content -Path "runtime\publish.log" -Value "Static build failed with exit code $LASTEXITCODE."
+    exit $LASTEXITCODE
+}
+
+function Invoke-WorkbenchPush {
+    # 默认代理失效或 github.com 当前解析线路不通时，改用 GitHub 官方接入地址并逐个重试。
+    # 这些参数只作用于本次 git 进程，不修改用户全局代理配置。
+    $attempts = @(
+        @{ Name = "default"; Options = @() },
+        @{ Name = "github-edge-1"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.114.3") },
+        @{ Name = "github-edge-2"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.113.4") },
+        @{ Name = "github-edge-3"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.112.4") },
+        @{ Name = "github-edge-4"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.curloptResolve=github.com:443:140.82.114.4") }
+    )
+    foreach ($attempt in $attempts) {
+        Add-Content -Path "runtime\publish.log" -Value "Pushing public snapshot ($($attempt.Name))..."
+        $arguments = @($attempt.Options) + @("push", "origin", "main")
+        & git @arguments 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
+        if ($LASTEXITCODE -eq 0) {
+            return
+        }
+        Add-Content -Path "runtime\publish.log" -Value "Push attempt $($attempt.Name) failed with exit code $LASTEXITCODE."
+    }
+    throw "All public snapshot push attempts failed; local commit is preserved for the next run."
+}
+
+git add data\exports data\source_health.json data\templates
+if ($LASTEXITCODE -ne 0) { throw "git add failed" }
+git diff --cached --quiet
+$stageDiff = $LASTEXITCODE
+if ($stageDiff -gt 1) { throw "git diff failed" }
+if ($stageDiff -eq 1) {
     $snapshot = Get-Date -Format "yyyy-MM-dd HH:mm"
-    $previousPreference = $ErrorActionPreference
-    $ErrorActionPreference = "Continue"
-    git commit -m "Update public market snapshot $snapshot" 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
+    & git commit -m "Update public market snapshot $snapshot" 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
     if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
-    git push origin main 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
-    if ($LASTEXITCODE -ne 0) { throw "git push failed" }
-    $ErrorActionPreference = $previousPreference
+}
+
+# 即使本轮没有新文件，也要补推上次已经提交但尚未推送成功的快照。
+$ahead = [int](& git rev-list --count origin/main..HEAD)
+if ($LASTEXITCODE -ne 0) { throw "git rev-list failed" }
+if ($ahead -gt 0) {
+    Invoke-WorkbenchPush
 }
 

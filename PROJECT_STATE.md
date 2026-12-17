@@ -5,10 +5,11 @@
 ## 运行结构
 
 - 本机服务：`http://127.0.0.1:8765/`，Windows 登录任务 `StockInvestmentWorkbenchServer` 自动启动。
-- 每日任务：`StockInvestmentWorkbenchDaily`，每天 **22:00** 触发；入口先查交易日历，只有当天是交易日才筛选并自动发布公网快照，非交易日直接跳过。
+- 每日任务：`StockInvestmentWorkbenchDaily`，每天 **22:00** 触发；入口先查交易日历，只有当天是交易日才执行，非交易日直接跳过。交易日会从头运行 `all` 全链路：主数据、财务估值、六专家、交集、综合打分、CSV与校验、模拟跟踪，再构建并发布公网快照。
 - 公网地址：`https://sagezhang732-star.github.io/stock-investment-council-workbench/`
 - 公开仓库：`https://github.com/sagezhang732-star/stock-investment-council-workbench`
-- 定时链路：筛选 → 双源核验 → 导出 CSV/分段 JSON → 模拟跟踪结算与长期行情补齐 → 构建 `site/` → 推送 `main` → GitHub Actions 部署 Pages。
+- 定时链路：筛选 → 双源核验 → 导出 CSV/分段 JSON → 模拟跟踪结算与长期行情补齐 → 构建 `site/` → 推送 `main` → GitHub Actions 部署 Pages。每个交易日产生的专家、评分、模拟跟踪和过程信息文件均使用同一轮完整运行结果。
+- 发布脚本检查构建、暂存、提交和推送退出码；默认代理或 GitHub 接入线路异常时，只在本次 git 进程切换官方接入地址重试，并补推上次已提交但未推送的快照。
 
 ## 数据加载
 
