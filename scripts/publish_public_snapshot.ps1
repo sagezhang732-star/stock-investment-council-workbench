@@ -18,16 +18,22 @@ function Invoke-WorkbenchPush {
         @{ Name = "github-edge-3"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20", "-c", "http.curloptResolve=github.com:443:140.82.112.4") },
         @{ Name = "github-edge-4"; Options = @("-c", "http.proxy=", "-c", "https.proxy=", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=20", "-c", "http.curloptResolve=github.com:443:140.82.114.4") }
     )
-    foreach ($attempt in $attempts) {
-        Add-Content -Path "runtime\publish.log" -Value "Pushing public snapshot ($($attempt.Name))..."
-        $arguments = @($attempt.Options) + @("push", "origin", "main")
-        & git @arguments 2>&1 | Out-File -Append -Encoding utf8 "runtime\publish.log"
-        if ($LASTEXITCODE -eq 0) {
-            return
+    $previousErrorPreference = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        foreach ($attempt in $attempts) {
+            Add-Content -Path "runtime\publish.log" -Value "Pushing public snapshot ($($attempt.Name))..."
+            $arguments = @($attempt.Options) + @("push", "origin", "main")
+            & git @arguments *>> "runtime\publish.log"
+            if ($LASTEXITCODE -eq 0) {
+                return
+            }
+            Add-Content -Path "runtime\publish.log" -Value "Push attempt $($attempt.Name) failed with exit code $LASTEXITCODE."
         }
-        Add-Content -Path "runtime\publish.log" -Value "Push attempt $($attempt.Name) failed with exit code $LASTEXITCODE."
+        throw "All public snapshot push attempts failed; local commit is preserved for the next run."
+    } finally {
+        $ErrorActionPreference = $previousErrorPreference
     }
-    throw "All public snapshot push attempts failed; local commit is preserved for the next run."
 }
 
 git add data\exports data\source_health.json data\templates
@@ -41,7 +47,7 @@ if ($stageDiff -eq 1) {
     if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
 }
 
-# 即使本轮没有新文件，也要补推上次已经提交但尚未推送成功的快照。
+# Push a previously committed snapshot even when this run produced no new files.
 $ahead = [int](& git rev-list --count origin/main..HEAD)
 if ($LASTEXITCODE -ne 0) { throw "git rev-list failed" }
 if ($ahead -gt 0) {
