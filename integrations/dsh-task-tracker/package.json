@@ -1,0 +1,36 @@
+{
+  "name": "dsh-task-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dock task health tracker for the stock investment workbench.",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    },
+    "meta": {
+      "title": "定时任务跟踪器",
+      "description": "定时任务异常角标、失败诊断、日志追踪和一键继续执行。"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

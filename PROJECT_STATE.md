@@ -43,6 +43,15 @@
 - 每日导出 `模拟组合_日期.csv`、`历史五年表现_日期.csv`、`模拟跟踪持仓_日期.csv`、`模拟跟踪交易_日期.csv`、`模拟跟踪净值_日期.csv`。
 - 公网只发布聚合 JSON、组合详情和个股价格文件，不上传本机 SQLite。
 
+## DSH Dock 跟踪器
+
+- 插件：`integrations/dsh-task-tracker/`，以链接依赖安装在 DSH desktop profile，并在 `D:\DSH\.dsh\profiles\desktop\dsh-dock.json` 注册 `task-tracker` 图标。
+- 宿主路由：`/api/dsh-task-tracker/health`、`GET /state`、`POST /run`。
+- 状态来源：Windows Scheduled Task、`runtime/status.json`、`runtime/run_events.jsonl`、`data/exports/latest_dashboard.json` 和交易日历。
+- 异常数为异常任务数量；插件客户端把红色粗体数字角标叠加到 Dock 图标右上角。后续成功补跑会解决对应交易日的旧错误，保留为已恢复历史。
+- “继续执行”调用 `Start-ScheduledTask` 立即重新触发监控任务，不在插件进程内直接跑 Python；因此与计划任务共用同一入口和公网发布链路。
+- 运行 `node --check index.js && node --check client.js && npm test` 验证宿主、客户端和诊断规则。
+
 ## 常用验证
 
 ```powershell
