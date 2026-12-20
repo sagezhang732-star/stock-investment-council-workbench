@@ -644,6 +644,8 @@ def market_metrics(
     index = index_history[["date", "close"]].copy()
     stock["date"] = pd.to_datetime(stock["date"])
     index["date"] = pd.to_datetime(index["date"])
+    stock["close"] = pd.to_numeric(stock["close"], errors="coerce")
+    index["close"] = pd.to_numeric(index["close"], errors="coerce")
     merged = stock.merge(index, on="date", suffixes=("_stock", "_index")).dropna()
     if len(merged) < 65:
         return {}

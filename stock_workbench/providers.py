@@ -518,6 +518,8 @@ def fetch_index_history(start: str, end: str, force: bool = False) -> pd.DataFra
         raise DataSourceError("沪深300历史行情为空")
     frame = pd.DataFrame(rows, columns=["date", "open", "close", "high", "low", "amount"])
     frame["date"] = pd.to_datetime(frame["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+    for column in ("open", "close", "high", "low", "amount"):
+        frame[column] = pd.to_numeric(frame[column], errors="coerce")
     frame = frame.drop_duplicates("date").sort_values("date")
     frame = frame[
         (pd.to_datetime(frame["date"]) >= pd.Timestamp(start))
