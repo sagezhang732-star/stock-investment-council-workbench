@@ -1,0 +1,295 @@
+{
+  "combo_id": "graham__neff",
+  "display_name": "格雷厄姆＋聂夫",
+  "expert_ids": [
+    "graham",
+    "neff"
+  ],
+  "first_seen_date": "2026-12-21",
+  "last_seen_date": "2026-12-21",
+  "occurrence_count": 1,
+  "observations": [
+    {
+      "snapshot_date": "2026-12-21",
+      "stocks": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "final_rank": 3
+        }
+      ]
+    }
+  ],
+  "periods": [
+    {
+      "account_id": "graham__neff__12m",
+      "horizon_key": "12m",
+      "horizon_label": "12个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-21",
+      "entry_exec_date": "2026-12-22",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-21",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "graham__neff__12m",
+          "date": "2026-12-21",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "graham__neff__1m",
+      "horizon_key": "1m",
+      "horizon_label": "1个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-21",
+      "entry_exec_date": "2026-12-22",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-21",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "graham__neff__1m",
+          "date": "2026-12-21",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "graham__neff__1w",
+      "horizon_key": "1w",
+      "horizon_label": "1周",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-21",
+      "entry_exec_date": "2026-12-22",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-21",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "graham__neff__1w",
+          "date": "2026-12-21",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "graham__neff__24m",
+      "horizon_key": "24m",
+      "horizon_label": "24个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-21",
+      "entry_exec_date": "2026-12-22",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-21",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "graham__neff__24m",
+          "date": "2026-12-21",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "graham__neff__3m",
+      "horizon_key": "3m",
+      "horizon_label": "3个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-21",
+      "entry_exec_date": "2026-12-22",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-21",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "graham__neff__3m",
+          "date": "2026-12-21",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    },
+    {
+      "account_id": "graham__neff__6m",
+      "horizon_key": "6m",
+      "horizon_label": "6个月",
+      "status": "pending_entry",
+      "initial_cash": 1000000.0,
+      "inception_signal_date": "2026-12-21",
+      "entry_exec_date": "2026-12-22",
+      "actual_entry_date": null,
+      "next_review_date": null,
+      "metrics": {
+        "latest_date": "2026-12-21",
+        "nav": 1.0,
+        "cash": 1000000.0,
+        "holdings_value": 0.0,
+        "cash_weight_pct": 100.0,
+        "daily_return_pct": 0.0,
+        "cumulative_return_pct": 0.0,
+        "drawdown_pct": 0.0,
+        "annualized_return_pct": null,
+        "volatility_pct": null,
+        "benchmark_nav": 1.0,
+        "benchmark_cumulative_pct": 0.0,
+        "excess_return_pct": 0.0,
+        "trading_days": 0
+      },
+      "positions": [],
+      "nav_history": [
+        {
+          "account_id": "graham__neff__6m",
+          "date": "2026-12-21",
+          "nav": 1.0,
+          "cash": 1000000.0,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 0.0,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 0
+        }
+      ],
+      "rebalances": [],
+      "trades": []
+    }
+  ]
+}
