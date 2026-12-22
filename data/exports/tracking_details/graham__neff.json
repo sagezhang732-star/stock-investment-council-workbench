@@ -25,29 +25,42 @@
       "account_id": "graham__neff__12m",
       "horizon_key": "12m",
       "horizon_label": "12个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-21",
       "entry_exec_date": "2026-12-22",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-22",
+      "next_review_date": "2027-12-21",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-22",
+        "nav": 0.9998043600111864,
+        "cash": 0.0,
+        "holdings_value": 999804.3600111865,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.019563998881355626,
+        "cumulative_return_pct": -0.019563998881355626,
+        "drawdown_pct": -0.019563998881355626,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.019563998881355626,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "shares": 60012.26650727409,
+          "price": 16.66,
+          "market_value": 999804.3600111865,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.019563998881355626,
+          "first_entry_date": "2026-12-22",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "graham__neff__12m",
@@ -61,38 +74,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "graham__neff__12m",
+          "date": "2026-12-22",
+          "nav": 0.9998043600111864,
+          "cash": 0.0,
+          "holdings_value": 999804.3600111865,
+          "daily_return_pct": -0.019563998881355626,
+          "cumulative_return_pct": -0.019563998881355626,
+          "drawdown_pct": -0.019563998881355626,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 43,
+          "account_id": "graham__neff__12m",
+          "trade_date": "2026-12-22",
+          "signal_date": "2026-12-21",
+          "code": "603365",
+          "name": "水星家纺",
+          "side": "BUY",
+          "price": 16.63,
+          "shares": 60012.26650727409,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-22T22:02:46"
+        }
+      ]
     },
     {
       "account_id": "graham__neff__1m",
       "horizon_key": "1m",
       "horizon_label": "1个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-21",
       "entry_exec_date": "2026-12-22",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-22",
+      "next_review_date": "2027-01-21",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-22",
+        "nav": 0.9998043600111864,
+        "cash": 0.0,
+        "holdings_value": 999804.3600111865,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.019563998881355626,
+        "cumulative_return_pct": -0.019563998881355626,
+        "drawdown_pct": -0.019563998881355626,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.019563998881355626,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "shares": 60012.26650727409,
+          "price": 16.66,
+          "market_value": 999804.3600111865,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.019563998881355626,
+          "first_entry_date": "2026-12-22",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "graham__neff__1m",
@@ -106,38 +162,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "graham__neff__1m",
+          "date": "2026-12-22",
+          "nav": 0.9998043600111864,
+          "cash": 0.0,
+          "holdings_value": 999804.3600111865,
+          "daily_return_pct": -0.019563998881355626,
+          "cumulative_return_pct": -0.019563998881355626,
+          "drawdown_pct": -0.019563998881355626,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 44,
+          "account_id": "graham__neff__1m",
+          "trade_date": "2026-12-22",
+          "signal_date": "2026-12-21",
+          "code": "603365",
+          "name": "水星家纺",
+          "side": "BUY",
+          "price": 16.63,
+          "shares": 60012.26650727409,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-22T22:02:46"
+        }
+      ]
     },
     {
       "account_id": "graham__neff__1w",
       "horizon_key": "1w",
       "horizon_label": "1周",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-21",
       "entry_exec_date": "2026-12-22",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-22",
+      "next_review_date": "2026-12-28",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-22",
+        "nav": 0.9998043600111864,
+        "cash": 0.0,
+        "holdings_value": 999804.3600111865,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.019563998881355626,
+        "cumulative_return_pct": -0.019563998881355626,
+        "drawdown_pct": -0.019563998881355626,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.019563998881355626,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "shares": 60012.26650727409,
+          "price": 16.66,
+          "market_value": 999804.3600111865,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.019563998881355626,
+          "first_entry_date": "2026-12-22",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "graham__neff__1w",
@@ -151,38 +250,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "graham__neff__1w",
+          "date": "2026-12-22",
+          "nav": 0.9998043600111864,
+          "cash": 0.0,
+          "holdings_value": 999804.3600111865,
+          "daily_return_pct": -0.019563998881355626,
+          "cumulative_return_pct": -0.019563998881355626,
+          "drawdown_pct": -0.019563998881355626,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 45,
+          "account_id": "graham__neff__1w",
+          "trade_date": "2026-12-22",
+          "signal_date": "2026-12-21",
+          "code": "603365",
+          "name": "水星家纺",
+          "side": "BUY",
+          "price": 16.63,
+          "shares": 60012.26650727409,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-22T22:02:46"
+        }
+      ]
     },
     {
       "account_id": "graham__neff__24m",
       "horizon_key": "24m",
       "horizon_label": "24个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-21",
       "entry_exec_date": "2026-12-22",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-22",
+      "next_review_date": "2028-12-21",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-22",
+        "nav": 0.9998043600111864,
+        "cash": 0.0,
+        "holdings_value": 999804.3600111865,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.019563998881355626,
+        "cumulative_return_pct": -0.019563998881355626,
+        "drawdown_pct": -0.019563998881355626,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.019563998881355626,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "shares": 60012.26650727409,
+          "price": 16.66,
+          "market_value": 999804.3600111865,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.019563998881355626,
+          "first_entry_date": "2026-12-22",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "graham__neff__24m",
@@ -196,38 +338,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "graham__neff__24m",
+          "date": "2026-12-22",
+          "nav": 0.9998043600111864,
+          "cash": 0.0,
+          "holdings_value": 999804.3600111865,
+          "daily_return_pct": -0.019563998881355626,
+          "cumulative_return_pct": -0.019563998881355626,
+          "drawdown_pct": -0.019563998881355626,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 46,
+          "account_id": "graham__neff__24m",
+          "trade_date": "2026-12-22",
+          "signal_date": "2026-12-21",
+          "code": "603365",
+          "name": "水星家纺",
+          "side": "BUY",
+          "price": 16.63,
+          "shares": 60012.26650727409,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-22T22:02:46"
+        }
+      ]
     },
     {
       "account_id": "graham__neff__3m",
       "horizon_key": "3m",
       "horizon_label": "3个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-21",
       "entry_exec_date": "2026-12-22",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-22",
+      "next_review_date": "2027-03-22",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-22",
+        "nav": 0.9998043600111864,
+        "cash": 0.0,
+        "holdings_value": 999804.3600111865,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.019563998881355626,
+        "cumulative_return_pct": -0.019563998881355626,
+        "drawdown_pct": -0.019563998881355626,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.019563998881355626,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "shares": 60012.26650727409,
+          "price": 16.66,
+          "market_value": 999804.3600111865,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.019563998881355626,
+          "first_entry_date": "2026-12-22",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "graham__neff__3m",
@@ -241,38 +426,81 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "graham__neff__3m",
+          "date": "2026-12-22",
+          "nav": 0.9998043600111864,
+          "cash": 0.0,
+          "holdings_value": 999804.3600111865,
+          "daily_return_pct": -0.019563998881355626,
+          "cumulative_return_pct": -0.019563998881355626,
+          "drawdown_pct": -0.019563998881355626,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 47,
+          "account_id": "graham__neff__3m",
+          "trade_date": "2026-12-22",
+          "signal_date": "2026-12-21",
+          "code": "603365",
+          "name": "水星家纺",
+          "side": "BUY",
+          "price": 16.63,
+          "shares": 60012.26650727409,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-22T22:02:46"
+        }
+      ]
     },
     {
       "account_id": "graham__neff__6m",
       "horizon_key": "6m",
       "horizon_label": "6个月",
-      "status": "pending_entry",
+      "status": "active",
       "initial_cash": 1000000.0,
       "inception_signal_date": "2026-12-21",
       "entry_exec_date": "2026-12-22",
-      "actual_entry_date": null,
-      "next_review_date": null,
+      "actual_entry_date": "2026-12-22",
+      "next_review_date": "2027-06-21",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 1.0,
-        "cash": 1000000.0,
-        "holdings_value": 0.0,
-        "cash_weight_pct": 100.0,
-        "daily_return_pct": 0.0,
-        "cumulative_return_pct": 0.0,
-        "drawdown_pct": 0.0,
+        "latest_date": "2026-12-22",
+        "nav": 0.9998043600111864,
+        "cash": 0.0,
+        "holdings_value": 999804.3600111865,
+        "cash_weight_pct": 0.0,
+        "daily_return_pct": -0.019563998881355626,
+        "cumulative_return_pct": -0.019563998881355626,
+        "drawdown_pct": -0.019563998881355626,
         "annualized_return_pct": null,
         "volatility_pct": null,
         "benchmark_nav": 1.0,
         "benchmark_cumulative_pct": 0.0,
-        "excess_return_pct": 0.0,
-        "trading_days": 0
+        "excess_return_pct": -0.019563998881355626,
+        "trading_days": 1
       },
-      "positions": [],
+      "positions": [
+        {
+          "code": "603365",
+          "name": "水星家纺",
+          "shares": 60012.26650727409,
+          "price": 16.66,
+          "market_value": 999804.3600111865,
+          "weight_pct": 100.0,
+          "cost_basis": 1000000.0,
+          "unrealized_pnl_pct": -0.019563998881355626,
+          "first_entry_date": "2026-12-22",
+          "status": "normal"
+        }
+      ],
       "nav_history": [
         {
           "account_id": "graham__neff__6m",
@@ -286,10 +514,40 @@
           "benchmark_nav": 1.0,
           "benchmark_cumulative_pct": 0.0,
           "trading_days": 0
+        },
+        {
+          "account_id": "graham__neff__6m",
+          "date": "2026-12-22",
+          "nav": 0.9998043600111864,
+          "cash": 0.0,
+          "holdings_value": 999804.3600111865,
+          "daily_return_pct": -0.019563998881355626,
+          "cumulative_return_pct": -0.019563998881355626,
+          "drawdown_pct": -0.019563998881355626,
+          "benchmark_nav": 1.0,
+          "benchmark_cumulative_pct": 0.0,
+          "trading_days": 1
         }
       ],
       "rebalances": [],
-      "trades": []
+      "trades": [
+        {
+          "id": 48,
+          "account_id": "graham__neff__6m",
+          "trade_date": "2026-12-22",
+          "signal_date": "2026-12-21",
+          "code": "603365",
+          "name": "水星家纺",
+          "side": "BUY",
+          "price": 16.63,
+          "shares": 60012.26650727409,
+          "gross_amount": 998003.9920159681,
+          "fee": 1996.0079840319231,
+          "net_cash": -1000000.0,
+          "reason": "首次建仓",
+          "created_at": "2026-12-22T22:02:46"
+        }
+      ]
     }
   ]
 }

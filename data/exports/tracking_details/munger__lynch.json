@@ -62,31 +62,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-12-15",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 0.9737827715355805,
+        "latest_date": "2026-12-22",
+        "nav": 0.8957366166543317,
         "cash": 0.0,
-        "holdings_value": 973782.7715355805,
+        "holdings_value": 895736.6166543317,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -1.3181818181818183,
-        "cumulative_return_pct": -2.621722846441954,
-        "drawdown_pct": -3.306981405188747,
+        "daily_return_pct": -8.014739751266697,
+        "cumulative_return_pct": -10.426338334566832,
+        "drawdown_pct": -11.05667520320679,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9980626752102524,
-        "benchmark_cumulative_pct": -0.19373247897476187,
-        "excess_return_pct": -2.427990367467192,
-        "trading_days": 4
+        "benchmark_nav": 0.9903258910692833,
+        "benchmark_cumulative_pct": -0.967410893071674,
+        "excess_return_pct": -9.458927441495158,
+        "trading_days": 5
       },
       "positions": [
         {
           "code": "603929",
           "name": "亚翔集成",
           "shares": 11213.528000179416,
-          "price": 86.84,
-          "market_value": 973782.7715355805,
+          "price": 79.88,
+          "market_value": 895736.6166543317,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -2.621722846441954,
+          "unrealized_pnl_pct": -10.426338334566832,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -156,6 +156,19 @@
           "benchmark_nav": 0.9980626752102524,
           "benchmark_cumulative_pct": -0.19373247897476187,
           "trading_days": 4
+        },
+        {
+          "account_id": "munger__lynch__12m",
+          "date": "2026-12-22",
+          "nav": 0.8957366166543317,
+          "cash": 0.0,
+          "holdings_value": 895736.6166543317,
+          "daily_return_pct": -8.014739751266697,
+          "cumulative_return_pct": -10.426338334566832,
+          "drawdown_pct": -11.05667520320679,
+          "benchmark_nav": 0.9903258910692833,
+          "benchmark_cumulative_pct": -0.967410893071674,
+          "trading_days": 5
         }
       ],
       "rebalances": [],
@@ -189,31 +202,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-01-15",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 0.9737827715355805,
+        "latest_date": "2026-12-22",
+        "nav": 0.8957366166543317,
         "cash": 0.0,
-        "holdings_value": 973782.7715355805,
+        "holdings_value": 895736.6166543317,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -1.3181818181818183,
-        "cumulative_return_pct": -2.621722846441954,
-        "drawdown_pct": -3.306981405188747,
+        "daily_return_pct": -8.014739751266697,
+        "cumulative_return_pct": -10.426338334566832,
+        "drawdown_pct": -11.05667520320679,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9980626752102524,
-        "benchmark_cumulative_pct": -0.19373247897476187,
-        "excess_return_pct": -2.427990367467192,
-        "trading_days": 4
+        "benchmark_nav": 0.9903258910692833,
+        "benchmark_cumulative_pct": -0.967410893071674,
+        "excess_return_pct": -9.458927441495158,
+        "trading_days": 5
       },
       "positions": [
         {
           "code": "603929",
           "name": "亚翔集成",
           "shares": 11213.528000179416,
-          "price": 86.84,
-          "market_value": 973782.7715355805,
+          "price": 79.88,
+          "market_value": 895736.6166543317,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -2.621722846441954,
+          "unrealized_pnl_pct": -10.426338334566832,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -283,6 +296,19 @@
           "benchmark_nav": 0.9980626752102524,
           "benchmark_cumulative_pct": -0.19373247897476187,
           "trading_days": 4
+        },
+        {
+          "account_id": "munger__lynch__1m",
+          "date": "2026-12-22",
+          "nav": 0.8957366166543317,
+          "cash": 0.0,
+          "holdings_value": 895736.6166543317,
+          "daily_return_pct": -8.014739751266697,
+          "cumulative_return_pct": -10.426338334566832,
+          "drawdown_pct": -11.05667520320679,
+          "benchmark_nav": 0.9903258910692833,
+          "benchmark_cumulative_pct": -0.967410893071674,
+          "trading_days": 5
         }
       ],
       "rebalances": [],
@@ -316,31 +342,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2026-12-28",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 0.9737827715355805,
+        "latest_date": "2026-12-22",
+        "nav": 0.8957366166543317,
         "cash": 0.0,
-        "holdings_value": 973782.7715355805,
+        "holdings_value": 895736.6166543317,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -1.3181818181818183,
-        "cumulative_return_pct": -2.621722846441954,
-        "drawdown_pct": -3.306981405188747,
+        "daily_return_pct": -8.014739751266697,
+        "cumulative_return_pct": -10.426338334566832,
+        "drawdown_pct": -11.05667520320679,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9980626752102524,
-        "benchmark_cumulative_pct": -0.19373247897476187,
-        "excess_return_pct": -2.427990367467192,
-        "trading_days": 4
+        "benchmark_nav": 0.9903258910692833,
+        "benchmark_cumulative_pct": -0.967410893071674,
+        "excess_return_pct": -9.458927441495158,
+        "trading_days": 5
       },
       "positions": [
         {
           "code": "603929",
           "name": "亚翔集成",
           "shares": 11213.528000179416,
-          "price": 86.84,
-          "market_value": 973782.7715355805,
+          "price": 79.88,
+          "market_value": 895736.6166543317,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -2.621722846441954,
+          "unrealized_pnl_pct": -10.426338334566832,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -410,6 +436,19 @@
           "benchmark_nav": 0.9980626752102524,
           "benchmark_cumulative_pct": -0.19373247897476187,
           "trading_days": 4
+        },
+        {
+          "account_id": "munger__lynch__1w",
+          "date": "2026-12-22",
+          "nav": 0.8957366166543317,
+          "cash": 0.0,
+          "holdings_value": 895736.6166543317,
+          "daily_return_pct": -8.014739751266697,
+          "cumulative_return_pct": -10.426338334566832,
+          "drawdown_pct": -11.05667520320679,
+          "benchmark_nav": 0.9903258910692833,
+          "benchmark_cumulative_pct": -0.967410893071674,
+          "trading_days": 5
         }
       ],
       "rebalances": [],
@@ -443,31 +482,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2028-12-15",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 0.9737827715355805,
+        "latest_date": "2026-12-22",
+        "nav": 0.8957366166543317,
         "cash": 0.0,
-        "holdings_value": 973782.7715355805,
+        "holdings_value": 895736.6166543317,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -1.3181818181818183,
-        "cumulative_return_pct": -2.621722846441954,
-        "drawdown_pct": -3.306981405188747,
+        "daily_return_pct": -8.014739751266697,
+        "cumulative_return_pct": -10.426338334566832,
+        "drawdown_pct": -11.05667520320679,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9980626752102524,
-        "benchmark_cumulative_pct": -0.19373247897476187,
-        "excess_return_pct": -2.427990367467192,
-        "trading_days": 4
+        "benchmark_nav": 0.9903258910692833,
+        "benchmark_cumulative_pct": -0.967410893071674,
+        "excess_return_pct": -9.458927441495158,
+        "trading_days": 5
       },
       "positions": [
         {
           "code": "603929",
           "name": "亚翔集成",
           "shares": 11213.528000179416,
-          "price": 86.84,
-          "market_value": 973782.7715355805,
+          "price": 79.88,
+          "market_value": 895736.6166543317,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -2.621722846441954,
+          "unrealized_pnl_pct": -10.426338334566832,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -537,6 +576,19 @@
           "benchmark_nav": 0.9980626752102524,
           "benchmark_cumulative_pct": -0.19373247897476187,
           "trading_days": 4
+        },
+        {
+          "account_id": "munger__lynch__24m",
+          "date": "2026-12-22",
+          "nav": 0.8957366166543317,
+          "cash": 0.0,
+          "holdings_value": 895736.6166543317,
+          "daily_return_pct": -8.014739751266697,
+          "cumulative_return_pct": -10.426338334566832,
+          "drawdown_pct": -11.05667520320679,
+          "benchmark_nav": 0.9903258910692833,
+          "benchmark_cumulative_pct": -0.967410893071674,
+          "trading_days": 5
         }
       ],
       "rebalances": [],
@@ -570,31 +622,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-03-15",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 0.9737827715355805,
+        "latest_date": "2026-12-22",
+        "nav": 0.8957366166543317,
         "cash": 0.0,
-        "holdings_value": 973782.7715355805,
+        "holdings_value": 895736.6166543317,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -1.3181818181818183,
-        "cumulative_return_pct": -2.621722846441954,
-        "drawdown_pct": -3.306981405188747,
+        "daily_return_pct": -8.014739751266697,
+        "cumulative_return_pct": -10.426338334566832,
+        "drawdown_pct": -11.05667520320679,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9980626752102524,
-        "benchmark_cumulative_pct": -0.19373247897476187,
-        "excess_return_pct": -2.427990367467192,
-        "trading_days": 4
+        "benchmark_nav": 0.9903258910692833,
+        "benchmark_cumulative_pct": -0.967410893071674,
+        "excess_return_pct": -9.458927441495158,
+        "trading_days": 5
       },
       "positions": [
         {
           "code": "603929",
           "name": "亚翔集成",
           "shares": 11213.528000179416,
-          "price": 86.84,
-          "market_value": 973782.7715355805,
+          "price": 79.88,
+          "market_value": 895736.6166543317,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -2.621722846441954,
+          "unrealized_pnl_pct": -10.426338334566832,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -664,6 +716,19 @@
           "benchmark_nav": 0.9980626752102524,
           "benchmark_cumulative_pct": -0.19373247897476187,
           "trading_days": 4
+        },
+        {
+          "account_id": "munger__lynch__3m",
+          "date": "2026-12-22",
+          "nav": 0.8957366166543317,
+          "cash": 0.0,
+          "holdings_value": 895736.6166543317,
+          "daily_return_pct": -8.014739751266697,
+          "cumulative_return_pct": -10.426338334566832,
+          "drawdown_pct": -11.05667520320679,
+          "benchmark_nav": 0.9903258910692833,
+          "benchmark_cumulative_pct": -0.967410893071674,
+          "trading_days": 5
         }
       ],
       "rebalances": [],
@@ -697,31 +762,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-06-15",
       "metrics": {
-        "latest_date": "2026-12-21",
-        "nav": 0.9737827715355805,
+        "latest_date": "2026-12-22",
+        "nav": 0.8957366166543317,
         "cash": 0.0,
-        "holdings_value": 973782.7715355805,
+        "holdings_value": 895736.6166543317,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -1.3181818181818183,
-        "cumulative_return_pct": -2.621722846441954,
-        "drawdown_pct": -3.306981405188747,
+        "daily_return_pct": -8.014739751266697,
+        "cumulative_return_pct": -10.426338334566832,
+        "drawdown_pct": -11.05667520320679,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9980626752102524,
-        "benchmark_cumulative_pct": -0.19373247897476187,
-        "excess_return_pct": -2.427990367467192,
-        "trading_days": 4
+        "benchmark_nav": 0.9903258910692833,
+        "benchmark_cumulative_pct": -0.967410893071674,
+        "excess_return_pct": -9.458927441495158,
+        "trading_days": 5
       },
       "positions": [
         {
           "code": "603929",
           "name": "亚翔集成",
           "shares": 11213.528000179416,
-          "price": 86.84,
-          "market_value": 973782.7715355805,
+          "price": 79.88,
+          "market_value": 895736.6166543317,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -2.621722846441954,
+          "unrealized_pnl_pct": -10.426338334566832,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -791,6 +856,19 @@
           "benchmark_nav": 0.9980626752102524,
           "benchmark_cumulative_pct": -0.19373247897476187,
           "trading_days": 4
+        },
+        {
+          "account_id": "munger__lynch__6m",
+          "date": "2026-12-22",
+          "nav": 0.8957366166543317,
+          "cash": 0.0,
+          "holdings_value": 895736.6166543317,
+          "daily_return_pct": -8.014739751266697,
+          "cumulative_return_pct": -10.426338334566832,
+          "drawdown_pct": -11.05667520320679,
+          "benchmark_nav": 0.9903258910692833,
+          "benchmark_cumulative_pct": -0.967410893071674,
+          "trading_days": 5
         }
       ],
       "rebalances": [],
