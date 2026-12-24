@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T11:31:13",
-  "market_date": "2026-12-23",
+  "generated_at": "2026-12-24T22:01:45",
+  "market_date": "2026-12-24",
   "milestones": [
     {
       "key": "5d",
@@ -40,6 +40,499 @@
   ],
   "cohorts": [
     {
+      "snapshot_date": "2026-12-24",
+      "stocks": [
+        {
+          "snapshot_date": "2026-12-24",
+          "combo_id": "davis__fisher__lynch",
+          "code": "603979",
+          "name": "金诚信",
+          "final_rank": 1,
+          "expert_hits": 3,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-24",
+          "bars": 1232,
+          "has_5y": true,
+          "cagr_1y_pct": -37.25331945846173,
+          "cagr_3y_pct": 8.632263789316696,
+          "cagr_5y_pct": 18.743638833378927,
+          "total_return_5y_pct": 136.05236656596173,
+          "max_drawdown_5y_pct": -49.54096855634611,
+          "volatility_5y_pct": 46.63975266399454,
+          "since_listing_cagr_pct": 18.601125174726985,
+          "benchmark_cagr_5y_pct": -4.4020653667466,
+          "excess_cagr_5y_pct": 23.14570420012553,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "davis",
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "combo_id": "fisher__lynch",
+          "code": "001221",
+          "name": "悍高集团",
+          "final_rank": 2,
+          "expert_hits": 2,
+          "history_start": "2025-07-30",
+          "history_end": "2026-12-24",
+          "bars": 342,
+          "has_5y": false,
+          "cagr_1y_pct": -25.14971541411223,
+          "cagr_3y_pct": null,
+          "cagr_5y_pct": null,
+          "total_return_5y_pct": null,
+          "max_drawdown_5y_pct": -61.35015772870662,
+          "volatility_5y_pct": 55.81475599287049,
+          "since_listing_cagr_pct": -34.0024973546796,
+          "benchmark_cagr_5y_pct": -4.4020653667466,
+          "excess_cagr_5y_pct": null,
+          "history_status": "不足五年",
+          "expert_ids": [
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "combo_id": "fisher__lynch",
+          "code": "000975",
+          "name": "山金国际",
+          "final_rank": 3,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-24",
+          "bars": 1227,
+          "has_5y": true,
+          "cagr_1y_pct": 5.145419531424045,
+          "cagr_3y_pct": 22.5495274412824,
+          "cagr_5y_pct": 28.77083411833372,
+          "total_return_5y_pct": 254.01662049861494,
+          "max_drawdown_5y_pct": -56.107768767983245,
+          "volatility_5y_pct": 48.69801573920301,
+          "since_listing_cagr_pct": 27.089269019095873,
+          "benchmark_cagr_5y_pct": -4.4020653667466,
+          "excess_cagr_5y_pct": 33.17289948508032,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "combo_id": "munger__neff",
+          "code": "002001",
+          "name": "新和成",
+          "final_rank": 4,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-24",
+          "bars": 1232,
+          "has_5y": true,
+          "cagr_1y_pct": 10.015417790079528,
+          "cagr_3y_pct": 20.395294516224418,
+          "cagr_5y_pct": 3.9047493785385967,
+          "total_return_5y_pct": 21.106462110646195,
+          "max_drawdown_5y_pct": -54.030746156730416,
+          "volatility_5y_pct": 32.98657786263484,
+          "since_listing_cagr_pct": 4.415194673999601,
+          "benchmark_cagr_5y_pct": -4.4020653667466,
+          "excess_cagr_5y_pct": 8.306814745285196,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "munger",
+            "neff"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "combo_id": "fisher__lynch",
+          "code": "605499",
+          "name": "东鹏饮料",
+          "final_rank": 5,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-24",
+          "bars": 1232,
+          "has_5y": true,
+          "cagr_1y_pct": -44.0018592894647,
+          "cagr_3y_pct": 7.751521100730074,
+          "cagr_5y_pct": 5.023496156463092,
+          "total_return_5y_pct": 27.767375261592676,
+          "max_drawdown_5y_pct": -60.06427806213546,
+          "volatility_5y_pct": 40.16405695700354,
+          "since_listing_cagr_pct": 3.612055642642642,
+          "benchmark_cagr_5y_pct": -4.4020653667466,
+          "excess_cagr_5y_pct": 9.42556152320969,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "fisher",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        },
+        {
+          "snapshot_date": "2026-12-24",
+          "combo_id": "munger__lynch",
+          "code": "603929",
+          "name": "亚翔集成",
+          "final_rank": 6,
+          "expert_hits": 2,
+          "history_start": "2021-11-26",
+          "history_end": "2026-12-24",
+          "bars": 1232,
+          "has_5y": true,
+          "cagr_1y_pct": -27.277617679976352,
+          "cagr_3y_pct": 65.94582210120767,
+          "cagr_5y_pct": 77.28928626496969,
+          "total_return_5y_pct": 1650.9259259259259,
+          "max_drawdown_5y_pct": -72.67528683299946,
+          "volatility_5y_pct": 83.56314978787752,
+          "since_listing_cagr_pct": 72.79527283536767,
+          "benchmark_cagr_5y_pct": -4.4020653667466,
+          "excess_cagr_5y_pct": 81.69135163171629,
+          "history_status": "完整五年",
+          "expert_ids": [
+            "munger",
+            "lynch"
+          ],
+          "forward": {
+            "status": "待下一交易日",
+            "entry_date": null,
+            "entry_open": null,
+            "last_date": null,
+            "current_return_pct": null,
+            "max_drawdown_pct": null,
+            "milestones": {
+              "5d": {
+                "trading_days": 5,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "20d": {
+                "trading_days": 20,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "60d": {
+                "trading_days": 60,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "120d": {
+                "trading_days": 120,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "250d": {
+                "trading_days": 250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "750d": {
+                "trading_days": 750,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              },
+              "1250d": {
+                "trading_days": 1250,
+                "matured": false,
+                "return_pct": null,
+                "date": null
+              }
+            },
+            "benchmark_return_pct": null,
+            "excess_return_pct": null
+          }
+        }
+      ],
+      "summary": {
+        "stock_count": 6,
+        "five_year_coverage": 5,
+        "average_cagr_5y_pct": 26.746400950336806,
+        "median_cagr_5y_pct": 18.743638833378927,
+        "equal_weight_basket_cagr_5y_pct": 38.950959548927976
+      }
+    },
+    {
       "snapshot_date": "2026-12-23",
       "stocks": [
         {
@@ -69,12 +562,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-24",
+            "entry_open": 46.3,
+            "last_date": "2026-12-24",
+            "current_return_pct": 1.252699784017297,
+            "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -149,12 +642,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-24",
+            "entry_open": 43.23,
+            "last_date": "2026-12-24",
+            "current_return_pct": 2.38260467268101,
+            "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -229,12 +722,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-24",
+            "entry_open": 25.48,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.31397174254317317,
+            "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -309,12 +802,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-24",
+            "entry_open": 118.06,
+            "last_date": "2026-12-24",
+            "current_return_pct": -1.744875487040487,
+            "max_drawdown_pct": -1.744875487040487,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -389,12 +882,12 @@
             "neff"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-24",
+            "entry_open": 26.27,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.8374571754853455,
+            "max_drawdown_pct": -0.8374571754853455,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -469,12 +962,12 @@
             "lynch"
           ],
           "forward": {
-            "status": "待下一交易日",
-            "entry_date": null,
-            "entry_open": null,
-            "last_date": null,
-            "current_return_pct": null,
-            "max_drawdown_pct": null,
+            "status": "跟踪中",
+            "entry_date": "2026-12-24",
+            "entry_open": 75.86,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.290007909306611,
+            "max_drawdown_pct": -0.290007909306611,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -565,8 +1058,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-23",
             "entry_open": 46.56,
-            "last_date": "2026-12-23",
-            "current_return_pct": -0.8805841924398705,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.6872852233676952,
             "max_drawdown_pct": -0.8805841924398705,
             "milestones": {
               "5d": {
@@ -612,8 +1105,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": 0.0012724427082666523,
+            "excess_return_pct": 0.6860127806594285
           }
         },
         {
@@ -645,8 +1138,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-23",
             "entry_open": 43.23,
-            "last_date": "2026-12-23",
-            "current_return_pct": -0.1387925052047101,
+            "last_date": "2026-12-24",
+            "current_return_pct": 2.38260467268101,
             "max_drawdown_pct": -0.1387925052047101,
             "milestones": {
               "5d": {
@@ -692,8 +1185,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": 0.0012724427082666523,
+            "excess_return_pct": 2.3813322299727435
           }
         },
         {
@@ -725,9 +1218,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-23",
             "entry_open": 119.0,
-            "last_date": "2026-12-23",
-            "current_return_pct": -0.7899159663865563,
-            "max_drawdown_pct": -0.7899159663865563,
+            "last_date": "2026-12-24",
+            "current_return_pct": -2.5210084033613467,
+            "max_drawdown_pct": -2.5210084033613467,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -772,8 +1265,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": 0.0012724427082666523,
+            "excess_return_pct": -2.5222808460696133
           }
         },
         {
@@ -805,8 +1298,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-23",
             "entry_open": 25.45,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.35363457760313466,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.43222003929273,
             "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
@@ -852,8 +1345,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": 0.0012724427082666523,
+            "excess_return_pct": 0.43094759658446335
           }
         },
         {
@@ -885,9 +1378,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-23",
             "entry_open": 26.15,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.42065009560230404,
-            "max_drawdown_pct": 0.0,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.3824091778202643,
+            "max_drawdown_pct": -0.7996953541507978,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -932,8 +1425,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": 0.0012724427082666523,
+            "excess_return_pct": -0.38368162052853094
           }
         },
         {
@@ -965,8 +1458,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-23",
             "entry_open": 21.61,
-            "last_date": "2026-12-23",
-            "current_return_pct": -0.13882461823230274,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.0,
             "max_drawdown_pct": -0.13882461823230274,
             "milestones": {
               "5d": {
@@ -1012,8 +1505,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": null,
-            "excess_return_pct": null
+            "benchmark_return_pct": 0.0012724427082666523,
+            "excess_return_pct": -0.0012724427082666523
           }
         }
       ],
@@ -1058,8 +1551,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-22",
             "entry_open": 46.88,
-            "last_date": "2026-12-23",
-            "current_return_pct": -1.557167235494894,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.0,
             "max_drawdown_pct": -1.557167235494894,
             "milestones": {
               "5d": {
@@ -1105,8 +1598,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -0.6849401625153351,
-            "excess_return_pct": -0.8722270729795589
+            "benchmark_return_pct": -0.6836764352782132,
+            "excess_return_pct": 0.6836764352782132
           }
         },
         {
@@ -1138,8 +1631,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-22",
             "entry_open": 43.23,
-            "last_date": "2026-12-23",
-            "current_return_pct": -0.1387925052047101,
+            "last_date": "2026-12-24",
+            "current_return_pct": 2.38260467268101,
             "max_drawdown_pct": -1.2580054894784976,
             "milestones": {
               "5d": {
@@ -1185,8 +1678,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -0.6849401625153351,
-            "excess_return_pct": 0.546147657310625
+            "benchmark_return_pct": -0.6836764352782132,
+            "excess_return_pct": 3.0662811079592234
           }
         },
         {
@@ -1218,8 +1711,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-22",
             "entry_open": 16.63,
-            "last_date": "2026-12-23",
-            "current_return_pct": -0.6013229104028683,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.48105832832230355,
             "max_drawdown_pct": -0.7803121248499356,
             "milestones": {
               "5d": {
@@ -1265,8 +1758,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -0.6849401625153351,
-            "excess_return_pct": 0.08361725211246673
+            "benchmark_return_pct": -0.6836764352782132,
+            "excess_return_pct": 0.20261810695590965
           }
         },
         {
@@ -1298,9 +1791,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-22",
             "entry_open": 26.02,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.9223674096848544,
-            "max_drawdown_pct": 0.0,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.11529592621060125,
+            "max_drawdown_pct": -0.7996953541507978,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -1345,8 +1838,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -0.6849401625153351,
-            "excess_return_pct": 1.6073075722001895
+            "benchmark_return_pct": -0.6836764352782132,
+            "excess_return_pct": 0.7989723614888145
           }
         },
         {
@@ -1378,9 +1871,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-22",
             "entry_open": 116.79,
-            "last_date": "2026-12-23",
-            "current_return_pct": 1.087421868310634,
-            "max_drawdown_pct": -2.4055550963048677,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.6764277763507187,
+            "max_drawdown_pct": -4.108456642142677,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -1425,8 +1918,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -0.6849401625153351,
-            "excess_return_pct": 1.772362030825969
+            "benchmark_return_pct": -0.6836764352782132,
+            "excess_return_pct": 0.007248658927494489
           }
         },
         {
@@ -1458,8 +1951,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-22",
             "entry_open": 25.45,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.35363457760313466,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.43222003929273,
             "max_drawdown_pct": 0.0,
             "milestones": {
               "5d": {
@@ -1505,8 +1998,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -0.6849401625153351,
-            "excess_return_pct": 1.0385747401184697
+            "benchmark_return_pct": -0.6836764352782132,
+            "excess_return_pct": 1.1158964745709432
           }
         }
       ],
@@ -1550,8 +2043,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-21",
             "entry_open": 44.06,
-            "last_date": "2026-12-23",
-            "current_return_pct": -2.01997276441217,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.45392646391284597,
             "max_drawdown_pct": -2.01997276441217,
             "milestones": {
               "5d": {
@@ -1597,8 +2090,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.4548108319581976,
-            "excess_return_pct": -0.5651619324539725
+            "benchmark_return_pct": -1.4535569008842786,
+            "excess_return_pct": 1.9074833647971245
           }
         },
         {
@@ -1630,8 +2123,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-21",
             "entry_open": 26.32,
-            "last_date": "2026-12-23",
-            "current_return_pct": -2.9635258358662653,
+            "last_date": "2026-12-24",
+            "current_return_pct": -2.8875379939209744,
             "max_drawdown_pct": -3.305471124620063,
             "milestones": {
               "5d": {
@@ -1677,8 +2170,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.4548108319581976,
-            "excess_return_pct": -1.5087150039080677
+            "benchmark_return_pct": -1.4535569008842786,
+            "excess_return_pct": -1.4339810930366959
           }
         },
         {
@@ -1710,9 +2203,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-21",
             "entry_open": 117.1,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.819812126387709,
-            "max_drawdown_pct": -2.4055550963048677,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.9393680614859012,
+            "max_drawdown_pct": -4.108456642142677,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -1757,8 +2250,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.4548108319581976,
-            "excess_return_pct": 2.2746229583459066
+            "benchmark_return_pct": -1.4535569008842786,
+            "excess_return_pct": 0.5141888393983773
           }
         },
         {
@@ -1790,9 +2283,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-21",
             "entry_open": 25.7,
-            "last_date": "2026-12-23",
-            "current_return_pct": 2.1789883268482635,
-            "max_drawdown_pct": 0.0,
+            "last_date": "2026-12-24",
+            "current_return_pct": 1.3618677042801508,
+            "max_drawdown_pct": -0.7996953541507978,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -1837,8 +2330,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.4548108319581976,
-            "excess_return_pct": 3.633799158806461
+            "benchmark_return_pct": -1.4535569008842786,
+            "excess_return_pct": 2.8154246051644294
           }
         },
         {
@@ -1870,8 +2363,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-21",
             "entry_open": 21.49,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.4187994416007479,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.5583992554676565,
             "max_drawdown_pct": -0.37226617031176357,
             "milestones": {
               "5d": {
@@ -1917,8 +2410,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.4548108319581976,
-            "excess_return_pct": 1.8736102735589455
+            "benchmark_return_pct": -1.4535569008842786,
+            "excess_return_pct": 2.011956156351935
           }
         },
         {
@@ -1950,9 +2443,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-21",
             "entry_open": 88.47,
-            "last_date": "2026-12-23",
-            "current_return_pct": -14.343845371312302,
-            "max_drawdown_pct": -14.343845371312302,
+            "last_date": "2026-12-24",
+            "current_return_pct": -14.502091104329152,
+            "max_drawdown_pct": -14.502091104329152,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -1997,8 +2490,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.4548108319581976,
-            "excess_return_pct": -12.889034539354103
+            "benchmark_return_pct": -1.4535569008842786,
+            "excess_return_pct": -13.048534203444873
           }
         }
       ],
@@ -2042,8 +2535,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-18",
             "entry_open": 44.21,
-            "last_date": "2026-12-23",
-            "current_return_pct": -2.3524089572494855,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.11309658448315218,
             "max_drawdown_pct": -2.3524089572494855,
             "milestones": {
               "5d": {
@@ -2089,8 +2582,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.5348184529029973,
-            "excess_return_pct": -0.8175905043464882
+            "benchmark_return_pct": -1.5335655398802217,
+            "excess_return_pct": 1.646662124363374
           }
         },
         {
@@ -2122,8 +2615,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-18",
             "entry_open": 26.5,
-            "last_date": "2026-12-23",
-            "current_return_pct": -3.622641509433966,
+            "last_date": "2026-12-24",
+            "current_return_pct": -3.5471698113207606,
             "max_drawdown_pct": -3.9622641509433953,
             "milestones": {
               "5d": {
@@ -2169,8 +2662,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.5348184529029973,
-            "excess_return_pct": -2.0878230565309686
+            "benchmark_return_pct": -1.5335655398802217,
+            "excess_return_pct": -2.013604271440539
           }
         },
         {
@@ -2202,9 +2695,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-18",
             "entry_open": 117.47,
-            "last_date": "2026-12-23",
-            "current_return_pct": 0.5022558951221612,
-            "max_drawdown_pct": -2.4055550963048677,
+            "last_date": "2026-12-24",
+            "current_return_pct": -1.251383331914535,
+            "max_drawdown_pct": -4.108456642142677,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -2249,8 +2742,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.5348184529029973,
-            "excess_return_pct": 2.0370743480251585
+            "benchmark_return_pct": -1.5335655398802217,
+            "excess_return_pct": 0.2821822079656866
           }
         },
         {
@@ -2282,8 +2775,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-18",
             "entry_open": 21.03,
-            "last_date": "2026-12-23",
-            "current_return_pct": 2.615311459819303,
+            "last_date": "2026-12-24",
+            "current_return_pct": 2.757964812173075,
             "max_drawdown_pct": -0.37226617031176357,
             "milestones": {
               "5d": {
@@ -2329,8 +2822,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.5348184529029973,
-            "excess_return_pct": 4.1501299127223
+            "benchmark_return_pct": -1.5335655398802217,
+            "excess_return_pct": 4.291530352053297
           }
         },
         {
@@ -2362,9 +2855,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-18",
             "entry_open": 25.16,
-            "last_date": "2026-12-23",
-            "current_return_pct": 4.3720190779014345,
-            "max_drawdown_pct": 0.0,
+            "last_date": "2026-12-24",
+            "current_return_pct": 3.537360890302077,
+            "max_drawdown_pct": -0.7996953541507978,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -2409,8 +2902,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.5348184529029973,
-            "excess_return_pct": 5.906837530804432
+            "benchmark_return_pct": -1.5335655398802217,
+            "excess_return_pct": 5.070926430182299
           }
         },
         {
@@ -2442,9 +2935,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-18",
             "entry_open": 92.0,
-            "last_date": "2026-12-23",
-            "current_return_pct": -17.630434782608695,
-            "max_drawdown_pct": -17.630434782608695,
+            "last_date": "2026-12-24",
+            "current_return_pct": -17.78260869565217,
+            "max_drawdown_pct": -17.78260869565217,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -2489,8 +2982,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.5348184529029973,
-            "excess_return_pct": -16.0956163297057
+            "benchmark_return_pct": -1.5335655398802217,
+            "excess_return_pct": -16.249043155771947
           }
         }
       ],
@@ -2535,15 +3028,15 @@
             "status": "跟踪中",
             "entry_date": "2026-12-17",
             "entry_open": 46.74,
-            "last_date": "2026-12-23",
-            "current_return_pct": -1.2623020967051812,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.2995293110825914,
             "max_drawdown_pct": -2.882996632996637,
             "milestones": {
               "5d": {
                 "trading_days": 5,
-                "matured": false,
-                "return_pct": null,
-                "date": null
+                "matured": true,
+                "return_pct": 0.2995293110825914,
+                "date": "2026-12-24"
               },
               "20d": {
                 "trading_days": 20,
@@ -2582,8 +3075,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.580197067530953,
-            "excess_return_pct": 0.31789497082577167
+            "benchmark_return_pct": -1.578944731925036,
+            "excess_return_pct": 1.8784740430076274
           }
         },
         {
@@ -2615,15 +3108,15 @@
             "status": "跟踪中",
             "entry_date": "2026-12-17",
             "entry_open": 44.29,
-            "last_date": "2026-12-23",
-            "current_return_pct": -2.5287875366899915,
+            "last_date": "2026-12-24",
+            "current_return_pct": -0.06773538044705374,
             "max_drawdown_pct": -4.1305796135909345,
             "milestones": {
               "5d": {
                 "trading_days": 5,
-                "matured": false,
-                "return_pct": null,
-                "date": null
+                "matured": true,
+                "return_pct": -0.06773538044705374,
+                "date": "2026-12-24"
               },
               "20d": {
                 "trading_days": 20,
@@ -2662,8 +3155,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.580197067530953,
-            "excess_return_pct": -0.9485904691590386
+            "benchmark_return_pct": -1.578944731925036,
+            "excess_return_pct": 1.5112093514779823
           }
         },
         {
@@ -2695,15 +3188,15 @@
             "status": "跟踪中",
             "entry_date": "2026-12-17",
             "entry_open": 119.98,
-            "last_date": "2026-12-23",
-            "current_return_pct": -1.6002667111185254,
-            "max_drawdown_pct": -2.6004334055676037,
+            "last_date": "2026-12-24",
+            "current_return_pct": -3.317219536589433,
+            "max_drawdown_pct": -4.108456642142677,
             "milestones": {
               "5d": {
                 "trading_days": 5,
-                "matured": false,
-                "return_pct": null,
-                "date": null
+                "matured": true,
+                "return_pct": -3.317219536589433,
+                "date": "2026-12-24"
               },
               "20d": {
                 "trading_days": 20,
@@ -2742,8 +3235,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.580197067530953,
-            "excess_return_pct": -0.02006964358757246
+            "benchmark_return_pct": -1.578944731925036,
+            "excess_return_pct": -1.738274804664397
           }
         },
         {
@@ -2775,15 +3268,15 @@
             "status": "跟踪中",
             "entry_date": "2026-12-17",
             "entry_open": 26.16,
-            "last_date": "2026-12-23",
-            "current_return_pct": -2.3700305810397615,
+            "last_date": "2026-12-24",
+            "current_return_pct": -2.2935779816513846,
             "max_drawdown_pct": -3.7807183364839347,
             "milestones": {
               "5d": {
                 "trading_days": 5,
-                "matured": false,
-                "return_pct": null,
-                "date": null
+                "matured": true,
+                "return_pct": -2.2935779816513846,
+                "date": "2026-12-24"
               },
               "20d": {
                 "trading_days": 20,
@@ -2822,8 +3315,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.580197067530953,
-            "excess_return_pct": -0.7898335135088086
+            "benchmark_return_pct": -1.578944731925036,
+            "excess_return_pct": -0.7146332497263486
           }
         },
         {
@@ -2855,15 +3348,15 @@
             "status": "跟踪中",
             "entry_date": "2026-12-17",
             "entry_open": 20.96,
-            "last_date": "2026-12-23",
-            "current_return_pct": 2.958015267175562,
+            "last_date": "2026-12-24",
+            "current_return_pct": 3.1011450381679406,
             "max_drawdown_pct": -0.37226617031176357,
             "milestones": {
               "5d": {
                 "trading_days": 5,
-                "matured": false,
-                "return_pct": null,
-                "date": null
+                "matured": true,
+                "return_pct": 3.1011450381679406,
+                "date": "2026-12-24"
               },
               "20d": {
                 "trading_days": 20,
@@ -2902,8 +3395,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.580197067530953,
-            "excess_return_pct": 4.538212334706515
+            "benchmark_return_pct": -1.578944731925036,
+            "excess_return_pct": 4.680089770092977
           }
         },
         {
@@ -2935,15 +3428,15 @@
             "status": "跟踪中",
             "entry_date": "2026-12-17",
             "entry_open": 91.08,
-            "last_date": "2026-12-23",
-            "current_return_pct": -16.79841897233201,
-            "max_drawdown_pct": -16.79841897233201,
+            "last_date": "2026-12-24",
+            "current_return_pct": -16.952129995608257,
+            "max_drawdown_pct": -16.952129995608257,
             "milestones": {
               "5d": {
                 "trading_days": 5,
-                "matured": false,
-                "return_pct": null,
-                "date": null
+                "matured": true,
+                "return_pct": -16.952129995608257,
+                "date": "2026-12-24"
               },
               "20d": {
                 "trading_days": 20,
@@ -2982,8 +3475,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.580197067530953,
-            "excess_return_pct": -15.218221904801055
+            "benchmark_return_pct": -1.578944731925036,
+            "excess_return_pct": -15.37318526368322
           }
         }
       ],
@@ -3028,8 +3521,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 47.48,
-            "last_date": "2026-12-23",
-            "current_return_pct": -2.8011794439764093,
+            "last_date": "2026-12-24",
+            "current_return_pct": -1.2636899747261898,
             "max_drawdown_pct": -2.882996632996637,
             "milestones": {
               "5d": {
@@ -3075,8 +3568,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.645724869843812,
-            "excess_return_pct": -1.1554545741325972
+            "benchmark_return_pct": -1.6444733680416435,
+            "excess_return_pct": 0.38078339331545363
           }
         },
         {
@@ -3108,8 +3601,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 43.98,
-            "last_date": "2026-12-23",
-            "current_return_pct": -1.8417462482946734,
+            "last_date": "2026-12-24",
+            "current_return_pct": 0.6366530241018742,
             "max_drawdown_pct": -4.1305796135909345,
             "milestones": {
               "5d": {
@@ -3155,8 +3648,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.645724869843812,
-            "excess_return_pct": -0.19602137845086132
+            "benchmark_return_pct": -1.6444733680416435,
+            "excess_return_pct": 2.2811263921435176
           }
         },
         {
@@ -3188,9 +3681,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 123.0,
-            "last_date": "2026-12-23",
-            "current_return_pct": -4.016260162601625,
-            "max_drawdown_pct": -4.991869918699187,
+            "last_date": "2026-12-24",
+            "current_return_pct": -5.691056910569103,
+            "max_drawdown_pct": -5.691056910569103,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -3235,8 +3728,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.645724869843812,
-            "excess_return_pct": -2.3705352927578134
+            "benchmark_return_pct": -1.6444733680416435,
+            "excess_return_pct": -4.046583542527459
           }
         },
         {
@@ -3268,8 +3761,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 25.94,
-            "last_date": "2026-12-23",
-            "current_return_pct": -1.542020046260606,
+            "last_date": "2026-12-24",
+            "current_return_pct": -1.4649190439475768,
             "max_drawdown_pct": -3.7807183364839347,
             "milestones": {
               "5d": {
@@ -3315,8 +3808,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.645724869843812,
-            "excess_return_pct": 0.1037048235832061
+            "benchmark_return_pct": -1.6444733680416435,
+            "excess_return_pct": 0.1795543240940667
           }
         },
         {
@@ -3348,9 +3841,9 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 89.0,
-            "last_date": "2026-12-23",
-            "current_return_pct": -14.853932584269657,
-            "max_drawdown_pct": -15.621868388820847,
+            "last_date": "2026-12-24",
+            "current_return_pct": -15.01123595505618,
+            "max_drawdown_pct": -15.777753034183274,
             "milestones": {
               "5d": {
                 "trading_days": 5,
@@ -3395,8 +3888,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.645724869843812,
-            "excess_return_pct": -13.208207714425845
+            "benchmark_return_pct": -1.6444733680416435,
+            "excess_return_pct": -13.366762587014536
           }
         },
         {
@@ -3428,8 +3921,8 @@
             "status": "跟踪中",
             "entry_date": "2026-12-16",
             "entry_open": 25.65,
-            "last_date": "2026-12-23",
-            "current_return_pct": 2.378167641325546,
+            "last_date": "2026-12-24",
+            "current_return_pct": 1.5594541910331383,
             "max_drawdown_pct": -1.9103313840155844,
             "milestones": {
               "5d": {
@@ -3475,8 +3968,8 @@
                 "date": null
               }
             },
-            "benchmark_return_pct": -1.645724869843812,
-            "excess_return_pct": 4.0238925111693575
+            "benchmark_return_pct": -1.6444733680416435,
+            "excess_return_pct": 3.2039275590747818
           }
         }
       ],
