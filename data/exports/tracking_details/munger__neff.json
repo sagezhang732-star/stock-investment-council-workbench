@@ -6,9 +6,19 @@
     "neff"
   ],
   "first_seen_date": "2026-12-15",
-  "last_seen_date": "2026-12-24",
-  "occurrence_count": 7,
+  "last_seen_date": "2026-12-25",
+  "occurrence_count": 8,
   "observations": [
+    {
+      "snapshot_date": "2026-12-25",
+      "stocks": [
+        {
+          "code": "002001",
+          "name": "新和成",
+          "final_rank": 5
+        }
+      ]
+    },
     {
       "snapshot_date": "2026-12-24",
       "stocks": [
@@ -92,31 +102,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-12-15",
       "metrics": {
-        "latest_date": "2026-12-24",
-        "nav": 1.0135674070961394,
+        "latest_date": "2026-12-25",
+        "nav": 1.017458260866182,
         "cash": 0.0,
-        "holdings_value": 1013567.4070961393,
+        "holdings_value": 1017458.2608661819,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.7996953541507978,
-        "cumulative_return_pct": 1.356740709613935,
-        "drawdown_pct": -0.7996953541507978,
+        "daily_return_pct": 0.38387715930900956,
+        "cumulative_return_pct": 1.7458260866181963,
+        "drawdown_pct": -0.4188880426504338,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9835552663195836,
-        "benchmark_cumulative_pct": -1.6444733680416435,
-        "excess_return_pct": 3.0012140776555785,
-        "trading_days": 7
+        "benchmark_nav": 0.9768822587104526,
+        "benchmark_cumulative_pct": -2.3117741289547356,
+        "excess_return_pct": 4.057600215572932,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "002001",
           "name": "新和成",
           "shares": 38908.53770042761,
-          "price": 26.05,
-          "market_value": 1013567.4070961393,
-          "weight_pct": 99.99999999999999,
+          "price": 26.15,
+          "market_value": 1017458.2608661819,
+          "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.356740709613935,
+          "unrealized_pnl_pct": 1.7458260866181963,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -225,6 +235,19 @@
           "benchmark_nav": 0.9835552663195836,
           "benchmark_cumulative_pct": -1.6444733680416435,
           "trading_days": 7
+        },
+        {
+          "account_id": "munger__neff__12m",
+          "date": "2026-12-25",
+          "nav": 1.017458260866182,
+          "cash": 0.0,
+          "holdings_value": 1017458.2608661819,
+          "daily_return_pct": 0.38387715930900956,
+          "cumulative_return_pct": 1.7458260866181963,
+          "drawdown_pct": -0.4188880426504338,
+          "benchmark_nav": 0.9768822587104526,
+          "benchmark_cumulative_pct": -2.3117741289547356,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -258,31 +281,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-01-15",
       "metrics": {
-        "latest_date": "2026-12-24",
-        "nav": 1.0135674070961394,
+        "latest_date": "2026-12-25",
+        "nav": 1.017458260866182,
         "cash": 0.0,
-        "holdings_value": 1013567.4070961393,
+        "holdings_value": 1017458.2608661819,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.7996953541507978,
-        "cumulative_return_pct": 1.356740709613935,
-        "drawdown_pct": -0.7996953541507978,
+        "daily_return_pct": 0.38387715930900956,
+        "cumulative_return_pct": 1.7458260866181963,
+        "drawdown_pct": -0.4188880426504338,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9835552663195836,
-        "benchmark_cumulative_pct": -1.6444733680416435,
-        "excess_return_pct": 3.0012140776555785,
-        "trading_days": 7
+        "benchmark_nav": 0.9768822587104526,
+        "benchmark_cumulative_pct": -2.3117741289547356,
+        "excess_return_pct": 4.057600215572932,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "002001",
           "name": "新和成",
           "shares": 38908.53770042761,
-          "price": 26.05,
-          "market_value": 1013567.4070961393,
-          "weight_pct": 99.99999999999999,
+          "price": 26.15,
+          "market_value": 1017458.2608661819,
+          "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.356740709613935,
+          "unrealized_pnl_pct": 1.7458260866181963,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -391,6 +414,19 @@
           "benchmark_nav": 0.9835552663195836,
           "benchmark_cumulative_pct": -1.6444733680416435,
           "trading_days": 7
+        },
+        {
+          "account_id": "munger__neff__1m",
+          "date": "2026-12-25",
+          "nav": 1.017458260866182,
+          "cash": 0.0,
+          "holdings_value": 1017458.2608661819,
+          "daily_return_pct": 0.38387715930900956,
+          "cumulative_return_pct": 1.7458260866181963,
+          "drawdown_pct": -0.4188880426504338,
+          "benchmark_nav": 0.9768822587104526,
+          "benchmark_cumulative_pct": -2.3117741289547356,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -424,31 +460,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2026-12-28",
       "metrics": {
-        "latest_date": "2026-12-24",
-        "nav": 1.0135674070961394,
+        "latest_date": "2026-12-25",
+        "nav": 1.017458260866182,
         "cash": 0.0,
-        "holdings_value": 1013567.4070961393,
+        "holdings_value": 1017458.2608661819,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.7996953541507978,
-        "cumulative_return_pct": 1.356740709613935,
-        "drawdown_pct": -0.7996953541507978,
+        "daily_return_pct": 0.38387715930900956,
+        "cumulative_return_pct": 1.7458260866181963,
+        "drawdown_pct": -0.4188880426504338,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9835552663195836,
-        "benchmark_cumulative_pct": -1.6444733680416435,
-        "excess_return_pct": 3.0012140776555785,
-        "trading_days": 7
+        "benchmark_nav": 0.9768822587104526,
+        "benchmark_cumulative_pct": -2.3117741289547356,
+        "excess_return_pct": 4.057600215572932,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "002001",
           "name": "新和成",
           "shares": 38908.53770042761,
-          "price": 26.05,
-          "market_value": 1013567.4070961393,
-          "weight_pct": 99.99999999999999,
+          "price": 26.15,
+          "market_value": 1017458.2608661819,
+          "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.356740709613935,
+          "unrealized_pnl_pct": 1.7458260866181963,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -557,6 +593,19 @@
           "benchmark_nav": 0.9835552663195836,
           "benchmark_cumulative_pct": -1.6444733680416435,
           "trading_days": 7
+        },
+        {
+          "account_id": "munger__neff__1w",
+          "date": "2026-12-25",
+          "nav": 1.017458260866182,
+          "cash": 0.0,
+          "holdings_value": 1017458.2608661819,
+          "daily_return_pct": 0.38387715930900956,
+          "cumulative_return_pct": 1.7458260866181963,
+          "drawdown_pct": -0.4188880426504338,
+          "benchmark_nav": 0.9768822587104526,
+          "benchmark_cumulative_pct": -2.3117741289547356,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -590,31 +639,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2028-12-15",
       "metrics": {
-        "latest_date": "2026-12-24",
-        "nav": 1.0135674070961394,
+        "latest_date": "2026-12-25",
+        "nav": 1.017458260866182,
         "cash": 0.0,
-        "holdings_value": 1013567.4070961393,
+        "holdings_value": 1017458.2608661819,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.7996953541507978,
-        "cumulative_return_pct": 1.356740709613935,
-        "drawdown_pct": -0.7996953541507978,
+        "daily_return_pct": 0.38387715930900956,
+        "cumulative_return_pct": 1.7458260866181963,
+        "drawdown_pct": -0.4188880426504338,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9835552663195836,
-        "benchmark_cumulative_pct": -1.6444733680416435,
-        "excess_return_pct": 3.0012140776555785,
-        "trading_days": 7
+        "benchmark_nav": 0.9768822587104526,
+        "benchmark_cumulative_pct": -2.3117741289547356,
+        "excess_return_pct": 4.057600215572932,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "002001",
           "name": "新和成",
           "shares": 38908.53770042761,
-          "price": 26.05,
-          "market_value": 1013567.4070961393,
-          "weight_pct": 99.99999999999999,
+          "price": 26.15,
+          "market_value": 1017458.2608661819,
+          "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.356740709613935,
+          "unrealized_pnl_pct": 1.7458260866181963,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -723,6 +772,19 @@
           "benchmark_nav": 0.9835552663195836,
           "benchmark_cumulative_pct": -1.6444733680416435,
           "trading_days": 7
+        },
+        {
+          "account_id": "munger__neff__24m",
+          "date": "2026-12-25",
+          "nav": 1.017458260866182,
+          "cash": 0.0,
+          "holdings_value": 1017458.2608661819,
+          "daily_return_pct": 0.38387715930900956,
+          "cumulative_return_pct": 1.7458260866181963,
+          "drawdown_pct": -0.4188880426504338,
+          "benchmark_nav": 0.9768822587104526,
+          "benchmark_cumulative_pct": -2.3117741289547356,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -756,31 +818,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-03-15",
       "metrics": {
-        "latest_date": "2026-12-24",
-        "nav": 1.0135674070961394,
+        "latest_date": "2026-12-25",
+        "nav": 1.017458260866182,
         "cash": 0.0,
-        "holdings_value": 1013567.4070961393,
+        "holdings_value": 1017458.2608661819,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.7996953541507978,
-        "cumulative_return_pct": 1.356740709613935,
-        "drawdown_pct": -0.7996953541507978,
+        "daily_return_pct": 0.38387715930900956,
+        "cumulative_return_pct": 1.7458260866181963,
+        "drawdown_pct": -0.4188880426504338,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9835552663195836,
-        "benchmark_cumulative_pct": -1.6444733680416435,
-        "excess_return_pct": 3.0012140776555785,
-        "trading_days": 7
+        "benchmark_nav": 0.9768822587104526,
+        "benchmark_cumulative_pct": -2.3117741289547356,
+        "excess_return_pct": 4.057600215572932,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "002001",
           "name": "新和成",
           "shares": 38908.53770042761,
-          "price": 26.05,
-          "market_value": 1013567.4070961393,
-          "weight_pct": 99.99999999999999,
+          "price": 26.15,
+          "market_value": 1017458.2608661819,
+          "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.356740709613935,
+          "unrealized_pnl_pct": 1.7458260866181963,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -889,6 +951,19 @@
           "benchmark_nav": 0.9835552663195836,
           "benchmark_cumulative_pct": -1.6444733680416435,
           "trading_days": 7
+        },
+        {
+          "account_id": "munger__neff__3m",
+          "date": "2026-12-25",
+          "nav": 1.017458260866182,
+          "cash": 0.0,
+          "holdings_value": 1017458.2608661819,
+          "daily_return_pct": 0.38387715930900956,
+          "cumulative_return_pct": 1.7458260866181963,
+          "drawdown_pct": -0.4188880426504338,
+          "benchmark_nav": 0.9768822587104526,
+          "benchmark_cumulative_pct": -2.3117741289547356,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -922,31 +997,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-06-15",
       "metrics": {
-        "latest_date": "2026-12-24",
-        "nav": 1.0135674070961394,
+        "latest_date": "2026-12-25",
+        "nav": 1.017458260866182,
         "cash": 0.0,
-        "holdings_value": 1013567.4070961393,
+        "holdings_value": 1017458.2608661819,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.7996953541507978,
-        "cumulative_return_pct": 1.356740709613935,
-        "drawdown_pct": -0.7996953541507978,
+        "daily_return_pct": 0.38387715930900956,
+        "cumulative_return_pct": 1.7458260866181963,
+        "drawdown_pct": -0.4188880426504338,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9835552663195836,
-        "benchmark_cumulative_pct": -1.6444733680416435,
-        "excess_return_pct": 3.0012140776555785,
-        "trading_days": 7
+        "benchmark_nav": 0.9768822587104526,
+        "benchmark_cumulative_pct": -2.3117741289547356,
+        "excess_return_pct": 4.057600215572932,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "002001",
           "name": "新和成",
           "shares": 38908.53770042761,
-          "price": 26.05,
-          "market_value": 1013567.4070961393,
-          "weight_pct": 99.99999999999999,
+          "price": 26.15,
+          "market_value": 1017458.2608661819,
+          "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.356740709613935,
+          "unrealized_pnl_pct": 1.7458260866181963,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -1055,6 +1130,19 @@
           "benchmark_nav": 0.9835552663195836,
           "benchmark_cumulative_pct": -1.6444733680416435,
           "trading_days": 7
+        },
+        {
+          "account_id": "munger__neff__6m",
+          "date": "2026-12-25",
+          "nav": 1.017458260866182,
+          "cash": 0.0,
+          "holdings_value": 1017458.2608661819,
+          "daily_return_pct": 0.38387715930900956,
+          "cumulative_return_pct": 1.7458260866181963,
+          "drawdown_pct": -0.4188880426504338,
+          "benchmark_nav": 0.9768822587104526,
+          "benchmark_cumulative_pct": -2.3117741289547356,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
