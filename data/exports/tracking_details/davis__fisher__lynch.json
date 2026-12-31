@@ -7,9 +7,19 @@
     "lynch"
   ],
   "first_seen_date": "2026-12-15",
-  "last_seen_date": "2026-12-29",
-  "occurrence_count": 8,
+  "last_seen_date": "2026-12-31",
+  "occurrence_count": 9,
   "observations": [
+    {
+      "snapshot_date": "2026-12-31",
+      "stocks": [
+        {
+          "code": "603979",
+          "name": "金诚信",
+          "final_rank": 1
+        }
+      ]
+    },
     {
       "snapshot_date": "2026-12-29",
       "stocks": [
@@ -103,31 +113,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-12-15",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 0.945665534978905,
+        "latest_date": "2026-12-31",
+        "nav": 1.049081281413584,
         "cash": 0.0,
-        "holdings_value": 945665.534978905,
+        "holdings_value": 1049081.281413584,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.6623978803267705,
-        "cumulative_return_pct": -5.433446502109495,
-        "drawdown_pct": -5.433446502109495,
+        "daily_return_pct": 10.006612298875893,
+        "cumulative_return_pct": 4.908128141358392,
+        "drawdown_pct": 0.0,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9791775130156188,
-        "benchmark_cumulative_pct": -2.082248698438116,
-        "excess_return_pct": -3.351197803671379,
-        "trading_days": 10
+        "benchmark_nav": 0.9976471766119344,
+        "benchmark_cumulative_pct": -0.2352823388065639,
+        "excess_return_pct": 5.143410480164956,
+        "trading_days": 12
       },
       "positions": [
         {
           "code": "603979",
           "name": "金诚信",
           "shares": 21019.4606574551,
-          "price": 44.99,
-          "market_value": 945665.534978905,
+          "price": 49.91,
+          "market_value": 1049081.281413584,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -5.433446502109495,
+          "unrealized_pnl_pct": 4.908128141358392,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -275,6 +285,32 @@
           "benchmark_nav": 0.9791775130156188,
           "benchmark_cumulative_pct": -2.082248698438116,
           "trading_days": 10
+        },
+        {
+          "account_id": "davis__fisher__lynch__12m",
+          "date": "2026-12-30",
+          "nav": 0.9536529300287379,
+          "cash": 0.0,
+          "holdings_value": 953652.9300287379,
+          "daily_return_pct": 0.844632140475654,
+          "cumulative_return_pct": -4.634706997126214,
+          "drawdown_pct": -4.634706997126214,
+          "benchmark_nav": 0.9888165798958751,
+          "benchmark_cumulative_pct": -1.1183420104124875,
+          "trading_days": 11
+        },
+        {
+          "account_id": "davis__fisher__lynch__12m",
+          "date": "2026-12-31",
+          "nav": 1.049081281413584,
+          "cash": 0.0,
+          "holdings_value": 1049081.281413584,
+          "daily_return_pct": 10.006612298875893,
+          "cumulative_return_pct": 4.908128141358392,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9976471766119344,
+          "benchmark_cumulative_pct": -0.2352823388065639,
+          "trading_days": 12
         }
       ],
       "rebalances": [],
@@ -308,31 +344,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-01-15",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 0.945665534978905,
+        "latest_date": "2026-12-31",
+        "nav": 1.049081281413584,
         "cash": 0.0,
-        "holdings_value": 945665.534978905,
+        "holdings_value": 1049081.281413584,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.6623978803267705,
-        "cumulative_return_pct": -5.433446502109495,
-        "drawdown_pct": -5.433446502109495,
+        "daily_return_pct": 10.006612298875893,
+        "cumulative_return_pct": 4.908128141358392,
+        "drawdown_pct": 0.0,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9791775130156188,
-        "benchmark_cumulative_pct": -2.082248698438116,
-        "excess_return_pct": -3.351197803671379,
-        "trading_days": 10
+        "benchmark_nav": 0.9976471766119344,
+        "benchmark_cumulative_pct": -0.2352823388065639,
+        "excess_return_pct": 5.143410480164956,
+        "trading_days": 12
       },
       "positions": [
         {
           "code": "603979",
           "name": "金诚信",
           "shares": 21019.4606574551,
-          "price": 44.99,
-          "market_value": 945665.534978905,
+          "price": 49.91,
+          "market_value": 1049081.281413584,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -5.433446502109495,
+          "unrealized_pnl_pct": 4.908128141358392,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -480,6 +516,32 @@
           "benchmark_nav": 0.9791775130156188,
           "benchmark_cumulative_pct": -2.082248698438116,
           "trading_days": 10
+        },
+        {
+          "account_id": "davis__fisher__lynch__1m",
+          "date": "2026-12-30",
+          "nav": 0.9536529300287379,
+          "cash": 0.0,
+          "holdings_value": 953652.9300287379,
+          "daily_return_pct": 0.844632140475654,
+          "cumulative_return_pct": -4.634706997126214,
+          "drawdown_pct": -4.634706997126214,
+          "benchmark_nav": 0.9888165798958751,
+          "benchmark_cumulative_pct": -1.1183420104124875,
+          "trading_days": 11
+        },
+        {
+          "account_id": "davis__fisher__lynch__1m",
+          "date": "2026-12-31",
+          "nav": 1.049081281413584,
+          "cash": 0.0,
+          "holdings_value": 1049081.281413584,
+          "daily_return_pct": 10.006612298875893,
+          "cumulative_return_pct": 4.908128141358392,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9976471766119344,
+          "benchmark_cumulative_pct": -0.2352823388065639,
+          "trading_days": 12
         }
       ],
       "rebalances": [],
@@ -513,31 +575,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-01-04",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 0.945665534978905,
+        "latest_date": "2026-12-31",
+        "nav": 1.049081281413584,
         "cash": 0.0,
-        "holdings_value": 945665.534978905,
+        "holdings_value": 1049081.281413584,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.6623978803267705,
-        "cumulative_return_pct": -5.433446502109495,
-        "drawdown_pct": -5.433446502109495,
+        "daily_return_pct": 10.006612298875893,
+        "cumulative_return_pct": 4.908128141358392,
+        "drawdown_pct": 0.0,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9791775130156188,
-        "benchmark_cumulative_pct": -2.082248698438116,
-        "excess_return_pct": -3.351197803671379,
-        "trading_days": 10
+        "benchmark_nav": 0.9976471766119344,
+        "benchmark_cumulative_pct": -0.2352823388065639,
+        "excess_return_pct": 5.143410480164956,
+        "trading_days": 12
       },
       "positions": [
         {
           "code": "603979",
           "name": "金诚信",
           "shares": 21019.4606574551,
-          "price": 44.99,
-          "market_value": 945665.534978905,
+          "price": 49.91,
+          "market_value": 1049081.281413584,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -5.433446502109495,
+          "unrealized_pnl_pct": 4.908128141358392,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -685,6 +747,32 @@
           "benchmark_nav": 0.9791775130156188,
           "benchmark_cumulative_pct": -2.082248698438116,
           "trading_days": 10
+        },
+        {
+          "account_id": "davis__fisher__lynch__1w",
+          "date": "2026-12-30",
+          "nav": 0.9536529300287379,
+          "cash": 0.0,
+          "holdings_value": 953652.9300287379,
+          "daily_return_pct": 0.844632140475654,
+          "cumulative_return_pct": -4.634706997126214,
+          "drawdown_pct": -4.634706997126214,
+          "benchmark_nav": 0.9888165798958751,
+          "benchmark_cumulative_pct": -1.1183420104124875,
+          "trading_days": 11
+        },
+        {
+          "account_id": "davis__fisher__lynch__1w",
+          "date": "2026-12-31",
+          "nav": 1.049081281413584,
+          "cash": 0.0,
+          "holdings_value": 1049081.281413584,
+          "daily_return_pct": 10.006612298875893,
+          "cumulative_return_pct": 4.908128141358392,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9976471766119344,
+          "benchmark_cumulative_pct": -0.2352823388065639,
+          "trading_days": 12
         }
       ],
       "rebalances": [
@@ -740,31 +828,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2028-12-15",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 0.945665534978905,
+        "latest_date": "2026-12-31",
+        "nav": 1.049081281413584,
         "cash": 0.0,
-        "holdings_value": 945665.534978905,
+        "holdings_value": 1049081.281413584,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.6623978803267705,
-        "cumulative_return_pct": -5.433446502109495,
-        "drawdown_pct": -5.433446502109495,
+        "daily_return_pct": 10.006612298875893,
+        "cumulative_return_pct": 4.908128141358392,
+        "drawdown_pct": 0.0,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9791775130156188,
-        "benchmark_cumulative_pct": -2.082248698438116,
-        "excess_return_pct": -3.351197803671379,
-        "trading_days": 10
+        "benchmark_nav": 0.9976471766119344,
+        "benchmark_cumulative_pct": -0.2352823388065639,
+        "excess_return_pct": 5.143410480164956,
+        "trading_days": 12
       },
       "positions": [
         {
           "code": "603979",
           "name": "金诚信",
           "shares": 21019.4606574551,
-          "price": 44.99,
-          "market_value": 945665.534978905,
+          "price": 49.91,
+          "market_value": 1049081.281413584,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -5.433446502109495,
+          "unrealized_pnl_pct": 4.908128141358392,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -912,6 +1000,32 @@
           "benchmark_nav": 0.9791775130156188,
           "benchmark_cumulative_pct": -2.082248698438116,
           "trading_days": 10
+        },
+        {
+          "account_id": "davis__fisher__lynch__24m",
+          "date": "2026-12-30",
+          "nav": 0.9536529300287379,
+          "cash": 0.0,
+          "holdings_value": 953652.9300287379,
+          "daily_return_pct": 0.844632140475654,
+          "cumulative_return_pct": -4.634706997126214,
+          "drawdown_pct": -4.634706997126214,
+          "benchmark_nav": 0.9888165798958751,
+          "benchmark_cumulative_pct": -1.1183420104124875,
+          "trading_days": 11
+        },
+        {
+          "account_id": "davis__fisher__lynch__24m",
+          "date": "2026-12-31",
+          "nav": 1.049081281413584,
+          "cash": 0.0,
+          "holdings_value": 1049081.281413584,
+          "daily_return_pct": 10.006612298875893,
+          "cumulative_return_pct": 4.908128141358392,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9976471766119344,
+          "benchmark_cumulative_pct": -0.2352823388065639,
+          "trading_days": 12
         }
       ],
       "rebalances": [],
@@ -945,31 +1059,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-03-15",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 0.945665534978905,
+        "latest_date": "2026-12-31",
+        "nav": 1.049081281413584,
         "cash": 0.0,
-        "holdings_value": 945665.534978905,
+        "holdings_value": 1049081.281413584,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.6623978803267705,
-        "cumulative_return_pct": -5.433446502109495,
-        "drawdown_pct": -5.433446502109495,
+        "daily_return_pct": 10.006612298875893,
+        "cumulative_return_pct": 4.908128141358392,
+        "drawdown_pct": 0.0,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9791775130156188,
-        "benchmark_cumulative_pct": -2.082248698438116,
-        "excess_return_pct": -3.351197803671379,
-        "trading_days": 10
+        "benchmark_nav": 0.9976471766119344,
+        "benchmark_cumulative_pct": -0.2352823388065639,
+        "excess_return_pct": 5.143410480164956,
+        "trading_days": 12
       },
       "positions": [
         {
           "code": "603979",
           "name": "金诚信",
           "shares": 21019.4606574551,
-          "price": 44.99,
-          "market_value": 945665.534978905,
+          "price": 49.91,
+          "market_value": 1049081.281413584,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -5.433446502109495,
+          "unrealized_pnl_pct": 4.908128141358392,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -1117,6 +1231,32 @@
           "benchmark_nav": 0.9791775130156188,
           "benchmark_cumulative_pct": -2.082248698438116,
           "trading_days": 10
+        },
+        {
+          "account_id": "davis__fisher__lynch__3m",
+          "date": "2026-12-30",
+          "nav": 0.9536529300287379,
+          "cash": 0.0,
+          "holdings_value": 953652.9300287379,
+          "daily_return_pct": 0.844632140475654,
+          "cumulative_return_pct": -4.634706997126214,
+          "drawdown_pct": -4.634706997126214,
+          "benchmark_nav": 0.9888165798958751,
+          "benchmark_cumulative_pct": -1.1183420104124875,
+          "trading_days": 11
+        },
+        {
+          "account_id": "davis__fisher__lynch__3m",
+          "date": "2026-12-31",
+          "nav": 1.049081281413584,
+          "cash": 0.0,
+          "holdings_value": 1049081.281413584,
+          "daily_return_pct": 10.006612298875893,
+          "cumulative_return_pct": 4.908128141358392,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9976471766119344,
+          "benchmark_cumulative_pct": -0.2352823388065639,
+          "trading_days": 12
         }
       ],
       "rebalances": [],
@@ -1150,31 +1290,31 @@
       "actual_entry_date": "2026-12-16",
       "next_review_date": "2027-06-15",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 0.945665534978905,
+        "latest_date": "2026-12-31",
+        "nav": 1.049081281413584,
         "cash": 0.0,
-        "holdings_value": 945665.534978905,
+        "holdings_value": 1049081.281413584,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": -0.6623978803267705,
-        "cumulative_return_pct": -5.433446502109495,
-        "drawdown_pct": -5.433446502109495,
+        "daily_return_pct": 10.006612298875893,
+        "cumulative_return_pct": 4.908128141358392,
+        "drawdown_pct": 0.0,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9791775130156188,
-        "benchmark_cumulative_pct": -2.082248698438116,
-        "excess_return_pct": -3.351197803671379,
-        "trading_days": 10
+        "benchmark_nav": 0.9976471766119344,
+        "benchmark_cumulative_pct": -0.2352823388065639,
+        "excess_return_pct": 5.143410480164956,
+        "trading_days": 12
       },
       "positions": [
         {
           "code": "603979",
           "name": "金诚信",
           "shares": 21019.4606574551,
-          "price": 44.99,
-          "market_value": 945665.534978905,
+          "price": 49.91,
+          "market_value": 1049081.281413584,
           "weight_pct": 100.0,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": -5.433446502109495,
+          "unrealized_pnl_pct": 4.908128141358392,
           "first_entry_date": "2026-12-16",
           "status": "normal"
         }
@@ -1322,6 +1462,32 @@
           "benchmark_nav": 0.9791775130156188,
           "benchmark_cumulative_pct": -2.082248698438116,
           "trading_days": 10
+        },
+        {
+          "account_id": "davis__fisher__lynch__6m",
+          "date": "2026-12-30",
+          "nav": 0.9536529300287379,
+          "cash": 0.0,
+          "holdings_value": 953652.9300287379,
+          "daily_return_pct": 0.844632140475654,
+          "cumulative_return_pct": -4.634706997126214,
+          "drawdown_pct": -4.634706997126214,
+          "benchmark_nav": 0.9888165798958751,
+          "benchmark_cumulative_pct": -1.1183420104124875,
+          "trading_days": 11
+        },
+        {
+          "account_id": "davis__fisher__lynch__6m",
+          "date": "2026-12-31",
+          "nav": 1.049081281413584,
+          "cash": 0.0,
+          "holdings_value": 1049081.281413584,
+          "daily_return_pct": 10.006612298875893,
+          "cumulative_return_pct": 4.908128141358392,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9976471766119344,
+          "benchmark_cumulative_pct": -0.2352823388065639,
+          "trading_days": 12
         }
       ],
       "rebalances": [],

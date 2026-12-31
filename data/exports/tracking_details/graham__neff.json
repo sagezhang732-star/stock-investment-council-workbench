@@ -32,31 +32,31 @@
       "actual_entry_date": "2026-12-22",
       "next_review_date": "2027-12-21",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 1.0196084079585868,
+        "latest_date": "2026-12-31",
+        "nav": 1.0202085306236597,
         "cash": 0.0,
-        "holdings_value": 1019608.4079585867,
+        "holdings_value": 1020208.5306236596,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": 0.47309284447072386,
-        "cumulative_return_pct": 1.960840795858676,
-        "drawdown_pct": 0.0,
+        "daily_return_pct": -0.5847953216374324,
+        "cumulative_return_pct": 2.020853062365968,
+        "drawdown_pct": -0.5847953216374324,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9887427177717961,
-        "benchmark_cumulative_pct": -1.125728222820388,
-        "excess_return_pct": 3.086569018679064,
-        "trading_days": 6
+        "benchmark_nav": 1.0073928043371119,
+        "benchmark_cumulative_pct": 0.7392804337111869,
+        "excess_return_pct": 1.2815726286547813,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "603365",
           "name": "水星家纺",
           "shares": 60012.26650727409,
-          "price": 16.99,
-          "market_value": 1019608.4079585867,
+          "price": 17.0,
+          "market_value": 1020208.5306236596,
           "weight_pct": 99.99999999999999,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.960840795858676,
+          "unrealized_pnl_pct": 2.020853062365968,
           "first_entry_date": "2026-12-22",
           "status": "normal"
         }
@@ -152,6 +152,32 @@
           "benchmark_nav": 0.9887427177717961,
           "benchmark_cumulative_pct": -1.125728222820388,
           "trading_days": 6
+        },
+        {
+          "account_id": "graham__neff__12m",
+          "date": "2026-12-30",
+          "nav": 1.0262097572743871,
+          "cash": 0.0,
+          "holdings_value": 1026209.757274387,
+          "daily_return_pct": 0.6474396703943786,
+          "cumulative_return_pct": 2.6209757274387124,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9984759449520415,
+          "benchmark_cumulative_pct": -0.15240550479584947,
+          "trading_days": 7
+        },
+        {
+          "account_id": "graham__neff__12m",
+          "date": "2026-12-31",
+          "nav": 1.0202085306236597,
+          "cash": 0.0,
+          "holdings_value": 1020208.5306236596,
+          "daily_return_pct": -0.5847953216374324,
+          "cumulative_return_pct": 2.020853062365968,
+          "drawdown_pct": -0.5847953216374324,
+          "benchmark_nav": 1.0073928043371119,
+          "benchmark_cumulative_pct": 0.7392804337111869,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -185,31 +211,31 @@
       "actual_entry_date": "2026-12-22",
       "next_review_date": "2027-01-21",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 1.0196084079585868,
+        "latest_date": "2026-12-31",
+        "nav": 1.0202085306236597,
         "cash": 0.0,
-        "holdings_value": 1019608.4079585867,
+        "holdings_value": 1020208.5306236596,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": 0.47309284447072386,
-        "cumulative_return_pct": 1.960840795858676,
-        "drawdown_pct": 0.0,
+        "daily_return_pct": -0.5847953216374324,
+        "cumulative_return_pct": 2.020853062365968,
+        "drawdown_pct": -0.5847953216374324,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9887427177717961,
-        "benchmark_cumulative_pct": -1.125728222820388,
-        "excess_return_pct": 3.086569018679064,
-        "trading_days": 6
+        "benchmark_nav": 1.0073928043371119,
+        "benchmark_cumulative_pct": 0.7392804337111869,
+        "excess_return_pct": 1.2815726286547813,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "603365",
           "name": "水星家纺",
           "shares": 60012.26650727409,
-          "price": 16.99,
-          "market_value": 1019608.4079585867,
+          "price": 17.0,
+          "market_value": 1020208.5306236596,
           "weight_pct": 99.99999999999999,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.960840795858676,
+          "unrealized_pnl_pct": 2.020853062365968,
           "first_entry_date": "2026-12-22",
           "status": "normal"
         }
@@ -305,6 +331,32 @@
           "benchmark_nav": 0.9887427177717961,
           "benchmark_cumulative_pct": -1.125728222820388,
           "trading_days": 6
+        },
+        {
+          "account_id": "graham__neff__1m",
+          "date": "2026-12-30",
+          "nav": 1.0262097572743871,
+          "cash": 0.0,
+          "holdings_value": 1026209.757274387,
+          "daily_return_pct": 0.6474396703943786,
+          "cumulative_return_pct": 2.6209757274387124,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9984759449520415,
+          "benchmark_cumulative_pct": -0.15240550479584947,
+          "trading_days": 7
+        },
+        {
+          "account_id": "graham__neff__1m",
+          "date": "2026-12-31",
+          "nav": 1.0202085306236597,
+          "cash": 0.0,
+          "holdings_value": 1020208.5306236596,
+          "daily_return_pct": -0.5847953216374324,
+          "cumulative_return_pct": 2.020853062365968,
+          "drawdown_pct": -0.5847953216374324,
+          "benchmark_nav": 1.0073928043371119,
+          "benchmark_cumulative_pct": 0.7392804337111869,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -338,7 +390,7 @@
       "actual_entry_date": "2026-12-22",
       "next_review_date": "2027-01-04",
       "metrics": {
-        "latest_date": "2026-12-29",
+        "latest_date": "2026-12-31",
         "nav": 1.0103821221057587,
         "cash": 1010382.1221057586,
         "holdings_value": 0.0,
@@ -348,10 +400,10 @@
         "drawdown_pct": -0.31817643576079746,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9887427177717961,
-        "benchmark_cumulative_pct": -1.125728222820388,
-        "excess_return_pct": 2.163940433396261,
-        "trading_days": 6
+        "benchmark_nav": 1.0073928043371119,
+        "benchmark_cumulative_pct": 0.7392804337111869,
+        "excess_return_pct": 0.29893177686468597,
+        "trading_days": 8
       },
       "positions": [],
       "nav_history": [
@@ -445,6 +497,32 @@
           "benchmark_nav": 0.9887427177717961,
           "benchmark_cumulative_pct": -1.125728222820388,
           "trading_days": 6
+        },
+        {
+          "account_id": "graham__neff__1w",
+          "date": "2026-12-30",
+          "nav": 1.0103821221057587,
+          "cash": 1010382.1221057586,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 1.0382122105758729,
+          "drawdown_pct": -0.31817643576079746,
+          "benchmark_nav": 0.9984759449520415,
+          "benchmark_cumulative_pct": -0.15240550479584947,
+          "trading_days": 7
+        },
+        {
+          "account_id": "graham__neff__1w",
+          "date": "2026-12-31",
+          "nav": 1.0103821221057587,
+          "cash": 1010382.1221057586,
+          "holdings_value": 0.0,
+          "daily_return_pct": 0.0,
+          "cumulative_return_pct": 1.0382122105758729,
+          "drawdown_pct": -0.31817643576079746,
+          "benchmark_nav": 1.0073928043371119,
+          "benchmark_cumulative_pct": 0.7392804337111869,
+          "trading_days": 8
         }
       ],
       "rebalances": [
@@ -514,31 +592,31 @@
       "actual_entry_date": "2026-12-22",
       "next_review_date": "2028-12-21",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 1.0196084079585868,
+        "latest_date": "2026-12-31",
+        "nav": 1.0202085306236597,
         "cash": 0.0,
-        "holdings_value": 1019608.4079585867,
+        "holdings_value": 1020208.5306236596,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": 0.47309284447072386,
-        "cumulative_return_pct": 1.960840795858676,
-        "drawdown_pct": 0.0,
+        "daily_return_pct": -0.5847953216374324,
+        "cumulative_return_pct": 2.020853062365968,
+        "drawdown_pct": -0.5847953216374324,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9887427177717961,
-        "benchmark_cumulative_pct": -1.125728222820388,
-        "excess_return_pct": 3.086569018679064,
-        "trading_days": 6
+        "benchmark_nav": 1.0073928043371119,
+        "benchmark_cumulative_pct": 0.7392804337111869,
+        "excess_return_pct": 1.2815726286547813,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "603365",
           "name": "水星家纺",
           "shares": 60012.26650727409,
-          "price": 16.99,
-          "market_value": 1019608.4079585867,
+          "price": 17.0,
+          "market_value": 1020208.5306236596,
           "weight_pct": 99.99999999999999,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.960840795858676,
+          "unrealized_pnl_pct": 2.020853062365968,
           "first_entry_date": "2026-12-22",
           "status": "normal"
         }
@@ -634,6 +712,32 @@
           "benchmark_nav": 0.9887427177717961,
           "benchmark_cumulative_pct": -1.125728222820388,
           "trading_days": 6
+        },
+        {
+          "account_id": "graham__neff__24m",
+          "date": "2026-12-30",
+          "nav": 1.0262097572743871,
+          "cash": 0.0,
+          "holdings_value": 1026209.757274387,
+          "daily_return_pct": 0.6474396703943786,
+          "cumulative_return_pct": 2.6209757274387124,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9984759449520415,
+          "benchmark_cumulative_pct": -0.15240550479584947,
+          "trading_days": 7
+        },
+        {
+          "account_id": "graham__neff__24m",
+          "date": "2026-12-31",
+          "nav": 1.0202085306236597,
+          "cash": 0.0,
+          "holdings_value": 1020208.5306236596,
+          "daily_return_pct": -0.5847953216374324,
+          "cumulative_return_pct": 2.020853062365968,
+          "drawdown_pct": -0.5847953216374324,
+          "benchmark_nav": 1.0073928043371119,
+          "benchmark_cumulative_pct": 0.7392804337111869,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -667,31 +771,31 @@
       "actual_entry_date": "2026-12-22",
       "next_review_date": "2027-03-22",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 1.0196084079585868,
+        "latest_date": "2026-12-31",
+        "nav": 1.0202085306236597,
         "cash": 0.0,
-        "holdings_value": 1019608.4079585867,
+        "holdings_value": 1020208.5306236596,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": 0.47309284447072386,
-        "cumulative_return_pct": 1.960840795858676,
-        "drawdown_pct": 0.0,
+        "daily_return_pct": -0.5847953216374324,
+        "cumulative_return_pct": 2.020853062365968,
+        "drawdown_pct": -0.5847953216374324,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9887427177717961,
-        "benchmark_cumulative_pct": -1.125728222820388,
-        "excess_return_pct": 3.086569018679064,
-        "trading_days": 6
+        "benchmark_nav": 1.0073928043371119,
+        "benchmark_cumulative_pct": 0.7392804337111869,
+        "excess_return_pct": 1.2815726286547813,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "603365",
           "name": "水星家纺",
           "shares": 60012.26650727409,
-          "price": 16.99,
-          "market_value": 1019608.4079585867,
+          "price": 17.0,
+          "market_value": 1020208.5306236596,
           "weight_pct": 99.99999999999999,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.960840795858676,
+          "unrealized_pnl_pct": 2.020853062365968,
           "first_entry_date": "2026-12-22",
           "status": "normal"
         }
@@ -787,6 +891,32 @@
           "benchmark_nav": 0.9887427177717961,
           "benchmark_cumulative_pct": -1.125728222820388,
           "trading_days": 6
+        },
+        {
+          "account_id": "graham__neff__3m",
+          "date": "2026-12-30",
+          "nav": 1.0262097572743871,
+          "cash": 0.0,
+          "holdings_value": 1026209.757274387,
+          "daily_return_pct": 0.6474396703943786,
+          "cumulative_return_pct": 2.6209757274387124,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9984759449520415,
+          "benchmark_cumulative_pct": -0.15240550479584947,
+          "trading_days": 7
+        },
+        {
+          "account_id": "graham__neff__3m",
+          "date": "2026-12-31",
+          "nav": 1.0202085306236597,
+          "cash": 0.0,
+          "holdings_value": 1020208.5306236596,
+          "daily_return_pct": -0.5847953216374324,
+          "cumulative_return_pct": 2.020853062365968,
+          "drawdown_pct": -0.5847953216374324,
+          "benchmark_nav": 1.0073928043371119,
+          "benchmark_cumulative_pct": 0.7392804337111869,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
@@ -820,31 +950,31 @@
       "actual_entry_date": "2026-12-22",
       "next_review_date": "2027-06-21",
       "metrics": {
-        "latest_date": "2026-12-29",
-        "nav": 1.0196084079585868,
+        "latest_date": "2026-12-31",
+        "nav": 1.0202085306236597,
         "cash": 0.0,
-        "holdings_value": 1019608.4079585867,
+        "holdings_value": 1020208.5306236596,
         "cash_weight_pct": 0.0,
-        "daily_return_pct": 0.47309284447072386,
-        "cumulative_return_pct": 1.960840795858676,
-        "drawdown_pct": 0.0,
+        "daily_return_pct": -0.5847953216374324,
+        "cumulative_return_pct": 2.020853062365968,
+        "drawdown_pct": -0.5847953216374324,
         "annualized_return_pct": null,
         "volatility_pct": null,
-        "benchmark_nav": 0.9887427177717961,
-        "benchmark_cumulative_pct": -1.125728222820388,
-        "excess_return_pct": 3.086569018679064,
-        "trading_days": 6
+        "benchmark_nav": 1.0073928043371119,
+        "benchmark_cumulative_pct": 0.7392804337111869,
+        "excess_return_pct": 1.2815726286547813,
+        "trading_days": 8
       },
       "positions": [
         {
           "code": "603365",
           "name": "水星家纺",
           "shares": 60012.26650727409,
-          "price": 16.99,
-          "market_value": 1019608.4079585867,
+          "price": 17.0,
+          "market_value": 1020208.5306236596,
           "weight_pct": 99.99999999999999,
           "cost_basis": 1000000.0,
-          "unrealized_pnl_pct": 1.960840795858676,
+          "unrealized_pnl_pct": 2.020853062365968,
           "first_entry_date": "2026-12-22",
           "status": "normal"
         }
@@ -940,6 +1070,32 @@
           "benchmark_nav": 0.9887427177717961,
           "benchmark_cumulative_pct": -1.125728222820388,
           "trading_days": 6
+        },
+        {
+          "account_id": "graham__neff__6m",
+          "date": "2026-12-30",
+          "nav": 1.0262097572743871,
+          "cash": 0.0,
+          "holdings_value": 1026209.757274387,
+          "daily_return_pct": 0.6474396703943786,
+          "cumulative_return_pct": 2.6209757274387124,
+          "drawdown_pct": 0.0,
+          "benchmark_nav": 0.9984759449520415,
+          "benchmark_cumulative_pct": -0.15240550479584947,
+          "trading_days": 7
+        },
+        {
+          "account_id": "graham__neff__6m",
+          "date": "2026-12-31",
+          "nav": 1.0202085306236597,
+          "cash": 0.0,
+          "holdings_value": 1020208.5306236596,
+          "daily_return_pct": -0.5847953216374324,
+          "cumulative_return_pct": 2.020853062365968,
+          "drawdown_pct": -0.5847953216374324,
+          "benchmark_nav": 1.0073928043371119,
+          "benchmark_cumulative_pct": 0.7392804337111869,
+          "trading_days": 8
         }
       ],
       "rebalances": [],
